@@ -966,7 +966,7 @@
       "total_odds": 1.974,
       "prob": 0.5217,
       "tier": "valore",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "N1|2026-11-28|Cambuur|Sparta Rotterdam",
@@ -985,7 +985,8 @@
             1.67
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "2-2"
         },
         {
           "match_id": "N1|2026-11-27|Groningen|Willem II",
@@ -1004,9 +1005,12 @@
             1.15
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "1-1"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-11-30T20:09:31Z"
     },
     {
       "id": "S0020",
@@ -1015,7 +1019,7 @@
       "total_odds": 1.971,
       "prob": 0.5046,
       "tier": "proposta",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "N1|2026-11-28|PSV Eindhoven|Go Ahead Eagles",
@@ -1034,7 +1038,8 @@
             1.24
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "4-0"
         },
         {
           "match_id": "B1|2026-11-28|Westerlo|RAAL La Louviere",
@@ -1053,9 +1058,12 @@
             1.25
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "0-2"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-11-30T20:09:31Z"
     },
     {
       "id": "S0021",
@@ -1064,7 +1072,7 @@
       "total_odds": 2.067,
       "prob": 0.4418,
       "tier": "proposta",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "SP1|2026-11-30|Espanol|Getafe",
@@ -1102,9 +1110,12 @@
             1.9
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "0-1"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-11-30T20:09:31Z"
     }
   ],
   "history": [
@@ -1202,6 +1213,21 @@
       "t": "2026-11-24T02:10:02Z",
       "bankroll": 80.57,
       "event": "S0018 vinta"
+    },
+    {
+      "t": "2026-11-30T20:09:31Z",
+      "bankroll": 75.57,
+      "event": "S0019 persa"
+    },
+    {
+      "t": "2026-11-30T20:09:31Z",
+      "bankroll": 70.57,
+      "event": "S0020 persa"
+    },
+    {
+      "t": "2026-11-30T20:09:31Z",
+      "bankroll": 65.57,
+      "event": "S0021 persa"
     }
   ]
 }
