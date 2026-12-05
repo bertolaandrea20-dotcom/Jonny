@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 65.12,
+  "bankroll": 60.12,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1213,6 +1213,55 @@
           "xg": [
             1.98,
             1.62
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "S0024",
+      "created_at": "2026-12-05T16:18:28Z",
+      "stake": 5.0,
+      "total_odds": 1.901,
+      "prob": 0.513,
+      "tier": "proposta",
+      "status": "pending",
+      "legs": [
+        {
+          "match_id": "N1|2026-12-06|Heerenveen|Cambuur",
+          "league": "N1",
+          "kickoff": "2026-12-06T11:15:00Z",
+          "home": "Heerenveen",
+          "away": "Cambuur",
+          "pick": "O25",
+          "market": "OU25",
+          "odds": 1.32,
+          "prob": 0.7326,
+          "model_prob": 0.7547,
+          "market_prob": 0.7105,
+          "xg": [
+            2.29,
+            1.66
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        },
+        {
+          "match_id": "SP1|2026-12-06|Getafe|Valencia",
+          "league": "SP1",
+          "kickoff": "2026-12-06T17:30:00Z",
+          "home": "Getafe",
+          "away": "Valencia",
+          "pick": "U25",
+          "market": "OU25",
+          "odds": 1.44,
+          "prob": 0.7002,
+          "model_prob": 0.7524,
+          "market_prob": 0.6479,
+          "xg": [
+            0.89,
+            0.83
           ],
           "basis": "modello+mercato",
           "status": "pending"
