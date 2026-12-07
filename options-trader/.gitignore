@@ -1,0 +1,10 @@
+.env
+config.yaml
+data/
+results/
+state/
+STOP
+__pycache__/
+.pytest_cache/
+.venv/
+vendor/

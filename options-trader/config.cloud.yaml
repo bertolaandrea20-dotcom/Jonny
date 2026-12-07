@@ -1,0 +1,8 @@
+# Bot giornaliero in SIMULAZIONE (nessun soldo vero, nessun broker): prezzi da Yahoo,
+# opzioni prezzate dal modello, ordini eseguiti all'apertura del giorno dopo come nel backtest.
+mode: paper
+broker: paper
+universe: {symbols: [SPY], index_vol: {SPY: VIX}}
+data: {source: yahoo, cache_dir: data}
+risk: {capital: 100000}
+state_dir: paper_run

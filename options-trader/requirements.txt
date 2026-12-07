@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+requests>=2.31
+pyarrow>=14      # legge l'archivio storico sp500-data (Parquet)
+pytest>=8.0
+# Opzionali:
+# ib_async>=2.0  Interactive Brokers (broker: ibkr)
+# python-dotenv  legge il .env

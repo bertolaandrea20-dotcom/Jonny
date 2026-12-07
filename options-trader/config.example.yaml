@@ -1,0 +1,48 @@
+# Options Trader: config di esempio. Copia in config.yaml (che resta fuori da git).
+mode: paper              # paper | live (live richiede anche CONFIRM_LIVE=yes nel .env)
+broker: paper            # paper (fill simulati sui prezzi del modello) | ibkr (conto demo 4002 / reale 4001)
+
+universe:
+  symbols: [SPY]         # aggiungi azioni (es. AAPL, MSFT): IV stimata, risultati meno affidabili
+  index_vol: {SPY: VIX}  # sottostanti con un indice di volatilità implicita
+
+data:
+  source: sp500data      # backtest: archivio GitHub (prezzi + VIX); bot: yahoo
+  cache_dir: data
+
+risk:
+  capital: 100000        # una call SPY a 45 giorni costa 1.000-2.000 $: con il 2% servono ~100k
+  risk_per_trade: 0.02
+  max_open_risk: 0.15
+  max_positions: 6
+  stop_loss: 0.50
+  take_profit: 0.80
+  exit_dte: 10
+
+decision:
+  min_score: 0.35
+  min_agree: 2
+  dte_target: 45
+  dte_min: 30
+  long_delta: 0.50
+  short_delta: 0.25
+
+costs:
+  commission_per_contract: 0.70
+  fill_fraction: 1.0     # 1 = si paga tutto il mezzo spread (prudente)
+
+agents:
+  weights: {technical: 1.0, sentiment: 0.5, fundamentals: 1.0}
+  use_llm: false         # true: legge le opinioni TradingAgents da data/llm/ (solo cache)
+  allow_llm_compute: false
+  sec_user_agent: ""     # es. "NomeProgetto tua@email": senza, l'agente fondamentale resta spento
+  stocktwits: true
+
+ibkr:
+  port: 4002             # demo
+  client_id: 21
+
+telegram:
+  enabled: false
+
+state_dir: state
