@@ -97,3 +97,14 @@ def test_bot_cycle_pending_then_filled(cfg, tmp_path):
     assert opened
     assert (tmp_path / "state" / "status.md").exists()
     assert cycle(cfg, market=m, kill_switch=str(tmp_path / "STOP")) == []      # stessa candela: niente
+
+
+def test_replay_runs_bot_day_by_day(cfg, tmp_path):
+    from opt.replay import replay
+    m = make_market(seed=5, drift=0.0015)
+    cfg = replace(cfg, decision=replace(cfg.decision, min_score=0.2, min_agree=1))
+    out = tmp_path / "rp"
+    replay(cfg, m, m.prices["SPY"].index[400], m.prices["SPY"].index[520], str(out), echo=lambda e: None)
+    eq = pd.read_csv(out / "equity.csv")
+    assert len(eq) == 121 and (out / "status.md").exists()
+    assert (out / "trades.csv").exists() or eq.positions.max() > 0

@@ -112,3 +112,14 @@ Le plusvalenze vanno dichiarate in proprio: parlane con un commercialista.
 | `opt/engine.py` | Motore unico per backtest e bot | `kronos-sol-bot/bot/engine.py` |
 | `opt/backtest.py`, `opt/run.py`, `opt/validate.py` | Backtest, bot giornaliero, controllo del modello | |
 | `opt/telegram_ui.py` | Notifiche | `kronos-sol-bot/bot/telegram_ui.py` |
+
+## Rigiocare il bot su un periodo passato
+
+```bash
+# Il bot giornaliero (stesso codice di opt.run) eseguito un giorno alla volta dal 2 gennaio 2026
+python -m opt.replay --config config.cloud.yaml --start 2026-01-02 --out replay_run
+```
+
+A ogni giorno vede solo i dati fino a quella chiusura. Output in `replay_run/`: `log.txt`
+(decisioni e ordini), `trades.csv`, `equity.csv`, `status.md`. Se Yahoo non è raggiungibile
+il bot usa sp500-data e datasets/finance-vix (aggiornati ogni sera).

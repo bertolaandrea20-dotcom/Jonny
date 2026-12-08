@@ -1,6 +1,6 @@
 .env
 config.yaml
-data/
+/data/
 results/
 state/
 STOP
