@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 55.12,
+  "bankroll": 64.81,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1177,7 +1177,7 @@
       "total_odds": 1.937,
       "prob": 0.4922,
       "tier": "proposta",
-      "status": "pending",
+      "status": "won",
       "legs": [
         {
           "match_id": "D1|2026-12-05|RB Leipzig|Mainz",
@@ -1196,7 +1196,8 @@
             1.23
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "1-3"
         },
         {
           "match_id": "SP1|2026-12-05|Santander|La Coruna",
@@ -1215,9 +1216,12 @@
             1.62
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "1-2"
         }
-      ]
+      ],
+      "payout": 9.69,
+      "settled_at": "2026-12-08T04:18:40Z"
     },
     {
       "id": "S0024",
@@ -1226,7 +1230,7 @@
       "total_odds": 1.901,
       "prob": 0.513,
       "tier": "proposta",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "N1|2026-12-06|Heerenveen|Cambuur",
@@ -1245,7 +1249,8 @@
             1.66
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "2-1"
         },
         {
           "match_id": "SP1|2026-12-06|Getafe|Valencia",
@@ -1264,9 +1269,12 @@
             0.83
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "0-3"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-12-08T04:18:40Z"
     },
     {
       "id": "S0025",
@@ -1275,7 +1283,7 @@
       "total_odds": 2.116,
       "prob": 0.4171,
       "tier": "proposta",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "F1|2026-12-06|Marseille|Nice",
@@ -1294,7 +1302,8 @@
             1.31
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "1-0"
         },
         {
           "match_id": "SP1|2026-12-07|Sevilla|Malaga",
@@ -1313,9 +1322,12 @@
             0.96
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "6-1"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-12-08T04:18:40Z"
     }
   ],
   "history": [
@@ -1433,6 +1445,21 @@
       "t": "2026-12-03T17:14:58Z",
       "bankroll": 70.12,
       "event": "S0022 vinta"
+    },
+    {
+      "t": "2026-12-08T04:18:40Z",
+      "bankroll": 74.81,
+      "event": "S0023 vinta"
+    },
+    {
+      "t": "2026-12-08T04:18:40Z",
+      "bankroll": 69.81,
+      "event": "S0024 persa"
+    },
+    {
+      "t": "2026-12-08T04:18:40Z",
+      "bankroll": 64.81,
+      "event": "S0025 persa"
     }
   ]
 }
