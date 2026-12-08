@@ -1,0 +1,45 @@
+# pac-bot: copia in config.yaml e modifica. Profili: base | piu_rischio | rischio_alto
+profile: base
+initial: 100        # primo versamento (€)
+monthly: 50         # versamento mensile (€)
+contribution_day: 2
+min_buy: 1.0
+
+# manual = Trade Republic / Scalable: il bot calcola gli importi, tu li registri con `record`
+# paper  = simulazione completa
+# ibkr   = Interactive Brokers (demo porta 4002; reale solo con mode: live + CONFIRM_LIVE=yes)
+broker: manual
+mode: paper
+state_path: state/portfolio.json
+
+costs:
+  pac_fee: 0.0      # PAC gratuito su Trade Republic e Scalable
+  order_fee: 1.0    # ordine singolo (vendite)
+  spread: 0.001
+  tax_rate: 0.26
+
+rebalance:
+  sell: false       # true = una volta l'anno vende ciò che supera l'obiettivo di oltre `band`
+  band: 0.10
+  month: 12
+
+guard:
+  alert_drawdowns: [0.2, 0.35, 0.5, 0.7]
+  drift_alert: 0.10
+
+telegram:
+  enabled: false    # token e chat id SOLO in variabili d'ambiente (.env), mai qui
+  token_env: TELEGRAM_BOT_TOKEN
+  chat_id_env: TELEGRAM_CHAT_ID
+
+ibkr:
+  host: 127.0.0.1
+  port: 4002
+  client_id: 31
+  account: ""
+  currency: EUR
+  limit_slippage: 0.003
+
+# Per cambiare un ETF (verifica sempre ISIN e TER nel KID):
+# assets:
+#   WORLD: {name: "Vanguard FTSE All-World UCITS ETF (Acc)", isin: IE00BK5BQT80, yahoo: VWCE.DE, ibkr_symbol: VWCE}
