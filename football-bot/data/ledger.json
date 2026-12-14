@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 54.81,
+  "bankroll": 49.81,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1421,6 +1421,55 @@
           "xg": [
             1.97,
             1.86
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "S0028",
+      "created_at": "2026-12-14T05:38:28Z",
+      "stake": 5.0,
+      "total_odds": 2.073,
+      "prob": 0.409,
+      "tier": "proposta",
+      "status": "pending",
+      "legs": [
+        {
+          "match_id": "I1|2026-12-14|Juventus|Monza",
+          "league": "I1",
+          "kickoff": "2026-12-14T19:45:00Z",
+          "home": "Juventus",
+          "away": "Monza",
+          "pick": "1",
+          "market": "1X2",
+          "odds": 1.41,
+          "prob": 0.6582,
+          "model_prob": 0.6484,
+          "market_prob": 0.668,
+          "xg": [
+            2.29,
+            1.03
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        },
+        {
+          "match_id": "T1|2026-12-14|Gaziantep|Besiktas",
+          "league": "T1",
+          "kickoff": "2026-12-14T17:00:00Z",
+          "home": "Gaziantep",
+          "away": "Besiktas",
+          "pick": "2",
+          "market": "1X2",
+          "odds": 1.47,
+          "prob": 0.6214,
+          "model_prob": 0.6172,
+          "market_prob": 0.6256,
+          "xg": [
+            0.96,
+            2.05
           ],
           "basis": "modello+mercato",
           "status": "pending"
