@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-18T19:43:15Z",
-  "decision": "Giocata S0029 proposta del giorno (regole larghe): 2 eventi @ 1.973 (prob. stimata 47%).",
+  "run_at": "2026-12-19T13:07:38Z",
+  "decision": "Giocata S0030 di valore (regole rigide): 2 eventi @ 2.085 (prob. stimata 50%).",
   "sources": {
-    "football-data.co.uk": "ok (68 partite nei prossimi giorni)",
+    "football-data.co.uk": "ok (58 partite nei prossimi giorni)",
     "the-odds-api UCL": "ODDS_API_KEY mancante",
     "the-odds-api UEL": "ODDS_API_KEY mancante",
     "the-odds-api UECL": "ODDS_API_KEY mancante",
@@ -11,48 +11,48 @@
   "proposals": [
     {
       "date": "2026-12-19",
-      "matches": 34,
+      "matches": 24,
       "tier": "proposta",
-      "total_odds": 1.973,
-      "prob": 0.4694,
+      "total_odds": 2.018,
+      "prob": 0.4586,
       "legs": [
         {
-          "match_id": "E0|2026-12-19|Bournemouth|Coventry",
-          "league": "E0",
-          "kickoff": "2026-12-19T15:00:00Z",
-          "home": "Bournemouth",
-          "away": "Coventry",
+          "match_id": "T1|2026-12-19|Galatasaray|Alanyaspor",
+          "league": "T1",
+          "kickoff": "2026-12-19T16:00:00Z",
+          "home": "Galatasaray",
+          "away": "Alanyaspor",
           "pick": "1",
           "market": "1X2",
-          "odds": 1.38,
-          "prob": 0.6872,
-          "model_prob": 0.6916,
-          "market_prob": 0.6827,
+          "odds": 1.18,
+          "prob": 0.7712,
+          "model_prob": 0.7606,
+          "market_prob": 0.7818,
           "xg": [
-            2.49,
-            1.0
+            2.61,
+            0.78
           ],
           "basis": "modello+mercato",
           "eligible": false
         },
         {
-          "match_id": "SP1|2026-12-19|Sevilla|Santander",
+          "match_id": "SP1|2026-12-19|Valencia|Espanol",
           "league": "SP1",
-          "kickoff": "2026-12-19T13:00:00Z",
-          "home": "Sevilla",
-          "away": "Santander",
-          "pick": "O25",
+          "kickoff": "2026-12-19T15:15:00Z",
+          "home": "Valencia",
+          "away": "Espanol",
+          "pick": "U25",
           "market": "OU25",
-          "odds": 1.43,
-          "prob": 0.683,
-          "model_prob": 0.7131,
-          "market_prob": 0.6529,
+          "odds": 1.71,
+          "prob": 0.5946,
+          "model_prob": 0.6428,
+          "market_prob": 0.5464,
           "xg": [
-            2.3,
-            1.39
+            1.19,
+            0.93
           ],
           "basis": "modello+mercato",
-          "eligible": false
+          "eligible": true
         }
       ]
     },
@@ -61,7 +61,7 @@
       "matches": 31,
       "tier": "proposta",
       "total_odds": 1.932,
-      "prob": 0.5165,
+      "prob": 0.5164,
       "legs": [
         {
           "match_id": "N1|2026-12-20|Cambuur|Groningen",
@@ -72,7 +72,7 @@
           "pick": "O25",
           "market": "OU25",
           "odds": 1.39,
-          "prob": 0.7487,
+          "prob": 0.7486,
           "model_prob": 0.8267,
           "market_prob": 0.6706,
           "xg": [
@@ -91,8 +91,8 @@
           "pick": "1",
           "market": "1X2",
           "odds": 1.39,
-          "prob": 0.6899,
-          "model_prob": 0.7144,
+          "prob": 0.6898,
+          "model_prob": 0.7143,
           "market_prob": 0.6654,
           "xg": [
             2.38,
@@ -120,7 +120,7 @@
           "market": "OU25",
           "odds": 1.53,
           "prob": 0.6597,
-          "model_prob": 0.7107,
+          "model_prob": 0.7106,
           "market_prob": 0.6087,
           "xg": [
             1.98,
@@ -139,7 +139,7 @@
           "market": "1X2",
           "odds": 1.44,
           "prob": 0.5976,
-          "model_prob": 0.5564,
+          "model_prob": 0.5563,
           "market_prob": 0.6389,
           "xg": [
             1.5,
@@ -161,7 +161,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.39,
-      "prob": 0.7487,
+      "prob": 0.7486,
       "model_prob": 0.8267,
       "market_prob": 0.6706,
       "xg": [
@@ -180,7 +180,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.5,
-      "prob": 0.6722,
+      "prob": 0.6721,
       "model_prob": 0.7212,
       "market_prob": 0.6231,
       "xg": [
@@ -200,7 +200,7 @@
       "market": "OU25",
       "odds": 1.53,
       "prob": 0.6597,
-      "model_prob": 0.7107,
+      "model_prob": 0.7106,
       "market_prob": 0.6087,
       "xg": [
         1.98,
@@ -257,7 +257,7 @@
       "market": "1X2",
       "odds": 1.75,
       "prob": 0.5906,
-      "model_prob": 0.6451,
+      "model_prob": 0.645,
       "market_prob": 0.5361,
       "xg": [
         2.51,
@@ -276,7 +276,7 @@
       "market": "OU25",
       "odds": 1.71,
       "prob": 0.5881,
-      "model_prob": 0.6323,
+      "model_prob": 0.6322,
       "market_prob": 0.544,
       "xg": [
         1.71,
@@ -294,8 +294,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.73,
-      "prob": 0.5803,
-      "model_prob": 0.6327,
+      "prob": 0.5802,
+      "model_prob": 0.6326,
       "market_prob": 0.5279,
       "xg": [
         2.06,
@@ -313,11 +313,11 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.13,
-      "prob": 0.8627,
-      "model_prob": 0.8971,
+      "prob": 0.8626,
+      "model_prob": 0.897,
       "market_prob": 0.8283,
       "xg": [
-        4.22,
+        4.21,
         1.07
       ],
       "basis": "modello+mercato",
@@ -336,7 +336,7 @@
       "model_prob": 0.8811,
       "market_prob": 0.8401,
       "xg": [
-        4.22,
+        4.21,
         1.07
       ],
       "basis": "modello+mercato",
@@ -351,8 +351,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.12,
-      "prob": 0.8294,
-      "model_prob": 0.8268,
+      "prob": 0.8293,
+      "model_prob": 0.8267,
       "market_prob": 0.832,
       "xg": [
         3.31,
@@ -390,10 +390,10 @@
       "market": "1X2",
       "odds": 1.18,
       "prob": 0.7712,
-      "model_prob": 0.7607,
+      "model_prob": 0.7606,
       "market_prob": 0.7818,
       "xg": [
-        2.62,
+        2.61,
         0.78
       ],
       "basis": "modello+mercato",
@@ -408,7 +408,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.22,
-      "prob": 0.7587,
+      "prob": 0.7586,
       "model_prob": 0.7479,
       "market_prob": 0.7694,
       "xg": [
@@ -427,8 +427,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.3,
-      "prob": 0.7301,
-      "model_prob": 0.7377,
+      "prob": 0.73,
+      "model_prob": 0.7376,
       "market_prob": 0.7225,
       "xg": [
         2.46,
@@ -447,7 +447,7 @@
       "market": "1X2",
       "odds": 1.22,
       "prob": 0.6996,
-      "model_prob": 0.6327,
+      "model_prob": 0.6326,
       "market_prob": 0.7666,
       "xg": [
         0.87,
@@ -466,7 +466,7 @@
       "market": "1X2",
       "odds": 1.36,
       "prob": 0.6942,
-      "model_prob": 0.6985,
+      "model_prob": 0.6984,
       "market_prob": 0.6899,
       "xg": [
         2.29,
@@ -484,8 +484,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.39,
-      "prob": 0.6899,
-      "model_prob": 0.7144,
+      "prob": 0.6898,
+      "model_prob": 0.7143,
       "market_prob": 0.6654,
       "xg": [
         2.38,
@@ -503,31 +503,12 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.38,
-      "prob": 0.6872,
-      "model_prob": 0.6916,
+      "prob": 0.6871,
+      "model_prob": 0.6915,
       "market_prob": 0.6827,
       "xg": [
         2.49,
         1.0
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "SP1|2026-12-19|Sevilla|Santander",
-      "league": "SP1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Sevilla",
-      "away": "Santander",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.43,
-      "prob": 0.683,
-      "model_prob": 0.7131,
-      "market_prob": 0.6529,
-      "xg": [
-        2.3,
-        1.39
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -546,7 +527,7 @@
       "market_prob": 0.6761,
       "xg": [
         1.74,
-        1.82
+        1.81
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -599,10 +580,10 @@
       "market": "OU25",
       "odds": 1.34,
       "prob": 0.6777,
-      "model_prob": 0.6593,
+      "model_prob": 0.6592,
       "market_prob": 0.6961,
       "xg": [
-        2.62,
+        2.61,
         0.78
       ],
       "basis": "modello+mercato",
@@ -618,7 +599,7 @@
       "market": "OU25",
       "odds": 1.3,
       "prob": 0.6721,
-      "model_prob": 0.6237,
+      "model_prob": 0.6238,
       "market_prob": 0.7204,
       "xg": [
         1.62,
@@ -637,7 +618,7 @@
       "market": "1X2",
       "odds": 1.44,
       "prob": 0.6688,
-      "model_prob": 0.7003,
+      "model_prob": 0.7002,
       "market_prob": 0.6373,
       "xg": [
         2.15,
@@ -675,7 +656,7 @@
       "market": "OU25",
       "odds": 1.44,
       "prob": 0.6635,
-      "model_prob": 0.6799,
+      "model_prob": 0.6798,
       "market_prob": 0.6471,
       "xg": [
         1.47,
@@ -713,30 +694,11 @@
       "market": "1X2",
       "odds": 1.45,
       "prob": 0.653,
-      "model_prob": 0.6613,
+      "model_prob": 0.6612,
       "market_prob": 0.6448,
       "xg": [
         2.64,
         1.27
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-19|Konyaspor|Eyupspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T10:30:00Z",
-      "home": "Konyaspor",
-      "away": "Eyupspor",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.3,
-      "prob": 0.6512,
-      "model_prob": 0.5941,
-      "market_prob": 0.7083,
-      "xg": [
-        1.68,
-        0.73
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -751,7 +713,7 @@
       "market": "1X2",
       "odds": 1.36,
       "prob": 0.6511,
-      "model_prob": 0.6248,
+      "model_prob": 0.6247,
       "market_prob": 0.6774,
       "xg": [
         2.28,
@@ -770,7 +732,7 @@
       "market": "OU25",
       "odds": 1.52,
       "prob": 0.6469,
-      "model_prob": 0.6777,
+      "model_prob": 0.6776,
       "market_prob": 0.6162,
       "xg": [
         2.49,
@@ -794,25 +756,6 @@
       "xg": [
         2.38,
         0.82
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-19|Buyuksehyr|Erzurumspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Buyuksehyr",
-      "away": "Erzurumspor",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.55,
-      "prob": 0.6387,
-      "model_prob": 0.6836,
-      "market_prob": 0.5939,
-      "xg": [
-        2.17,
-        0.79
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -883,8 +826,8 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.51,
-      "prob": 0.624,
-      "model_prob": 0.6283,
+      "prob": 0.6239,
+      "model_prob": 0.6282,
       "market_prob": 0.6196,
       "xg": [
         2.46,
@@ -902,8 +845,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.57,
-      "prob": 0.6178,
-      "model_prob": 0.6379,
+      "prob": 0.6177,
+      "model_prob": 0.6378,
       "market_prob": 0.5976,
       "xg": [
         2.03,
@@ -979,7 +922,7 @@
       "market": "1X2",
       "odds": 1.45,
       "prob": 0.6115,
-      "model_prob": 0.5822,
+      "model_prob": 0.5821,
       "market_prob": 0.6408,
       "xg": [
         2.11,
@@ -997,8 +940,8 @@
       "pick": "2",
       "market": "1X2",
       "odds": 1.59,
-      "prob": 0.6001,
-      "model_prob": 0.6154,
+      "prob": 0.6,
+      "model_prob": 0.6153,
       "market_prob": 0.5848,
       "xg": [
         1.15,
@@ -1017,7 +960,7 @@
       "market": "1X2",
       "odds": 1.44,
       "prob": 0.5976,
-      "model_prob": 0.5564,
+      "model_prob": 0.5563,
       "market_prob": 0.6389,
       "xg": [
         1.5,
@@ -1036,30 +979,11 @@
       "market": "OU25",
       "odds": 1.53,
       "prob": 0.5967,
-      "model_prob": 0.5856,
+      "model_prob": 0.5857,
       "market_prob": 0.6077,
       "xg": [
         1.25,
         1.79
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "SP1|2026-12-19|Sevilla|Santander",
-      "league": "SP1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Sevilla",
-      "away": "Santander",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.53,
-      "prob": 0.5934,
-      "model_prob": 0.5736,
-      "market_prob": 0.6132,
-      "xg": [
-        2.3,
-        1.39
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1092,7 +1016,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.79,
-      "prob": 0.5821,
+      "prob": 0.582,
       "model_prob": 0.6427,
       "market_prob": 0.5214,
       "xg": [
@@ -1150,49 +1074,11 @@
       "market": "OU25",
       "odds": 1.39,
       "prob": 0.5773,
-      "model_prob": 0.4801,
+      "model_prob": 0.4802,
       "market_prob": 0.6745,
       "xg": [
         1.54,
         1.06
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-19|Brentford|Newcastle",
-      "league": "E0",
-      "kickoff": "2026-12-19T12:30:00Z",
-      "home": "Brentford",
-      "away": "Newcastle",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.58,
-      "prob": 0.5736,
-      "model_prob": 0.5555,
-      "market_prob": 0.5917,
-      "xg": [
-        1.85,
-        1.05
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-19|Buyuksehyr|Erzurumspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Buyuksehyr",
-      "away": "Erzurumspor",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.61,
-      "prob": 0.5729,
-      "model_prob": 0.5685,
-      "market_prob": 0.5774,
-      "xg": [
-        2.17,
-        0.79
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1282,31 +1168,12 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.64,
-      "prob": 0.5611,
+      "prob": 0.5612,
       "model_prob": 0.5516,
       "market_prob": 0.5707,
       "xg": [
         2.03,
         0.86
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Carrarese|Avellino",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Carrarese",
-      "away": "Avellino",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.74,
-      "prob": 0.5587,
-      "model_prob": 0.5838,
-      "market_prob": 0.5335,
-      "xg": [
-        1.3,
-        1.05
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1320,7 +1187,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.71,
-      "prob": 0.5558,
+      "prob": 0.5557,
       "model_prob": 0.5639,
       "market_prob": 0.5476,
       "xg": [
@@ -1339,7 +1206,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.76,
-      "prob": 0.5539,
+      "prob": 0.5538,
       "model_prob": 0.5758,
       "market_prob": 0.5319,
       "xg": [
@@ -1358,7 +1225,7 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.62,
-      "prob": 0.5503,
+      "prob": 0.5502,
       "model_prob": 0.521,
       "market_prob": 0.5795,
       "xg": [
@@ -1445,25 +1312,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Padova|Cesena",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Padova",
-      "away": "Cesena",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.85,
-      "prob": 0.545,
-      "model_prob": 0.59,
-      "market_prob": 0.5,
-      "xg": [
-        1.22,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "SP1|2026-12-19|Osasuna|Villarreal",
       "league": "SP1",
       "kickoff": "2026-12-19T17:30:00Z",
@@ -1502,25 +1350,6 @@
       "eligible": false
     },
     {
-      "match_id": "I1|2026-12-19|Sassuolo|Parma",
-      "league": "I1",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Sassuolo",
-      "away": "Parma",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.92,
-      "prob": 0.5382,
-      "model_prob": 0.5897,
-      "market_prob": 0.4866,
-      "xg": [
-        1.34,
-        0.99
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-19|Empoli|Sampdoria",
       "league": "I2",
       "kickoff": "2026-12-19T16:15:00Z",
@@ -1548,7 +1377,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.61,
-      "prob": 0.5286,
+      "prob": 0.5287,
       "model_prob": 0.4755,
       "market_prob": 0.5818,
       "xg": [
@@ -1567,50 +1396,12 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.91,
-      "prob": 0.5275,
+      "prob": 0.5274,
       "model_prob": 0.5697,
       "market_prob": 0.4852,
       "xg": [
         2.06,
         0.91
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Vicenza|Sudtirol",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Vicenza",
-      "away": "Sudtirol",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.69,
-      "prob": 0.5244,
-      "model_prob": 0.5006,
-      "market_prob": 0.5481,
-      "xg": [
-        1.29,
-        1.38
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I1|2026-12-19|Milan|Como",
-      "league": "I1",
-      "kickoff": "2026-12-19T17:00:00Z",
-      "home": "Milan",
-      "away": "Como",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.01,
-      "prob": 0.5222,
-      "model_prob": 0.5789,
-      "market_prob": 0.4654,
-      "xg": [
-        1.2,
-        1.16
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1624,12 +1415,31 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.57,
-      "prob": 0.5221,
-      "model_prob": 0.4498,
+      "prob": 0.5222,
+      "model_prob": 0.45,
       "market_prob": 0.5943,
       "xg": [
         1.26,
         1.21
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I1|2026-12-19|Milan|Como",
+      "league": "I1",
+      "kickoff": "2026-12-19T17:00:00Z",
+      "home": "Milan",
+      "away": "Como",
+      "pick": "U25",
+      "market": "OU25",
+      "odds": 2.01,
+      "prob": 0.5221,
+      "model_prob": 0.5789,
+      "market_prob": 0.4654,
+      "xg": [
+        1.2,
+        1.16
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1654,63 +1464,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Juve Stabia|Mantova",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Juve Stabia",
-      "away": "Mantova",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.69,
-      "prob": 0.5205,
-      "model_prob": 0.4916,
-      "market_prob": 0.5493,
-      "xg": [
-        1.39,
-        1.25
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Benevento|Pisa",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Benevento",
-      "away": "Pisa",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.83,
-      "prob": 0.5202,
-      "model_prob": 0.5336,
-      "market_prob": 0.5067,
-      "xg": [
-        1.6,
-        1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-19|Brentford|Newcastle",
-      "league": "E0",
-      "kickoff": "2026-12-19T12:30:00Z",
-      "home": "Brentford",
-      "away": "Newcastle",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.95,
-      "prob": 0.5179,
-      "model_prob": 0.5518,
-      "market_prob": 0.4839,
-      "xg": [
-        1.85,
-        1.05
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I1|2026-12-19|Roma|Juventus",
       "league": "I1",
       "kickoff": "2026-12-19T19:45:00Z",
@@ -1720,30 +1473,11 @@
       "market": "1X2",
       "odds": 1.92,
       "prob": 0.5164,
-      "model_prob": 0.5439,
+      "model_prob": 0.5438,
       "market_prob": 0.4889,
       "xg": [
         1.8,
         1.04
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-19|Konyaspor|Eyupspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T10:30:00Z",
-      "home": "Konyaspor",
-      "away": "Eyupspor",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.99,
-      "prob": 0.5162,
-      "model_prob": 0.5659,
-      "market_prob": 0.4665,
-      "xg": [
-        1.68,
-        0.73
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1796,7 +1530,7 @@
       "market": "OU25",
       "odds": 1.62,
       "prob": 0.5144,
-      "model_prob": 0.455,
+      "model_prob": 0.4551,
       "market_prob": 0.5737,
       "xg": [
         1.29,
@@ -1814,8 +1548,8 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.29,
-      "prob": 0.5132,
-      "model_prob": 0.6212,
+      "prob": 0.5131,
+      "model_prob": 0.6211,
       "market_prob": 0.4052,
       "xg": [
         1.5,
@@ -1891,7 +1625,7 @@
       "market": "1X2",
       "odds": 1.78,
       "prob": 0.5064,
-      "model_prob": 0.4848,
+      "model_prob": 0.4847,
       "market_prob": 0.5281,
       "xg": [
         1.63,
@@ -1910,7 +1644,7 @@
       "market": "OU25",
       "odds": 1.83,
       "prob": 0.5047,
-      "model_prob": 0.5001,
+      "model_prob": 0.5,
       "market_prob": 0.5094,
       "xg": [
         1.17,
@@ -1967,7 +1701,7 @@
       "market": "OU25",
       "odds": 1.7,
       "prob": 0.5021,
-      "model_prob": 0.4574,
+      "model_prob": 0.4575,
       "market_prob": 0.5467,
       "xg": [
         1.25,
@@ -1986,7 +1720,7 @@
       "market": "1X2",
       "odds": 1.8,
       "prob": 0.5012,
-      "model_prob": 0.4799,
+      "model_prob": 0.4798,
       "market_prob": 0.5225,
       "xg": [
         1.32,
@@ -2043,7 +1777,7 @@
       "market": "OU25",
       "odds": 2.05,
       "prob": 0.4979,
-      "model_prob": 0.5426,
+      "model_prob": 0.5425,
       "market_prob": 0.4533,
       "xg": [
         1.25,
@@ -2081,7 +1815,7 @@
       "market": "OU25",
       "odds": 1.9,
       "prob": 0.4953,
-      "model_prob": 0.4999,
+      "model_prob": 0.5,
       "market_prob": 0.4906,
       "xg": [
         1.17,
@@ -2137,8 +1871,8 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.56,
-      "prob": 0.4868,
-      "model_prob": 0.3788,
+      "prob": 0.4869,
+      "model_prob": 0.3789,
       "market_prob": 0.5948,
       "xg": [
         1.5,
@@ -2157,7 +1891,7 @@
       "market": "OU25",
       "odds": 2.18,
       "prob": 0.4856,
-      "model_prob": 0.545,
+      "model_prob": 0.5449,
       "market_prob": 0.4263,
       "xg": [
         1.29,
@@ -2205,25 +1939,6 @@
       "eligible": false
     },
     {
-      "match_id": "T1|2026-12-19|Konyaspor|Eyupspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T10:30:00Z",
-      "home": "Konyaspor",
-      "away": "Eyupspor",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.74,
-      "prob": 0.4838,
-      "model_prob": 0.4341,
-      "market_prob": 0.5335,
-      "xg": [
-        1.68,
-        0.73
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "D1|2026-12-20|Union Berlin|Hoffenheim",
       "league": "D1",
       "kickoff": "2026-12-20T16:30:00Z",
@@ -2233,68 +1948,11 @@
       "market": "1X2",
       "odds": 1.77,
       "prob": 0.481,
-      "model_prob": 0.4325,
+      "model_prob": 0.4324,
       "market_prob": 0.5295,
       "xg": [
         1.37,
         1.65
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Benevento|Pisa",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Benevento",
-      "away": "Pisa",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.88,
-      "prob": 0.4798,
-      "model_prob": 0.4664,
-      "market_prob": 0.4933,
-      "xg": [
-        1.6,
-        1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Juve Stabia|Mantova",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Juve Stabia",
-      "away": "Mantova",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.06,
-      "prob": 0.4795,
-      "model_prob": 0.5084,
-      "market_prob": 0.4507,
-      "xg": [
-        1.39,
-        1.25
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "D1|2026-12-20|Schalke 04|M'gladbach",
-      "league": "D1",
-      "kickoff": "2026-12-20T18:30:00Z",
-      "home": "Schalke 04",
-      "away": "M'gladbach",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.3,
-      "prob": 0.4779,
-      "model_prob": 0.5502,
-      "market_prob": 0.4057,
-      "xg": [
-        1.26,
-        1.21
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2308,12 +1966,31 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.75,
-      "prob": 0.4778,
+      "prob": 0.4779,
       "model_prob": 0.4211,
       "market_prob": 0.5346,
       "xg": [
         1.2,
         1.16
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-20|Schalke 04|M'gladbach",
+      "league": "D1",
+      "kickoff": "2026-12-20T18:30:00Z",
+      "home": "Schalke 04",
+      "away": "M'gladbach",
+      "pick": "U25",
+      "market": "OU25",
+      "odds": 2.3,
+      "prob": 0.4778,
+      "model_prob": 0.55,
+      "market_prob": 0.4057,
+      "xg": [
+        1.26,
+        1.21
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2338,25 +2015,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Vicenza|Sudtirol",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Vicenza",
-      "away": "Sudtirol",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.05,
-      "prob": 0.4756,
-      "model_prob": 0.4994,
-      "market_prob": 0.4519,
-      "xg": [
-        1.29,
-        1.38
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-20|Catanzaro|Arezzo",
       "league": "I2",
       "kickoff": "2026-12-20T14:00:00Z",
@@ -2365,7 +2023,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.8,
-      "prob": 0.4725,
+      "prob": 0.4726,
       "model_prob": 0.4303,
       "market_prob": 0.5148,
       "xg": [
@@ -2384,7 +2042,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.24,
-      "prob": 0.4714,
+      "prob": 0.4713,
       "model_prob": 0.5245,
       "market_prob": 0.4182,
       "xg": [
@@ -2441,8 +2099,8 @@
       "pick": "2",
       "market": "1X2",
       "odds": 2.18,
-      "prob": 0.4682,
-      "model_prob": 0.5062,
+      "prob": 0.4681,
+      "model_prob": 0.5061,
       "market_prob": 0.4301,
       "xg": [
         1.11,
@@ -2461,7 +2119,7 @@
       "market": "1X2",
       "odds": 2.14,
       "prob": 0.4675,
-      "model_prob": 0.5014,
+      "model_prob": 0.5013,
       "market_prob": 0.4336,
       "xg": [
         1.47,
@@ -2490,25 +2148,6 @@
       "eligible": false
     },
     {
-      "match_id": "I1|2026-12-19|Sassuolo|Parma",
-      "league": "I1",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Sassuolo",
-      "away": "Parma",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.89,
-      "prob": 0.4672,
-      "model_prob": 0.4366,
-      "market_prob": 0.4978,
-      "xg": [
-        1.34,
-        0.99
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I1|2026-12-20|Torino|Cagliari",
       "league": "I1",
       "kickoff": "2026-12-20T14:00:00Z",
@@ -2518,7 +2157,7 @@
       "market": "1X2",
       "odds": 1.98,
       "prob": 0.4646,
-      "model_prob": 0.4558,
+      "model_prob": 0.4557,
       "market_prob": 0.4735,
       "xg": [
         1.42,
@@ -2542,25 +2181,6 @@
       "xg": [
         1.33,
         1.24
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I1|2026-12-19|Sassuolo|Parma",
-      "league": "I1",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Sassuolo",
-      "away": "Parma",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.82,
-      "prob": 0.4618,
-      "model_prob": 0.4103,
-      "market_prob": 0.5134,
-      "xg": [
-        1.34,
-        0.99
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2618,25 +2238,6 @@
       "xg": [
         1.98,
         1.69
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Padova|Cesena",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Padova",
-      "away": "Cesena",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.85,
-      "prob": 0.455,
-      "model_prob": 0.41,
-      "market_prob": 0.5,
-      "xg": [
-        1.22,
-        1.1
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2745,7 +2346,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 2.0,
-      "prob": 0.4461,
+      "prob": 0.4462,
       "model_prob": 0.4242,
       "market_prob": 0.4681,
       "xg": [
@@ -2764,31 +2365,12 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 2.07,
-      "prob": 0.4442,
+      "prob": 0.4443,
       "model_prob": 0.4361,
       "market_prob": 0.4524,
       "xg": [
         1.42,
         1.0
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Carrarese|Avellino",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Carrarese",
-      "away": "Avellino",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.99,
-      "prob": 0.4413,
-      "model_prob": 0.4162,
-      "market_prob": 0.4665,
-      "xg": [
-        1.3,
-        1.05
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2821,7 +2403,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.18,
-      "prob": 0.4389,
+      "prob": 0.4388,
       "model_prob": 0.4484,
       "market_prob": 0.4293,
       "xg": [
@@ -2865,25 +2447,6 @@
       "xg": [
         1.87,
         1.12
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Benevento|Pisa",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Benevento",
-      "away": "Pisa",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.22,
-      "prob": 0.4344,
-      "model_prob": 0.4562,
-      "market_prob": 0.4125,
-      "xg": [
-        1.6,
-        1.21
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2936,49 +2499,11 @@
       "market": "1X2",
       "odds": 1.97,
       "prob": 0.4274,
-      "model_prob": 0.3808,
+      "model_prob": 0.3809,
       "market_prob": 0.474,
       "xg": [
         1.62,
         1.59
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-19|Buyuksehyr|Erzurumspor",
-      "league": "T1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Buyuksehyr",
-      "away": "Erzurumspor",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.2,
-      "prob": 0.4271,
-      "model_prob": 0.4315,
-      "market_prob": 0.4226,
-      "xg": [
-        2.17,
-        0.79
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-19|Brentford|Newcastle",
-      "league": "E0",
-      "kickoff": "2026-12-19T12:30:00Z",
-      "home": "Brentford",
-      "away": "Newcastle",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.29,
-      "prob": 0.4264,
-      "model_prob": 0.4445,
-      "market_prob": 0.4083,
-      "xg": [
-        1.85,
-        1.05
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -3012,7 +2537,7 @@
       "market": "1X2",
       "odds": 2.54,
       "prob": 0.4238,
-      "model_prob": 0.4819,
+      "model_prob": 0.4818,
       "market_prob": 0.3658,
       "xg": [
         1.76,
@@ -3031,7 +2556,7 @@
       "market": "OU25",
       "odds": 2.88,
       "prob": 0.4227,
-      "model_prob": 0.5199,
+      "model_prob": 0.5198,
       "market_prob": 0.3255,
       "xg": [
         1.54,
@@ -3144,7 +2669,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.95,
-      "prob": 0.4179,
+      "prob": 0.418,
       "model_prob": 0.3573,
       "market_prob": 0.4786,
       "xg": [
@@ -3174,25 +2699,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Carrarese|Avellino",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Carrarese",
-      "away": "Avellino",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.19,
-      "prob": 0.4139,
-      "model_prob": 0.4103,
-      "market_prob": 0.4176,
-      "xg": [
-        1.3,
-        1.05
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-19|Cercle Brugge|Waregem",
       "league": "B1",
       "kickoff": "2026-12-19T17:15:00Z",
@@ -3202,7 +2708,7 @@
       "market": "OU25",
       "odds": 2.04,
       "prob": 0.4119,
-      "model_prob": 0.3677,
+      "model_prob": 0.3678,
       "market_prob": 0.456,
       "xg": [
         1.71,
@@ -3258,8 +2764,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 2.12,
-      "prob": 0.404,
-      "model_prob": 0.3664,
+      "prob": 0.4041,
+      "model_prob": 0.3665,
       "market_prob": 0.4416,
       "xg": [
         1.26,
@@ -3278,7 +2784,7 @@
       "market": "OU25",
       "odds": 2.37,
       "prob": 0.4033,
-      "model_prob": 0.4144,
+      "model_prob": 0.4143,
       "market_prob": 0.3923,
       "xg": [
         1.25,
@@ -3297,11 +2803,11 @@
       "market": "1X2",
       "odds": 2.12,
       "prob": 0.4031,
-      "model_prob": 0.3674,
+      "model_prob": 0.3675,
       "market_prob": 0.4388,
       "xg": [
         1.74,
-        1.82
+        1.81
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -3316,7 +2822,7 @@
       "market": "1X2",
       "odds": 2.22,
       "prob": 0.4007,
-      "model_prob": 0.3861,
+      "model_prob": 0.386,
       "market_prob": 0.4153,
       "xg": [
         1.47,
@@ -3468,7 +2974,7 @@
       "market": "1X2",
       "odds": 2.14,
       "prob": 0.3818,
-      "model_prob": 0.3365,
+      "model_prob": 0.3364,
       "market_prob": 0.4272,
       "xg": [
         1.33,
@@ -3486,8 +2992,8 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.46,
-      "prob": 0.376,
-      "model_prob": 0.3717,
+      "prob": 0.3761,
+      "model_prob": 0.3718,
       "market_prob": 0.3804,
       "xg": [
         2.46,
@@ -3524,8 +3030,8 @@
       "pick": "2",
       "market": "1X2",
       "odds": 3.08,
-      "prob": 0.3739,
-      "model_prob": 0.4434,
+      "prob": 0.3738,
+      "model_prob": 0.4433,
       "market_prob": 0.3044,
       "xg": [
         1.15,
@@ -3563,30 +3069,11 @@
       "market": "1X2",
       "odds": 2.47,
       "prob": 0.3713,
-      "model_prob": 0.3623,
+      "model_prob": 0.3624,
       "market_prob": 0.3802,
       "xg": [
         1.3,
         1.28
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Juve Stabia|Mantova",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Juve Stabia",
-      "away": "Mantova",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.22,
-      "prob": 0.371,
-      "model_prob": 0.3293,
-      "market_prob": 0.4126,
-      "xg": [
-        1.39,
-        1.25
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -3601,7 +3088,7 @@
       "market": "1X2",
       "odds": 2.23,
       "prob": 0.3705,
-      "model_prob": 0.3191,
+      "model_prob": 0.3192,
       "market_prob": 0.4219,
       "xg": [
         1.21,
@@ -3658,7 +3145,7 @@
       "market": "1X2",
       "odds": 2.52,
       "prob": 0.3668,
-      "model_prob": 0.3606,
+      "model_prob": 0.3607,
       "market_prob": 0.373,
       "xg": [
         1.2,
@@ -3687,25 +3174,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Padova|Cesena",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Padova",
-      "away": "Cesena",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.27,
-      "prob": 0.3611,
-      "model_prob": 0.3188,
-      "market_prob": 0.4033,
-      "xg": [
-        1.22,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-20|St Truiden|Kortrijk",
       "league": "B1",
       "kickoff": "2026-12-20T15:00:00Z",
@@ -3725,25 +3193,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Vicenza|Sudtirol",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Vicenza",
-      "away": "Sudtirol",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.72,
-      "prob": 0.3591,
-      "model_prob": 0.3811,
-      "market_prob": 0.3372,
-      "xg": [
-        1.29,
-        1.38
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "N1|2026-12-20|Feyenoord|Twente",
       "league": "N1",
       "kickoff": "2026-12-20T13:30:00Z",
@@ -3757,7 +3206,7 @@
       "market_prob": 0.3196,
       "xg": [
         1.74,
-        1.82
+        1.81
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -3772,49 +3221,11 @@
       "market": "1X2",
       "odds": 2.38,
       "prob": 0.3555,
-      "model_prob": 0.3173,
+      "model_prob": 0.3174,
       "market_prob": 0.3936,
       "xg": [
         0.99,
         1.07
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Vicenza|Sudtirol",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Vicenza",
-      "away": "Sudtirol",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.48,
-      "prob": 0.3548,
-      "model_prob": 0.3397,
-      "market_prob": 0.3698,
-      "xg": [
-        1.29,
-        1.38
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Juve Stabia|Mantova",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Juve Stabia",
-      "away": "Mantova",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.88,
-      "prob": 0.354,
-      "model_prob": 0.3899,
-      "market_prob": 0.318,
-      "xg": [
-        1.39,
-        1.25
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -3829,7 +3240,7 @@
       "market": "OU25",
       "odds": 2.44,
       "prob": 0.3531,
-      "model_prob": 0.3223,
+      "model_prob": 0.3224,
       "market_prob": 0.3838,
       "xg": [
         2.49,
@@ -3848,7 +3259,7 @@
       "market": "1X2",
       "odds": 2.25,
       "prob": 0.349,
-      "model_prob": 0.2813,
+      "model_prob": 0.2814,
       "market_prob": 0.4166,
       "xg": [
         1.15,
@@ -3877,25 +3288,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Padova|Cesena",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Padova",
-      "away": "Cesena",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.89,
-      "prob": 0.3477,
-      "model_prob": 0.3787,
-      "market_prob": 0.3168,
-      "xg": [
-        1.22,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I1|2026-12-20|Fiorentina|Bologna",
       "league": "I1",
       "kickoff": "2026-12-20T11:30:00Z",
@@ -3905,7 +3297,7 @@
       "market": "1X2",
       "odds": 3.21,
       "prob": 0.3452,
-      "model_prob": 0.3973,
+      "model_prob": 0.3972,
       "market_prob": 0.2931,
       "xg": [
         1.21,
@@ -3943,7 +3335,7 @@
       "market": "OU25",
       "odds": 2.38,
       "prob": 0.3403,
-      "model_prob": 0.2893,
+      "model_prob": 0.2894,
       "market_prob": 0.3913,
       "xg": [
         1.98,
@@ -3981,7 +3373,7 @@
       "market": "OU25",
       "odds": 2.64,
       "prob": 0.3365,
-      "model_prob": 0.3201,
+      "model_prob": 0.3202,
       "market_prob": 0.3529,
       "xg": [
         1.47,
@@ -4000,7 +3392,7 @@
       "market": "1X2",
       "odds": 2.89,
       "prob": 0.3363,
-      "model_prob": 0.3535,
+      "model_prob": 0.3536,
       "market_prob": 0.319,
       "xg": [
         1.47,
@@ -4056,7 +3448,7 @@
       "pick": "1",
       "market": "1X2",
       "odds": 3.17,
-      "prob": 0.3335,
+      "prob": 0.3336,
       "model_prob": 0.3755,
       "market_prob": 0.2916,
       "xg": [
@@ -4075,7 +3467,7 @@
       "pick": "2",
       "market": "1X2",
       "odds": 3.05,
-      "prob": 0.333,
+      "prob": 0.3329,
       "model_prob": 0.3588,
       "market_prob": 0.3071,
       "xg": [
@@ -4095,7 +3487,7 @@
       "market": "1X2",
       "odds": 2.98,
       "prob": 0.3316,
-      "model_prob": 0.3557,
+      "model_prob": 0.3558,
       "market_prob": 0.3075,
       "xg": [
         1.25,
@@ -4124,6 +3516,25 @@
       "eligible": false
     },
     {
+      "match_id": "D1|2026-12-19|Elversberg|Hamburg",
+      "league": "D1",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "Elversberg",
+      "away": "Hamburg",
+      "pick": "U25",
+      "market": "OU25",
+      "odds": 2.48,
+      "prob": 0.3279,
+      "model_prob": 0.2788,
+      "market_prob": 0.3769,
+      "xg": [
+        2.51,
+        1.23
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
       "match_id": "D1|2026-12-19|RB Leipzig|Dortmund",
       "league": "D1",
       "kickoff": "2026-12-19T17:30:00Z",
@@ -4133,30 +3544,11 @@
       "market": "OU25",
       "odds": 3.35,
       "prob": 0.3279,
-      "model_prob": 0.3763,
+      "model_prob": 0.3762,
       "market_prob": 0.2796,
       "xg": [
         1.62,
         1.59
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "D1|2026-12-19|Elversberg|Hamburg",
-      "league": "D1",
-      "kickoff": "2026-12-19T14:30:00Z",
-      "home": "Elversberg",
-      "away": "Hamburg",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.48,
-      "prob": 0.3278,
-      "model_prob": 0.2788,
-      "market_prob": 0.3769,
-      "xg": [
-        2.51,
-        1.23
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -4171,7 +3563,7 @@
       "market": "1X2",
       "odds": 3.29,
       "prob": 0.3278,
-      "model_prob": 0.3776,
+      "model_prob": 0.3777,
       "market_prob": 0.2779,
       "xg": [
         1.33,
@@ -4190,7 +3582,7 @@
       "market": "1X2",
       "odds": 3.06,
       "prob": 0.3237,
-      "model_prob": 0.3415,
+      "model_prob": 0.3414,
       "market_prob": 0.306,
       "xg": [
         1.26,
@@ -4209,10 +3601,10 @@
       "market": "OU25",
       "odds": 3.07,
       "prob": 0.3223,
-      "model_prob": 0.3407,
+      "model_prob": 0.3408,
       "market_prob": 0.3039,
       "xg": [
-        2.62,
+        2.61,
         0.78
       ],
       "basis": "modello+mercato",
@@ -4289,26 +3681,7 @@
       "market_prob": 0.3239,
       "xg": [
         1.74,
-        1.82
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "SP1|2026-12-19|Sevilla|Santander",
-      "league": "SP1",
-      "kickoff": "2026-12-19T13:00:00Z",
-      "home": "Sevilla",
-      "away": "Santander",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.69,
-      "prob": 0.317,
-      "model_prob": 0.2869,
-      "market_prob": 0.3471,
-      "xg": [
-        2.3,
-        1.39
+        1.81
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -4399,7 +3772,7 @@
       "market": "1X2",
       "odds": 3.07,
       "prob": 0.296,
-      "model_prob": 0.2858,
+      "model_prob": 0.2857,
       "market_prob": 0.3062,
       "xg": [
         1.41,
@@ -4418,49 +3791,11 @@
       "market": "1X2",
       "odds": 2.91,
       "prob": 0.2945,
-      "model_prob": 0.2701,
+      "model_prob": 0.2702,
       "market_prob": 0.3189,
       "xg": [
         1.47,
         2.04
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Carrarese|Avellino",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Carrarese",
-      "away": "Avellino",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.15,
-      "prob": 0.2944,
-      "model_prob": 0.2986,
-      "market_prob": 0.2903,
-      "xg": [
-        1.3,
-        1.05
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Benevento|Pisa",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Benevento",
-      "away": "Pisa",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.97,
-      "prob": 0.2934,
-      "model_prob": 0.2785,
-      "market_prob": 0.3083,
-      "xg": [
-        1.6,
-        1.21
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -4480,44 +3815,6 @@
       "xg": [
         1.48,
         1.14
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Carrarese|Avellino",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Carrarese",
-      "away": "Avellino",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.13,
-      "prob": 0.2917,
-      "model_prob": 0.2912,
-      "market_prob": 0.2922,
-      "xg": [
-        1.3,
-        1.05
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Padova|Cesena",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Padova",
-      "away": "Cesena",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.27,
-      "prob": 0.2912,
-      "model_prob": 0.3025,
-      "market_prob": 0.28,
-      "xg": [
-        1.22,
-        1.1
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -4594,25 +3891,6 @@
       "xg": [
         1.53,
         1.31
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-19|Vicenza|Sudtirol",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Vicenza",
-      "away": "Sudtirol",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.13,
-      "prob": 0.2861,
-      "model_prob": 0.2792,
-      "market_prob": 0.293,
-      "xg": [
-        1.29,
-        1.38
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -4751,25 +4029,6 @@
       "eligible": false
     },
     {
-      "match_id": "I1|2026-12-19|Sassuolo|Parma",
-      "league": "I1",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Sassuolo",
-      "away": "Parma",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.58,
-      "prob": 0.28,
-      "model_prob": 0.2972,
-      "market_prob": 0.2628,
-      "xg": [
-        1.34,
-        0.99
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "D1|2026-12-20|Union Berlin|Hoffenheim",
       "league": "D1",
       "kickoff": "2026-12-20T16:30:00Z",
@@ -4846,25 +4105,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Juve Stabia|Mantova",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Juve Stabia",
-      "away": "Mantova",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.4,
-      "prob": 0.2751,
-      "model_prob": 0.2808,
-      "market_prob": 0.2694,
-      "xg": [
-        1.39,
-        1.25
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "D1|2026-12-20|Schalke 04|M'gladbach",
       "league": "D1",
       "kickoff": "2026-12-20T18:30:00Z",
@@ -4873,7 +4113,7 @@
       "pick": "X",
       "market": "1X2",
       "odds": 3.71,
-      "prob": 0.2723,
+      "prob": 0.2722,
       "model_prob": 0.2921,
       "market_prob": 0.2524,
       "xg": [
@@ -4884,31 +4124,791 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-19|Benevento|Pisa",
-      "league": "I2",
-      "kickoff": "2026-12-19T14:00:00Z",
-      "home": "Benevento",
-      "away": "Pisa",
+      "match_id": "B1|2026-12-20|St. Gilloise|Club Brugge",
+      "league": "B1",
+      "kickoff": "2026-12-20T17:30:00Z",
+      "home": "St. Gilloise",
+      "away": "Club Brugge",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 2.87,
+      "prob": 0.271,
+      "model_prob": 0.2213,
+      "market_prob": 0.3208,
+      "xg": [
+        1.76,
+        1.07
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "E0|2026-12-20|Nott'm Forest|Everton",
+      "league": "E0",
+      "kickoff": "2026-12-20T14:00:00Z",
+      "home": "Nott'm Forest",
+      "away": "Everton",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.41,
+      "prob": 0.2709,
+      "model_prob": 0.2662,
+      "market_prob": 0.2757,
+      "xg": [
+        1.37,
+        1.01
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-20|Celta|Ath Madrid",
+      "league": "SP1",
+      "kickoff": "2026-12-20T15:15:00Z",
+      "home": "Celta",
+      "away": "Ath Madrid",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.5,
+      "prob": 0.2708,
+      "model_prob": 0.2747,
+      "market_prob": 0.267,
+      "xg": [
+        1.17,
+        1.51
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-19|Osasuna|Villarreal",
+      "league": "SP1",
+      "kickoff": "2026-12-19T17:30:00Z",
+      "home": "Osasuna",
+      "away": "Villarreal",
+      "pick": "1",
+      "market": "1X2",
+      "odds": 3.09,
+      "prob": 0.27,
+      "model_prob": 0.2366,
+      "market_prob": 0.3035,
+      "xg": [
+        1.11,
+        1.71
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "T1|2026-12-20|Genclerbirligi|Corum",
+      "league": "T1",
+      "kickoff": "2026-12-20T10:30:00Z",
+      "home": "Genclerbirligi",
+      "away": "Corum",
       "pick": "X",
       "market": "1X2",
       "odds": 3.28,
-      "prob": 0.2722,
-      "model_prob": 0.2653,
-      "market_prob": 0.2792,
+      "prob": 0.2682,
+      "model_prob": 0.2563,
+      "market_prob": 0.2801,
       "xg": [
-        1.6,
-        1.21
+        1.65,
+        1.39
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Charleroi|Genk",
+      "league": "B1",
+      "kickoff": "2026-12-19T19:45:00Z",
+      "home": "Charleroi",
+      "away": "Genk",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.51,
+      "prob": 0.2673,
+      "model_prob": 0.2717,
+      "market_prob": 0.2629,
+      "xg": [
+        1.52,
+        1.22
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Lommel SK|RAAL La Louviere",
+      "league": "B1",
+      "kickoff": "2026-12-19T19:45:00Z",
+      "home": "Lommel SK",
+      "away": "RAAL La Louviere",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.38,
+      "prob": 0.2673,
+      "model_prob": 0.2613,
+      "market_prob": 0.2734,
+      "xg": [
+        1.67,
+        0.92
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I1|2026-12-20|Atalanta|Napoli",
+      "league": "I1",
+      "kickoff": "2026-12-20T19:45:00Z",
+      "home": "Atalanta",
+      "away": "Napoli",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.8,
+      "prob": 0.2662,
+      "model_prob": 0.2853,
+      "market_prob": 0.2471,
+      "xg": [
+        1.3,
+        1.28
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Lommel SK|RAAL La Louviere",
+      "league": "B1",
+      "kickoff": "2026-12-19T19:45:00Z",
+      "home": "Lommel SK",
+      "away": "RAAL La Louviere",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 2.8,
+      "prob": 0.2642,
+      "model_prob": 0.1984,
+      "market_prob": 0.33,
+      "xg": [
+        1.67,
+        0.92
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-20|Westerlo|Gent",
+      "league": "B1",
+      "kickoff": "2026-12-20T18:15:00Z",
+      "home": "Westerlo",
+      "away": "Gent",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.47,
+      "prob": 0.263,
+      "model_prob": 0.2604,
+      "market_prob": 0.2657,
+      "xg": [
+        1.47,
+        1.54
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-20|Freiburg|Stuttgart",
+      "league": "D1",
+      "kickoff": "2026-12-20T14:30:00Z",
+      "home": "Freiburg",
+      "away": "Stuttgart",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.58,
+      "prob": 0.2624,
+      "model_prob": 0.2632,
+      "market_prob": 0.2615,
+      "xg": [
+        1.93,
+        1.36
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-19|Osasuna|Villarreal",
+      "league": "SP1",
+      "kickoff": "2026-12-19T17:30:00Z",
+      "home": "Osasuna",
+      "away": "Villarreal",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.52,
+      "prob": 0.2619,
+      "model_prob": 0.2573,
+      "market_prob": 0.2664,
+      "xg": [
+        1.11,
+        1.71
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-20|Alaves|Elche",
+      "league": "SP1",
+      "kickoff": "2026-12-20T17:30:00Z",
+      "home": "Alaves",
+      "away": "Elche",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.64,
+      "prob": 0.2617,
+      "model_prob": 0.2651,
+      "market_prob": 0.2583,
+      "xg": [
+        1.63,
+        1.11
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-20|Celta|Ath Madrid",
+      "league": "SP1",
+      "kickoff": "2026-12-20T15:15:00Z",
+      "home": "Celta",
+      "away": "Ath Madrid",
+      "pick": "1",
+      "market": "1X2",
+      "odds": 3.96,
+      "prob": 0.2603,
+      "model_prob": 0.2846,
+      "market_prob": 0.236,
+      "xg": [
+        1.17,
+        1.51
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-21|Ath Bilbao|Betis",
+      "league": "SP1",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "home": "Ath Bilbao",
+      "away": "Betis",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.72,
+      "prob": 0.2599,
+      "model_prob": 0.2677,
+      "market_prob": 0.2521,
+      "xg": [
+        1.53,
+        1.31
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Cercle Brugge|Waregem",
+      "league": "B1",
+      "kickoff": "2026-12-19T17:15:00Z",
+      "home": "Cercle Brugge",
+      "away": "Waregem",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.44,
+      "prob": 0.2578,
+      "model_prob": 0.2474,
+      "market_prob": 0.2682,
+      "xg": [
+        1.71,
+        1.55
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-19|For Sittard|Sparta Rotterdam",
+      "league": "N1",
+      "kickoff": "2026-12-19T17:45:00Z",
+      "home": "For Sittard",
+      "away": "Sparta Rotterdam",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.52,
+      "prob": 0.2576,
+      "model_prob": 0.2512,
+      "market_prob": 0.264,
+      "xg": [
+        1.76,
+        1.27
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I1|2026-12-19|Roma|Juventus",
+      "league": "I1",
+      "kickoff": "2026-12-19T19:45:00Z",
+      "home": "Roma",
+      "away": "Juventus",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.53,
+      "prob": 0.2572,
+      "model_prob": 0.2484,
+      "market_prob": 0.2659,
+      "xg": [
+        1.8,
+        1.04
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "E0|2026-12-19|Liverpool|Tottenham",
+      "league": "E0",
+      "kickoff": "2026-12-19T17:30:00Z",
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.79,
+      "prob": 0.2563,
+      "model_prob": 0.2646,
+      "market_prob": 0.248,
+      "xg": [
+        1.64,
+        0.93
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Beveren|Mechelen",
+      "league": "B1",
+      "kickoff": "2026-12-19T15:00:00Z",
+      "home": "Beveren",
+      "away": "Mechelen",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.5,
+      "prob": 0.2523,
+      "model_prob": 0.2406,
+      "market_prob": 0.2639,
+      "xg": [
+        1.84,
+        1.2
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-20|St. Gilloise|Club Brugge",
+      "league": "B1",
+      "kickoff": "2026-12-20T17:30:00Z",
+      "home": "St. Gilloise",
+      "away": "Club Brugge",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.67,
+      "prob": 0.2515,
+      "model_prob": 0.2522,
+      "market_prob": 0.2509,
+      "xg": [
+        1.76,
+        1.07
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-20|Cambuur|Groningen",
+      "league": "N1",
+      "kickoff": "2026-12-20T13:30:00Z",
+      "home": "Cambuur",
+      "away": "Groningen",
+      "pick": "U25",
+      "market": "OU25",
+      "odds": 2.83,
+      "prob": 0.2514,
+      "model_prob": 0.1733,
+      "market_prob": 0.3294,
+      "xg": [
+        2.34,
+        2.16
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "T1|2026-12-20|Samsunspor|Gaziantep",
+      "league": "T1",
+      "kickoff": "2026-12-20T13:00:00Z",
+      "home": "Samsunspor",
+      "away": "Gaziantep",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.53,
+      "prob": 0.2513,
+      "model_prob": 0.2421,
+      "market_prob": 0.2605,
+      "xg": [
+        1.87,
+        1.12
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "B1|2026-12-19|Beveren|Mechelen",
+      "league": "B1",
+      "kickoff": "2026-12-19T15:00:00Z",
+      "home": "Beveren",
+      "away": "Mechelen",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.66,
+      "prob": 0.2489,
+      "model_prob": 0.2454,
+      "market_prob": 0.2524,
+      "xg": [
+        1.84,
+        1.2
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-19|Mainz|FC Koln",
+      "league": "D1",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "Mainz",
+      "away": "FC Koln",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.75,
+      "prob": 0.2483,
+      "model_prob": 0.2467,
+      "market_prob": 0.2498,
+      "xg": [
+        1.79,
+        1.4
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-19|Excelsior|AZ Alkmaar",
+      "league": "N1",
+      "kickoff": "2026-12-19T15:30:00Z",
+      "home": "Excelsior",
+      "away": "AZ Alkmaar",
+      "pick": "1",
+      "market": "1X2",
+      "odds": 3.93,
+      "prob": 0.2467,
+      "model_prob": 0.2569,
+      "market_prob": 0.2365,
+      "xg": [
+        1.25,
+        1.79
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I1|2026-12-20|Torino|Cagliari",
+      "league": "I1",
+      "kickoff": "2026-12-20T14:00:00Z",
+      "home": "Torino",
+      "away": "Cagliari",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.97,
+      "prob": 0.2462,
+      "model_prob": 0.2563,
+      "market_prob": 0.2362,
+      "xg": [
+        1.42,
+        1.0
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "T1|2026-12-20|Samsunspor|Gaziantep",
+      "league": "T1",
+      "kickoff": "2026-12-20T13:00:00Z",
+      "home": "Samsunspor",
+      "away": "Gaziantep",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.37,
+      "prob": 0.245,
+      "model_prob": 0.2171,
+      "market_prob": 0.2728,
+      "xg": [
+        1.87,
+        1.12
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-19|Excelsior|AZ Alkmaar",
+      "league": "N1",
+      "kickoff": "2026-12-19T15:30:00Z",
+      "home": "Excelsior",
+      "away": "AZ Alkmaar",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.9,
+      "prob": 0.2435,
+      "model_prob": 0.2487,
+      "market_prob": 0.2383,
+      "xg": [
+        1.25,
+        1.79
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
+      "league": "T1",
+      "kickoff": "2026-12-21T17:00:00Z",
+      "home": "Trabzonspor",
+      "away": "Kocaelispor",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 4.49,
+      "prob": 0.2422,
+      "model_prob": 0.2794,
+      "market_prob": 0.2049,
+      "xg": [
+        1.5,
+        0.7
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-19|Leverkusen|Ein Frankfurt",
+      "league": "D1",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "Leverkusen",
+      "away": "Ein Frankfurt",
+      "pick": "U25",
+      "market": "OU25",
+      "odds": 4.07,
+      "prob": 0.2414,
+      "model_prob": 0.2521,
+      "market_prob": 0.2306,
+      "xg": [
+        2.64,
+        1.27
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-20|Freiburg|Stuttgart",
+      "league": "D1",
+      "kickoff": "2026-12-20T14:30:00Z",
+      "home": "Freiburg",
+      "away": "Stuttgart",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.81,
+      "prob": 0.2413,
+      "model_prob": 0.2368,
+      "market_prob": 0.2457,
+      "xg": [
+        1.93,
+        1.36
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-20|Union Berlin|Hoffenheim",
+      "league": "D1",
+      "kickoff": "2026-12-20T16:30:00Z",
+      "home": "Union Berlin",
+      "away": "Hoffenheim",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 4.2,
+      "prob": 0.2401,
+      "model_prob": 0.257,
+      "market_prob": 0.2232,
+      "xg": [
+        1.37,
+        1.65
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I2|2026-12-20|Catanzaro|Arezzo",
+      "league": "I2",
+      "kickoff": "2026-12-20T14:00:00Z",
+      "home": "Catanzaro",
+      "away": "Arezzo",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.49,
+      "prob": 0.24,
+      "model_prob": 0.2184,
+      "market_prob": 0.2617,
+      "xg": [
+        2.06,
+        0.91
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-19|RB Leipzig|Dortmund",
+      "league": "D1",
+      "kickoff": "2026-12-19T17:30:00Z",
+      "home": "RB Leipzig",
+      "away": "Dortmund",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 4.1,
+      "prob": 0.2389,
+      "model_prob": 0.2501,
+      "market_prob": 0.2277,
+      "xg": [
+        1.62,
+        1.59
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-20|Feyenoord|Twente",
+      "league": "N1",
+      "kickoff": "2026-12-20T13:30:00Z",
+      "home": "Feyenoord",
+      "away": "Twente",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.85,
+      "prob": 0.2384,
+      "model_prob": 0.2351,
+      "market_prob": 0.2416,
+      "xg": [
+        1.74,
+        1.81
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "E0|2026-12-21|Chelsea|Aston Villa",
+      "league": "E0",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.78,
+      "prob": 0.2382,
+      "model_prob": 0.2283,
+      "market_prob": 0.2481,
+      "xg": [
+        1.98,
+        1.69
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "N1|2026-12-19|Utrecht|Heerenveen",
+      "league": "N1",
+      "kickoff": "2026-12-19T20:00:00Z",
+      "home": "Utrecht",
+      "away": "Heerenveen",
+      "pick": "X",
+      "market": "1X2",
+      "odds": 3.75,
+      "prob": 0.238,
+      "model_prob": 0.2285,
+      "market_prob": 0.2475,
+      "xg": [
+        1.47,
+        2.04
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "SP1|2026-12-20|Alaves|Elche",
+      "league": "SP1",
+      "kickoff": "2026-12-20T17:30:00Z",
+      "home": "Alaves",
+      "away": "Elche",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 4.4,
+      "prob": 0.2319,
+      "model_prob": 0.2501,
+      "market_prob": 0.2136,
+      "xg": [
+        1.63,
+        1.11
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "D1|2026-12-19|Augsburg|Paderborn",
+      "league": "D1",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "Augsburg",
+      "away": "Paderborn",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 4.51,
+      "prob": 0.227,
+      "model_prob": 0.2459,
+      "market_prob": 0.2081,
+      "xg": [
+        1.98,
+        1.32
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I1|2026-12-19|Roma|Juventus",
+      "league": "I1",
+      "kickoff": "2026-12-19T19:45:00Z",
+      "home": "Roma",
+      "away": "Juventus",
+      "pick": "2",
+      "market": "1X2",
+      "odds": 3.83,
+      "prob": 0.2264,
+      "model_prob": 0.2077,
+      "market_prob": 0.2451,
+      "xg": [
+        1.8,
+        1.04
       ],
       "basis": "modello+mercato",
       "eligible": false
     }
   ],
-  "n_candidates": 340,
+  "n_candidates": 290,
   "n_eligible": 8,
   "stats": {
     "slips_settled": 28,
     "slips_won": 15,
-    "slips_pending": 1,
+    "slips_pending": 2,
     "win_rate": 0.5357142857142857,
     "legs_won": 42,
     "legs_settled": 55,
@@ -4918,7 +4918,7 @@
       "kind": "lost",
       "length": 2
     },
-    "lives": 11
+    "lives": 10
   },
   "equity": 60.25
 }
