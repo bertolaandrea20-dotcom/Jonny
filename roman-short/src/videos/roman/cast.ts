@@ -352,10 +352,6 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const sat = on(t, 1386);
       stand(out, cam, { i: 60, o: BATHER, okey: "bather" }, [BATH[0], 0.12 + batherY(t), BATH[2] + 0.1], { mode: sat && t > 46.2 ? "sit" : "stand",
         expr: cue(t, [[1370, "smile_closed"], [1392, "relief"], [1442, "shock"], [1496, "grin"]]), blink: lidAt(t, 60) }, 1, false);
-      for (let k = 0; k < 4; k++) {
-        const u = ((t * 0.25 + k * 0.25) % 1);
-        out.fx.push({ key: `puff${q(u, 20)}`, cw: 256, ch: 256, draw: (p) => fxPuff(p, q(u, 20)), x: BATH[0] - 0.8 + k * 0.5, y: 1.0 + u * 1.6, z: BATH[2] + 0.3, w: 0.8 + u, h: 0.8 + u, soft: true });
-      }
       const sp = (t - 1398 / FPS) / 1.4;
       if (sp > 0 && sp < 1) for (const a of [-2.3, -1.6, -0.9, 0.2]) {
         const u = q(sp, 30);

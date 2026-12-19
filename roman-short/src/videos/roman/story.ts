@@ -92,7 +92,7 @@ export const chariotX = (t: number) => 26 - 1.7 * (t - CHARIOT_T0);
 /** bath water level (above the tub floor) and the bather's sink */
 export const BATH_R = 1.35, BATH_RIM = 0.95;
 export const bathLevel = (t: number) => 0.72 + 0.26 * smooth((t - 46.2) / 0.6) - 0.06 * smooth((t - 48.4) / 1.2);
-export const batherY = (t: number) => -0.55 * smooth((t - 45.95) / 0.55) + 0.14 * smooth((t - 49.75) / 0.35) - 0.04 * smooth((t - 50.2) / 0.5);
+export const batherY = (t: number) => -0.12 * smooth((t - 45.95) / 0.55) + 0.16 * smooth((t - 49.75) / 0.35) - 0.05 * smooth((t - 50.2) / 0.5);
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -160,13 +160,13 @@ const S7d = (f: number) => { const x = cx7(f); return dolly([x - 14, R + 6.5, -1
 const S8a = (f: number) => dolly([-34, 1.3, -58], [24, 2.2, 0], pushK(f, 1078, 0.0016), { fov: 38 });
 const S9a = (f: number) => dolly([CAL_SMUG[0] + 2.2, R + 1.75, CAL_SMUG[2] - 4.3], [CAL_SMUG[0], R + 1.75, CAL_SMUG[2]], pushK(f, 1150, 0.0025, 0.005, 30), { fov: 36, roll: 0.04 });
 const S9b = (f: number) => dolly([NEPTUNE_AT[0] + 3.5, 1.45, NEPTUNE_AT[2] - 6.8], [NEPTUNE_AT[0], 1.25, NEPTUNE_AT[2]], pushK(f, 1205, 0.003, 0.006, 30), { fov: 38, roll: -0.03 });
-const S10a = (f: number) => dolly([LONE[0] + 17, 1.6, LONE[2] - 4], [LONE[0], 1.2, LONE[2]], pushK(f, 1258, 0.002), { fov: 40 });
-const S10b = (f: number) => dolly([LONE[0] + 12, 0.9, LONE[2] - 2.5], [LONE[0], 0.4, LONE[2]], pushK(f, 1312, 0.002, 0.005, 28), { fov: 40, roll: 0.03 });
+const S10a = (f: number) => dolly([LONE[0] + 21, 3.2, LONE[2] - 15], [LONE[0], 2.2, LONE[2]], pushK(f, 1258, 0.002), { fov: 40 });
+const S10b = (f: number) => dolly([LONE[0] + 14, 1.2, LONE[2] - 10], [LONE[0] + 1, 0.9, LONE[2]], pushK(f, 1312, 0.002, 0.005, 28), { fov: 40, roll: 0.03 });
 const S11a = (f: number) => dolly([BATH[0] + 0.5, 1.75, BATH[2] - 4.6], [BATH[0], 0.95, BATH[2]], pushK(f, 1366, 0.0025), { fov: 40 });
-const S11b = (f: number) => dolly([BATH[0] + 1.9, 0.95, BATH[2] - 2.8], [BATH[0] + 0.5, 0.8, BATH[2] - 0.7], pushK(f, 1427, 0.003), { fov: 38, roll: -0.035 });
+const S11b = (f: number) => dolly([BATH[0] + 1.7, 1.35, BATH[2] - 3.0], [BATH[0] + 0.2, 1.05, BATH[2] - 0.2], pushK(f, 1427, 0.003), { fov: 38, roll: -0.035 });
 const S11c = (f: number) => dolly([BATH[0] - 0.3, 1.6, BATH[2] - 3.9], [BATH[0], 1.05, BATH[2]], pushK(f, 1483, 0.002, 0.006, 25), { fov: 38 });
-const S12a = (f: number) => dolly([LONE[0] + 14, 2.4, LONE[2] - 5], [LONE[0], 1.9, LONE[2]], pushK(f, 1511, 0.0022), { fov: 40 });
-const S12b = (f: number) => dolly([LONE[0] + 10, 0.8, LONE[2] - 3], [LONE[0], 0.7, LONE[2]], pushK(f, 1591, 0.003, 0.006, 28), { fov: 40, roll: 0.035 });
+const S12a = (f: number) => dolly([LONE[0] + 17, 4.6, LONE[2] - 12], [LONE[0], 2.6, LONE[2]], pushK(f, 1511, 0.0022), { fov: 40 });
+const S12b = (f: number) => dolly([LONE[0] + 13, 1.1, LONE[2] - 9.5], [LONE[0] + 1, 0.9, LONE[2]], pushK(f, 1591, 0.003, 0.006, 28), { fov: 40, roll: 0.035 });
 const S13a = (f: number) => dolly([24, 0.9, -13.5], [0, 1.0, -7], pushK(f, 1628, 0.002), { fov: 42 });
 const S13b = (f: number) => dolly([-70, 62, -125], [40, 0, 0], pushK(f, 1700, 0.0015), { fov: 42 });
 const S14a = (f: number) => dolly([8.5, 3.9, -17.5], [3.8, 2.6, -9], pushK(f, 1741, 0.0025), { fov: 40 });
