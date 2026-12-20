@@ -455,7 +455,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (id === 18) burst(out, t, 1775, at3(NAP, [0.2, 1.9, -0.3]), 0.9, "#ffffff", 0.35);
       if (id === 17 && f >= 1608) {
         for (let i = 0; i < 8; i++) {
-          const sd = i % 2 ? 1 : -1, k = Math.floor(i / 2), p: V3 = [PLINTH[0] + sd * (3.2 + 1.3 * k), 0, PLINTH[2] - 2.4 + 1.6 * k];
+          const sd = i % 2 ? 1 : -1, k = Math.floor(i / 2), p: V3 = [PLINTH[0] + sd * (2.1 + 0.8 * k), 0, PLINTH[2] - 2.6 + 1.5 * k];
           const sold = k % 2 === 0;
           stand(out, cam, sold ? soldier(30 + i, false) : { i: 750 + i, o: folk(50 + i), okey: `sl${i}` }, p,
             { mode: "stand", expr: "stern", blink: lidAt(t, 750 + i), facing: (sd > 0 ? -1 : 1) as -1 | 1, prop: "salute", headTilt: -0.12 }, sold ? SC.soldier : 1);

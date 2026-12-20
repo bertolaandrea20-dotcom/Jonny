@@ -284,9 +284,9 @@ export const buildSets = (R: THREE.Object3D): Sets => {
     pb.build(R); }
   // ---- the bakery: shop front on the west row (window, door, striped awning) ----
   { const bb = new Batch(), x = SHOP_X, dz = DOOR[2];
-    bx(bb, mat("shopFrame", { color: "#6a3e24" }), x - 0.05, 0.4, dz - 4.3, x + 0.12, 3.3, dz + 0.9);
+    bx(bb, mat("shopFrame", { color: "#b8834e" }), x - 0.05, 0.4, dz - 4.3, x + 0.12, 3.3, dz + 0.9);
     { const q = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.1), new THREE.MeshLambertMaterial({ map: bakeryTex() })); q.position.set(x + 0.14, 1.75, dz - 2.4); q.rotation.y = Math.PI / 2; R.add(q); }
-    bx(bb, mat("shopDoor", { color: "#2a1c16" }), x + 0.1, 0.0, dz - 0.6, x + 0.16, 2.5, dz + 0.6);
+    bx(bb, mat("shopDoor", { color: "#6a3a22" }), x + 0.1, 0.0, dz - 0.6, x + 0.16, 2.5, dz + 0.6);
     bx(bb, mat("trimStone", { color: "#efe3c8" }), x + 0.1, 2.5, dz - 0.75, x + 0.2, 2.65, dz + 0.75);
     const aw = new THREE.PlaneGeometry(6.0, 1.4); aw.rotateX(-Math.PI / 2); aw.rotateY(Math.PI / 2); aw.rotateZ(-0.45);
     bb.add(aw, mat("awning", { map: awningTex(), side: THREE.DoubleSide }), M4(x + 0.65, 3.05, dz - 1.7));
