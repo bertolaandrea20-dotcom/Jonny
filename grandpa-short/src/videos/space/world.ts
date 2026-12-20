@@ -9,7 +9,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, GEOS } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, pileAt, towerAt, clockAt, wheelAt, limoAt, TALLY } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, rocketAt, houseLift, ROOF_HOLE } from "./story";
 import { buildSets, Sets } from "./sets";
 
 export type Kit = Record<string, never>;
@@ -194,7 +194,8 @@ export class World {
     const starry = s.light === "night" || s.light === "space";
     this.stars.visible = starry; this.stars.position.copy(cam.position);
     (this.stars.material as THREE.PointsMaterial).opacity = s.light === "night" ? 0.55 : 1;
-    this.water.visible = Math.abs(camAt(id, s.a).pos[0]) < 1000;
+    this.water.visible = false;
+    { const dm = this.S.dayMoon; dm.visible = id === 1; dm.position.copy(cam.position).add(V(-0.3, 0.45, 0.85).normalize().multiplyScalar(800)); dm.scale.setScalar(46); }
     this.sunDisc.visible = this.sunHalo.visible = showSun;
     if (showSun) {
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
@@ -260,23 +261,20 @@ export class World {
     return focus;
   }
 
-  /** the story-driven scenery: ballot pile, paper tower, clock hands, the wheel, the limousine, banner, night lamps */
+  /** the story-driven scenery: the rocket, the flying house, the holes in the church */
   private pose(id: number, _t: number, f: number) {
-    const S = this.S, night = SHOTS[id - 1].light === "night";
-    const k = id === 4 ? pileAt(f) : 0;
-    S.pile.visible = k > 0.01;
-    S.pile.scale.set(0.3 + 1.9 * k, 0.05 + 1.5 * k, 0.3 + 1.4 * k); S.pile.position.set(TALLY[0] + 0.2 * k, 0.8 - 0.3 * k, TALLY[2] + 0.3 * k);
-    const tw = id === 7 ? towerAt(f) : id === 6 && f >= 537 ? 0.35 : 0;
-    S.tower.visible = tw > 0.01; S.tower.scale.set(1, 0.02 + 1.6 * tw, 1);
-    S.hands.rotation.z = clockAt(f);
-    S.cups.visible = id === 6 && f >= 489;
-    S.wheel.visible = id === 13 && f >= 982;
-    const sp = S.wheel.getObjectByName("spin"); if (sp) sp.rotation.z = -wheelAt(f);
-    S.banner.visible = id >= 14 && id <= 18;
-    const lp = limoAt(f); S.limo.visible = id === 20; S.limo.position.set(...lp);
-    S.headlights.color.setRGB(night ? 4 : 1.2, night ? 3.8 : 1.15, night ? 3 : 0.9);
-    for (const w of S.windows) w.color.setRGB(night ? 0.12 : 1.6, night ? 0.16 : 1.8, night ? 0.35 : 2.1);
-    S.lampShade.color.setRGB(night ? 3.2 : 1.0, night ? 2.5 : 0.85, night ? 1.2 : 0.5);
+    const S = this.S, r = rocketAt(id, f);
+    S.rocket.visible = r.show;
+    const j = r.shake ? 0.035 : 0;
+    S.rocket.position.set(r.p[0] + j * Math.sin(f * 2.7), r.p[1] + j * 0.5 * Math.abs(Math.sin(f * 3.9)), r.p[2] + j * Math.cos(f * 3.3));
+    S.rocket.rotation.set(0, 0, r.tilt + (r.shake ? 0.03 * Math.sin(f * 4.1) : 0));
+    S.home.position.y = id === 15 ? houseLift(f) : 0;
+    S.home.rotation.z = id === 15 ? 0.03 * Math.sin(f * 0.21) * Math.min(1, houseLift(f) / 3) : 0;
+    S.hole.visible = id === 7 && f >= 794;
+    const inside = id === 8;
+    S.ceilHole.visible = S.shaft.visible = inside;
+    S.rubble.visible = inside && f >= 828;
+    void ROOF_HOLE;
   }
 }
 

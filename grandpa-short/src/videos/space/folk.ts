@@ -246,3 +246,116 @@ export const fxShout = (p: Pen, t: number) => {
   p.ell(265, 150, 10, 34, "#e2453c", 4); p.ell(265, 200, 10, 10, "#e2453c", 4);
 };
 export { mix, mul, INK };
+
+// ======================= Grandpa's Rocket =======================
+export const GRANDPA = (o: Partial<Outfit> = {}): Outfit => ({
+  jacket: "#b8865a", pants: "#6a6a72", boots: "#7b4aa8", hat: "fringe", hair: "#f2f0ea", moustache: "#f2f0ea", glasses: true,
+  buttons: "#5a3b2a", skin: "#f7d2b4", build: "stout", ...o,
+});
+export const GRANDMA: Outfit = { jacket: "#8a5aa8", pants: "#5a4a5a", boots: "#5a3b2a", hat: "hair", hair: "#d8d6d0", bun: true, glasses: true,
+  dress: "#6f8fc2", skin: "#f7d6bc", buttons: "#f4f1ea" };
+export const guest = (v = 0): Outfit => {
+  const coats = ["#e2453c", "#3f8fd2", "#5aa83c", "#f2b632", "#c25a7a", "#2f9a9a", "#7b5ac9", "#f07a2a"];
+  const o: Outfit = { jacket: coats[v % 8], pants: ["#3b5b9a", "#f4f1ea", "#5a4a3a"][v % 3], boots: "#4a3426", skin: SKINS[v % 4], hat: "party", cap: coats[(v + 3) % 8], buttons: "#f4f1ea" };
+  return v % 2 ? { ...o, hair: "#5a3b2a", dress: ["#f2a3c8", "#9fd4ff", "#f2e27a", "#b8e6a0"][v % 4] } : o;
+};
+export const BRIDE: Outfit = { jacket: "#fbfaf4", pants: "#fbfaf4", boots: "#f4f1ea", hat: "hair", hair: "#c98a3a", bun: true, dress: "#fbfaf4", skin: SKINS[1], buttons: "#f4f1ea" };
+export const GROOM: Outfit = { jacket: "#2a2a34", pants: "#2a2a34", boots: "#16161c", hat: "hair", hair: "#24201c", buttons: "#f4f1ea", sash: "#c8402e", skin: SKINS[2] };
+export const PRIEST: Outfit = { jacket: "#1c1a20", pants: "#1c1a20", boots: "#16161c", hat: "fringe", hair: "#9a9a9a", buttons: "#f4f1ea", sash: "#f4f1ea", skin: SKINS[0], build: "stout", glasses: true };
+export const DOCTOR: Outfit = { jacket: "#f4f6f8", pants: "#3e6a8a", boots: "#2a2228", hat: "hair", hair: "#5a3b2a", buttons: "#c9ccd2", skin: SKINS[3], moustache: "#3a2a22" };
+
+// ---------------- the cat, 400 x 400 card (ground point 200, 385) ----------------
+export type Cat = { squash?: number; mood?: "calm" | "offended" | "shock"; lid?: number; tail?: number };
+const CAT_F = "#f0a04a", CAT_D = "#c8743a", CAT_W = "#fbf3e6";
+export const cat = (p: Pen, o: Cat) => {
+  const { squash = 0, mood = "calm", lid = 0, tail = 0 } = o;
+  const sx = 1 + 0.9 * squash, sy = 1 - 0.78 * squash;
+  const g = p.g; g.save(); g.translate(200, 385); g.scale(sx, sy); g.translate(-200, -385);
+  // tail
+  const tw = Math.sin(tail * Math.PI * 2) * 20;
+  p.stroke([[262, 370], [318, 352], [336 + tw, 300], [322 + tw, 262]], 34);
+  p.stroke([[262, 370], [318, 352], [336 + tw, 300], [322 + tw, 262]], 24, CAT_F);
+  for (const k of [0.45, 0.75]) p.stroke([[300 + 30 * k + tw * k, 360 - 90 * k], [324 + 18 * k + tw * k, 356 - 90 * k]], 7, CAT_D);
+  // body (pear) and white chest
+  p.ell(200, 300, 96, 88, CAT_F, 9);
+  p.ell(200, 318, 50, 58, CAT_W, 0);
+  for (const s of [-1, 1]) p.ell(200 + s * 44, 378, 30, 14, CAT_W, 7);
+  for (let i = 0; i < 3; i++) p.arc(200, 248 + i * 10, 80 - i * 4, 30, 200, 340, 7, CAT_D);
+  // head
+  const hy = 190;
+  for (const s of [-1, 1]) { p.poly([[200 + s * 34, hy - 50], [200 + s * 82, hy - 96], [200 + s * 88, hy - 28]], CAT_F, 8); p.poly([[200 + s * 50, hy - 50], [200 + s * 78, hy - 80], [200 + s * 80, hy - 40]], "#f2a3a8", 0); }
+  p.ell(200, hy, 96, 76, CAT_F, 9);
+  for (const s of [-1, 1]) p.stroke([[200 + s * 10, hy - 72], [200 + s * 14, hy - 44]], 7, CAT_D);
+  p.ell(200, hy + 30, 46, 30, CAT_W, 0);
+  // eyes
+  for (const s of [-1, 1]) {
+    const ex = 200 + s * 40, ey = hy - 8;
+    if (squash > 0.5) { p.stroke([[ex - 12, ey - 12], [ex + 12, ey + 12]], 6); p.stroke([[ex - 12, ey + 12], [ex + 12, ey - 12]], 6); continue; }
+    if (mood === "shock") { p.ell(ex, ey, 22, 24, "#fbf6d8", 5); p.ell(ex, ey, 6, 14, INK, 0); continue; }
+    const shut = mood === "offended" ? Math.max(0.55, lid) : lid;
+    if (shut >= 0.9) { p.arc(ex, ey, 14, 6, 10, 170, 6); continue; }
+    p.ell(ex, ey, 18, 18, "#c9e27a", 5);
+    p.ell(ex, ey, 5, 15, INK, 0);
+    if (shut > 0.1) p.poly([[ex - 21, ey - 22], [ex + 21, ey - 22], [ex + 21, ey - 18 + 36 * shut], [ex - 21, ey - 18 + 36 * shut]], CAT_F, 0), p.stroke([[ex - 20, ey - 18 + 36 * shut], [ex + 20, ey - 18 + 36 * shut]], 5);
+    if (mood === "offended") p.stroke([[ex - s * 20, ey - 30], [ex + s * 18, ey - 20]], 6);
+  }
+  // nose, mouth, whiskers
+  const ny = hy + 18;
+  p.poly([[190, ny - 6], [210, ny - 6], [200, ny + 5]], "#e07a8a", 4);
+  if (mood === "offended") p.arc(200, ny + 22, 16, 8, 200, 340, 5);
+  else if (mood === "shock" || squash > 0.5) p.ell(200, ny + 20, 9, 11, "#6a2a3a", 5);
+  else { p.arc(190, ny + 8, 10, 8, 10, 170, 5); p.arc(210, ny + 8, 10, 8, 10, 170, 5); }
+  for (const s of [-1, 1]) for (const k of [-1, 0, 1]) p.stroke([[200 + s * 50, ny + 4 + k * 8], [200 + s * 108, ny - 4 + k * 16]], 3.5);
+  g.restore();
+};
+
+// ---------------- rocket effects ----------------
+/** orange soda foam blasting downward from the nozzles: k 0..1 phase, strength s */
+export const fxFoam = (p: Pen, k: number) => {
+  const n = 9;
+  p.poly([[150, 0], [250, 0], [330, 300], [350, 470], [50, 470], [70, 300]], "#f59a2a", 0);
+  for (let i = 0; i < n; i++) {
+    const a = ((i + k) / n), x = 200 + 150 * Math.sin(i * 2.3 + k * 6) * a, y = 60 + 400 * a, r = 30 + 50 * a;
+    p.ell(x, y, r, r * 0.85, i % 2 ? "#ffd08a" : "#fbf3e6", 5);
+  }
+  p.ell(200, 40, 70, 40, "#fff3d8", 0);
+};
+/** flame cone: orange outer, yellow inner, white core; k flicker 0..1 */
+export const fxFlame = (p: Pen, k: number) => {
+  const w = 1 + 0.12 * Math.sin(k * 6.283 * 3);
+  p.poly([[110, 0], [290, 0], [200 + 40 * Math.sin(k * 20), 470 * w]], "#f26a1e", 6);
+  p.poly([[140, 0], [260, 0], [200 - 25 * Math.sin(k * 17), 330 * w]], "#f8c43a", 0);
+  p.poly([[170, 0], [230, 0], [200, 170 * w]], "#fff6d8", 0);
+};
+/** blue gas ring seen from above-front */
+export const fxGas = (p: Pen, k: number) => {
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2, x = 200 + Math.cos(a) * 120, y = 140 + Math.sin(a) * 40, h = 46 + 16 * Math.sin(k * 30 + i * 2);
+    p.poly([[x - 14, y], [x + 14, y], [x, y - h]], "#4a8af0", 3);
+    p.poly([[x - 7, y], [x + 7, y], [x, y - h * 0.55]], "#bfe0ff", 0);
+  }
+};
+/** roof tiles and splinters flying out: u 0..1 */
+export const fxDebris = (p: Pen, u: number) => {
+  for (let i = 0; i < 16; i++) {
+    const a = -Math.PI / 2 + (i / 15 - 0.5) * 2.6, r = 40 + 200 * u * (0.6 + 0.4 * ((i * 37) % 7) / 7);
+    const x = 200 + Math.cos(a) * r, y = 260 + Math.sin(a) * r + 200 * u * u;
+    const c = i % 3 ? "#b8644f" : "#8a5a34", s = 14 + (i % 4) * 5;
+    p.poly([[x - s, y - s * 0.5], [x + s, y - s * 0.7], [x + s * 0.8, y + s * 0.5], [x - s * 0.9, y + s * 0.4]], c, 4);
+  }
+  p.ell(200, 280, 120 * (0.4 + u), 60 * (0.4 + u), `rgba(200,190,180,${0.7 * (1 - u)})`, 0);
+};
+/** dark-grey smoke cloud with an orange heart (failed attempts): u 0..1 */
+export const fxBoom = (p: Pen, u: number) => {
+  const r = 60 + 140 * Math.min(1, u * 2), a = 1 - Math.max(0, u - 0.4) / 0.6;
+  for (let i = 0; i < 8; i++) {
+    const t = (i / 8) * Math.PI * 2, x = 200 + Math.cos(t) * r * 0.6, y = 220 + Math.sin(t) * r * 0.5 - 60 * u;
+    p.ell(x, y, r * 0.55, r * 0.5, `rgba(90,86,96,${0.9 * a})`, 0);
+  }
+  p.ell(200, 220 - 60 * u, r * 0.6, r * 0.5, `rgba(110,104,116,${a})`, 0);
+  if (u < 0.35) p.ell(200, 230, r * 0.45 * (1 - u * 2), r * 0.4 * (1 - u * 2), "#f8a03a", 0);
+};
+/** a white bubble rising: soda fizz */
+export const fxBubble = (p: Pen) => { p.ell(60, 60, 50, 50, "rgba(255,255,255,0.5)", 6); p.ell(44, 42, 12, 10, "#ffffff", 0); };
+/** footprint of a slipper in moon dust */
+export const fxPrint = (p: Pen) => { p.ell(60, 120, 40, 100, "rgba(70,68,80,0.55)", 0); };

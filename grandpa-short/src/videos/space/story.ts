@@ -1,14 +1,12 @@
-// Timeline of "Mayor Biscuit": shots timed to the narration words (voice/words.json, frames at 30 fps), the story
-// state (ballot pile, paper tower, clock, wheel, limousine) and the camera grammar of the cartoon-3d-short skill:
-// hard cuts on big jumps, smootherstep glides, every hold creeps in, 7-frame flip kicks on impacts, small rolls.
+// Timeline of "Grandpa's Rocket": shots timed to the narration words (voice/words.json, frames at 30 fps), the story
+// state (the soda-bottle rocket, the flying house) and the camera grammar of the cartoon-3d-short skill.
 // World layout (metres, y up):
-//   TOWN (origin): an alpine square. Town hall front at z = +20 (balcony, clock tower), houses round the square, a
-//     street running to -z, the river gorge with the unfinished bridge at z = -80, mountains all round.
-//   CH (x = +3000): the council chamber (long table, the mayor's huge chair, wall clock, a phone desk).
-//   STU (x = -3000): the TV debate studio (two podiums).
+//   HOME (origin): Grandpa's house (front at z = +9.5, porch), the garage at x = -8, the front lawn, the neighbour's
+//     pool behind the fence at x = +10, the church at (-46, -30).
+//   CHI (x = -3000): inside the church.   KIT (x = +3000): the kitchen.   MOON (x = +6000): the Moon.
 import { Light } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1685;
+export const TOTAL = 1711;
 export const D0 = 0;
 export type V3 = [number, number, number];
 
@@ -17,56 +15,45 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 
 // ---------------- places ----------------
-export const HALL_Z = 20; // town hall front face
-export const BAL_Y = 5.2; // balcony floor
-/** Biscuit on the balcony lectern */
-export const BIS: V3 = [0, BAL_Y + 0.74, 19.0];
-export const POLL: V3 = [-10, 0, 8]; // voting counter (kid behind it, +z side)
-export const TALLY: V3 = [9, 0, 8]; // counting table with the ballot box
-export const COUPLE: V3 = [-3, 0, -4];
-export const SOAP: V3 = [6, 0, 6]; // the rival's soapbox
-export const BIN: V3 = [-14, 0, -10];
-export const ROAD: V3 = [30, 0, -30];
-export const GORGE_Z = -80, GORGE_W = 10;
-export const CH: V3 = [3000, 0, 0];
-export const BIS_CH: V3 = [CH[0], 1.0, 3.55]; // Biscuit on the cushion of the mayor's chair
-export const DESK: V3 = [CH[0] + 4.5, 0, 4.5]; // the phone desk
-export const BIS_DESK: V3 = [DESK[0] + 0.42, 0.8, DESK[2]];
-export const STU: V3 = [-3000, 0, 0];
-export const POD_B: V3 = [STU[0] + 1.5, 0, 1]; // Biscuit's podium
-export const POD_R: V3 = [STU[0] - 1.5, 0, 1]; // the rival's podium
-export const POD_H = 1.1;
-export const BIS_STU: V3 = [POD_B[0], POD_H + 0.02, POD_B[2]];
-export const WHEEL: V3 = [POD_B[0], POD_H + 0.33, POD_B[2]];
+export const HOUSE: V3 = [0, 0, 14];
+export const PORCH_Y = 0.35;
+export const GMA_PORCH: V3 = [1.9, PORCH_Y, 8.4];
+export const GRANDPA_PORCH: V3 = [-1.4, PORCH_Y, 8.5];
+export const GARAGE: V3 = [-8, 0, 11.5];
+export const RK_G: V3 = [-7.6, 0, 10.2]; // rocket parked in the garage
+export const LAUNCH: V3 = [-6, 0, 1];
+export const CAT: V3 = [-4.9, 0, 1.4];
+export const FENCE_X = 10;
+export const L2: V3 = [8.6, 0, 0.5];
+export const POOL: V3 = [14.5, 0, 0];
+export const CHURCH: V3 = [-46, 0, -34];
+export const ROOF_HOLE: V3 = [-44, 9.1, -36];
+export const CHI: V3 = [-3000, 0, 0];
+export const KIT: V3 = [3000, 0, 0];
+export const MOON: V3 = [6000, 0, 0];
+export const RK_H = 1.0; // top of the bottle bundle (the deck chair sits on it)
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: Light; sunAz?: number; sunEl?: number; sun?: boolean };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 75, light: "day" }, // the square cheers
-  { id: 2, a: 75, b: 160, light: "day" }, // ... a hamster; by accident
-  { id: 3, a: 160, b: 268, light: "day" }, // the boy and his ballot
-  { id: 4, a: 268, b: 337, light: "day" }, // four hundred others
-  { id: 5, a: 337, b: 412, light: "day", sunAz: 60, sunEl: 40 }, // took office
-  { id: 6, a: 412, b: 577, light: "day", sunAz: 60, sunEl: 40 }, // asleep in every meeting
-  { id: 7, a: 577, b: 640, light: "day", sunAz: 60, sunEl: 40 }, // nobody approving anything
-  { id: 8, a: 640, b: 674, light: "day" }, // nothing got built
-  { id: 9, a: 674, b: 715, light: "day" }, // nothing got broken
-  { id: 10, a: 715, b: 750, light: "day" }, // nothing got wasted
-  { id: 11, a: 750, b: 807, light: "day" }, // taxes fell by half
-  { id: 12, a: 807, b: 853, light: "day" }, // the opposition
-  { id: 13, a: 853, b: 1057, light: "day", sunAz: 50, sunEl: 45 }, // the debate
-  { id: 14, a: 1057, b: 1142, light: "day" }, // re-elected
-  { id: 15, a: 1142, b: 1258, light: "day" }, // critics
-  { id: 16, a: 1258, b: 1298, light: "day" }, // he's a hamster
-  { id: 17, a: 1298, b: 1425, light: "golden" }, // no debt, no traffic, one round mayor
-  { id: 18, a: 1425, b: 1530, light: "golden" }, // sunflower seeds
-  { id: 19, a: 1530, b: 1600, light: "night", sunAz: 70, sunEl: 30 }, // the capital called
-  { id: 20, a: 1600, b: 1642, light: "night" }, // the limousine
-  { id: 21, a: 1642, b: TOTAL, light: "night", sunAz: 70, sunEl: 30 }, // does he have a brother
+  { id: 1, a: 0, b: 125, light: "day" }, // Grandpa decides
+  { id: 2, a: 125, b: 190, light: "day" }, // be back for dinner
+  { id: 3, a: 190, b: 352, light: "day", sunAz: 150, sunEl: 40 }, // the garage rocket
+  { id: 4, a: 352, b: 470, light: "day" }, // attempt one: the cat
+  { id: 5, a: 470, b: 578, light: "day" }, // the cat was fine
+  { id: 6, a: 578, b: 735, light: "day" }, // attempt two: the pool party
+  { id: 7, a: 735, b: 805, light: "day" }, // attempt three: the church roof
+  { id: 8, a: 805, b: 929, light: "day", sunAz: 60, sunEl: 50 }, // the wedding, the best man
+  { id: 9, a: 929, b: 1051, light: "day" }, // four, five and six
+  { id: 10, a: 1051, b: 1146, light: "day" }, // bones of glue
+  { id: 11, a: 1146, b: 1275, light: "golden" }, // shake every bottle; it worked
+  { id: 12, a: 1275, b: 1467, light: "space", sunAz: 120, sunEl: 25 }, // the Moon, slippers, calling home
+  { id: 13, a: 1467, b: 1582, light: "day", sunAz: 60, sunEl: 45 }, // Grandma on the phone, the gas
+  { id: 14, a: 1582, b: 1626, light: "space", sunAz: 120, sunEl: 25 }, // he had not
+  { id: 15, a: 1626, b: TOTAL, light: "golden" }, // the house takes off
 ];
-/** crossfades (frames) at place / time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 5: 8, 8: 6, 11: 6, 13: 8, 14: 8, 17: 10, 19: 10, 20: 6, 21: 6 };
-export const FLASH_AT = 160;
+export const XFADE: Record<number, number> = { 3: 8, 7: 8, 8: 6, 10: 6, 11: 10, 12: 10, 13: 8, 14: 8, 15: 8 };
+export const FLASH_AT = 125;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -78,17 +65,41 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- story state ----------------
-const T = (f: number) => f / FPS;
-/** ballot pile on the counting table (0 .. 1), bursting out at f 271 */
-export const pileAt = (f: number) => easeOut((f - 271) / 50);
-/** paper tower of unapproved files in front of the chair, 0 .. 1 over shot 7 */
-export const towerAt = (f: number) => smooth((f - 582) / 52);
-/** chamber clock hands (radians): normal, then spinning through months in shot 6c */
-export const clockAt = (f: number) => (f < 537 ? 0.4 + 0.0004 * f : 0.4 + 0.2 + 0.0025 * (f - 537) ** 2);
-/** hamster wheel turn (radians) */
-export const wheelAt = (f: number) => Math.max(0, f - 984) * 0.5;
-/** the limousine sliding in along +x, stopping at f 1624 */
-export const limoAt = (f: number): V3 => [-3 - 34 * (1 - easeOut((f - 1598) / 26)), 0, 7.5];
+/** the soda rocket: position of its base, tilt (rad about z), roll, visible, fizz 0..1 (spray strength), shake */
+export type Rk = { p: V3; tilt: number; show: boolean; fizz: number; shake: number; rider: boolean };
+const lerp3 = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+export const rocketAt = (id: number, f: number): Rk => {
+  if (id === 3) return { p: RK_G, tilt: 0, show: true, fizz: 0, shake: 0, rider: f >= 322 };
+  if (id === 4) {
+    const u = clamp01((f - 388) / 50), h = 1.0 * Math.sin(Math.PI * Math.min(1, u * 1.05));
+    return { p: [LAUNCH[0] + 1.1 * u, Math.max(0, h), LAUNCH[2] + 0.4 * u], tilt: -0.25 * u, show: true, fizz: f >= 382 && f < 430 ? 1 : 0, shake: f >= 376 && f < 388 ? 1 : 0, rider: true };
+  }
+  if (id === 6) {
+    const u = clamp01((f - 590) / 52), p = lerp3(L2, [POOL[0] - 1, 0, POOL[2]], u);
+    return { p: [p[0], 3.2 * Math.sin(Math.PI * u), p[2]], tilt: -0.6 * u, show: f < 662, fizz: f >= 584 && f < 640 ? 1 : 0, shake: f < 590 ? 1 : 0, rider: true };
+  }
+  if (id === 7) {
+    const u = clamp01((f - 740) / 54), a: V3 = [-10, 40, -6], b = ROOF_HOLE;
+    return { p: lerp3(a, b, u), tilt: 2.4, show: f < 796, fizz: 1, shake: 0, rider: true };
+  }
+  if (id === 11) {
+    const up = f < 1242 ? 0 : 0.5 * 40 * ((f - 1242) / FPS) ** 2;
+    return { p: [LAUNCH[0], up, LAUNCH[2]], tilt: 0, show: up < 60, fizz: f >= 1242 ? 1 : 0, shake: f >= 1178 && f < 1242 ? 1 : 0, rider: true };
+  }
+  if (id === 5) return { p: [CAT[0] + 0.95, 0.62, CAT[2] + 0.35], tilt: 1.35, show: true, fizz: 0, shake: 0, rider: false };
+  if (id === 8) {
+    const y = f < 828 ? Math.max(0, 7.5 - 0.5 * 18 * ((f - 805) / FPS) ** 2) : 0;
+    const land = f >= 828 || y <= 0;
+    return { p: [CHI[0] - 1.6, land ? 0.35 : y, 5.0], tilt: land ? 0.35 : 2.9, show: f < 860, fizz: 0, shake: 0, rider: land };
+  }
+  if (id === 9) return { p: LAUNCH, tilt: 0, show: true, fizz: 0, shake: f >= 940 && f < 975 ? 1 : 0, rider: false };
+  if (id === 12 || id === 14) return { p: [MOON[0] + 1.7, 0.45, MOON[2] + 1.6], tilt: 2.5, show: true, fizz: 0, shake: 0, rider: false };
+  return { p: RK_G, tilt: 0, show: false, fizz: 0, shake: 0, rider: false };
+};
+/** the house lifting off from f 1640 */
+export const houseLift = (f: number) => (f < 1640 ? 0 : 0.5 * 6 * ((f - 1640) / FPS) ** 2 + 0.2 * Math.sin(f * 1.3) * 0);
+/** the cat squash 0 (normal) .. 1 (pancake) */
+export const catSquash = (f: number) => (f < 442 ? 0 : f < 494 ? 1 : 1 - smooth((f - 494) / 6));
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -109,84 +120,68 @@ const run = (keys: Key[], f: number) => {
   }
   return cur;
 };
-/** push-in factor since f0 (subject grows ~rate per frame), with a punch for the first n frames */
 const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
   const x = Math.max(0, f - f0);
   let s = rate * x;
   if (punch > rate) for (let i = 0; i < Math.min(x, n); i++) s += (punch - rate) * Math.max(0, Math.min(1, (i + 0.5) / 8, (n - i - 0.5) / 8));
   return Math.exp(-s);
 };
-/** a locked-off camera that zooms in (fov x k) instead of travelling: keeps foreground people in front of the lens */
 const zoom = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot => ({ pos, look, ...rest, fov: (rest.fov ?? 40) * k });
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const at = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 
-const BH = at(BIS, [0, 0.3, 0]); // Biscuit's head on the balcony
-const S1a = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.7, 4], pushK(f, 0, 0.0018), { fov: 48, roll: -0.03 });
-const S2a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.22, 0]), pushK(f, 72, 0.0022, 0.006, 25), { fov: 40, roll: 0.03 });
-const S2b = (f: number) => dolly([0.35, 6.45, 17.9], BH, pushK(f, 122, 0.003, 0.007, 25), { fov: 34, roll: -0.04 });
-const S3a = (f: number) => dolly([-9.2, 1.32, 5.5], [-10, 1.15, 8.4], pushK(f, 158, 0.0018), { fov: 42 });
-const S3b = (f: number) => dolly([-9.93, 1.62, 7.75], [-10, 1.06, 8.08], pushK(f, 214, 0.003, 0.006, 25), { fov: 38, roll: 0.05 });
-const S3c = (f: number) => dolly([-9.4, 1.3, 7.0], [-10, 1.38, 8.7], pushK(f, 236, 0.003, 0.006, 25), { fov: 38, roll: -0.04 });
-const S4a = (f: number) => dolly([8.2, 1.45, 4.9], [9, 1.15, 8.1], pushK(f, 266, 0.0022, 0.005, 25), { fov: 44 });
-const S4b = (f: number) => dolly([6.5, 4.2, 1.0], [9, 0.9, 8.4], pushK(f, 288, 0.0018), { fov: 46, roll: 0.03 });
-const S5a = (f: number) => dolly([CH[0] + 0.5, 1.75, -6.4], [CH[0], 1.4, 3.4], pushK(f, 333, 0.0016), { fov: 42 });
-const S6a = (f: number) => dolly([CH[0] - 2.3, 1.55, -1.2], [CH[0] - 0.2, 1.15, 3.4], pushK(f, 408, 0.0015), { fov: 44, roll: 0.02 });
-const S6b = (f: number) => dolly([CH[0] + 2.1, 1.5, -0.6], [CH[0] + 0.1, 1.2, 3.2], pushK(f, 489, 0.0022), { fov: 44, roll: -0.03 });
-const S6c = (f: number) => dolly([CH[0] + 0.3, 2.0, -5.4], [CH[0], 1.9, 4.0], pushK(f, 537, 0.002), { fov: 46 });
-const S7a = (f: number) => dolly([CH[0] + 1.6, 1.4, -1.6], [CH[0], 1.5, 3.0], pushK(f, 573, 0.0016), { fov: 46, roll: 0.02 });
-const S8a = (f: number) => dolly([16, 2.6, -64], [-1, -2.8, -81], pushK(f, 636, 0.0022), { fov: 46 });
-const S9a = (f: number) => dolly([ROAD[0] - 2.6, 1.15, ROAD[2] - 3.4], [ROAD[0], 0.75, ROAD[2]], pushK(f, 670, 0.0025), { fov: 42, roll: -0.03 });
-const S10a = (f: number) => dolly([BIN[0] + 1.3, 1.4, BIN[2] - 1.7], [BIN[0], 0.85, BIN[2]], pushK(f, 711, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
-const S11a = (f: number) => dolly([COUPLE[0] + 0.6, 1.55, COUPLE[2] - 3.6], [COUPLE[0], 1.7, COUPLE[2]], pushK(f, 746, 0.0022, 0.005, 25), { fov: 42 });
-const S12a = (f: number) => dolly([SOAP[0] - 1.1, 1.35, SOAP[2] - 3.4], [SOAP[0], 2.1, SOAP[2]], pushK(f, 803, 0.0022), { fov: 42, roll: 0.03 });
-const S13a = (f: number) => dolly([STU[0] + 0.2, 1.9, -8.6], [STU[0], 1.3, 1], pushK(f, 849, 0.0016), { fov: 48 });
-const S13b = (f: number) => dolly([POD_B[0] - 0.25, 1.38, POD_B[2] - 1.25], at(BIS_STU, [0, 0.16, 0]), pushK(f, 880, 0.0025, 0.007, 25), { fov: 38, roll: -0.03 });
-const S13c = (f: number) => dolly([POD_B[0] + 0.25, 1.36, POD_B[2] - 1.1], at(BIS_STU, [0.02, 0.16, 0]), pushK(f, 925, 0.0025, 0.005, 25), { fov: 38, roll: 0.03 });
-const S13d = (f: number) => dolly([STU[0] - 0.2, 1.7, -8.0], [STU[0], 1.3, 1], pushK(f, 982, 0.0018), { fov: 48, roll: 0.02 });
-const S13e = (f: number) => dolly([POD_R[0] + 0.3, 1.62, POD_R[2] - 1.7], [POD_R[0], 1.62, POD_R[2] + 0.2], pushK(f, 1012, 0.003, 0.006, 25), { fov: 38, roll: -0.04 });
-const S13f = (f: number) => dolly([WHEEL[0] - 0.2, WHEEL[1] + 0.05, WHEEL[2] - 1.35], WHEEL, pushK(f, 1033, 0.003), { fov: 38, roll: 0.03 });
-const S14a = (f: number) => dolly([7, 2.2, 3], [0, 6, 19.5], pushK(f, 1053, 0.0016), { fov: 50 });
-const S14b = (f: number) => dolly([0.5, 7.6, 11.4], [0, 8.2, 19.8], pushK(f, 1094, 0.0025, 0.005, 25), { fov: 40, roll: 0.03 });
-const S15a = (f: number) => zoom([0.4, 6.4, 18.4], [0, 1.3, 12.3], pushK(f, 1140, 0.0016), { fov: 30, roll: -0.03 });
-const S15b = (f: number) => dolly([0.55, 6.32, 17.5], BH, pushK(f, 1193, 0.0022), { fov: 36 });
-const S16a = (f: number) => dolly([0.12, 6.42, 18.4], BH, pushK(f, 1256, 0.002, 0.008, 20), { fov: 32, roll: 0.02 });
-const S17a = (f: number) => dolly([1.5, 1.6, -18], [0, 2.5, -60], pushK(f, 1294, 0.0016), { fov: 46 });
-const S17b = (f: number) => dolly([0.9, 6.4, 16.9], BH, pushK(f, 1378, 0.0025, 0.006, 25), { fov: 38, roll: 0.03 });
-const S18a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.25, 0]), pushK(f, 1421, 0.0018), { fov: 40, roll: -0.02 });
-const S18b = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.9, 4], pushK(f, 1485, 0.0018), { fov: 48, roll: -0.03 });
-const S19a = (f: number) => dolly([DESK[0] + 0.2, 1.25, DESK[2] - 1.7], [DESK[0] + 0.2, 0.95, DESK[2]], pushK(f, 1526, 0.0025, 0.005, 25), { fov: 40 });
-const S20a = (f: number) => zoom([6, 1.2, -1.5], [-2.5, 1.0, 7.5], pushK(f, 1596, 0.0016), { fov: 44, roll: 0.03 });
-const S21a = (f: number) => dolly([DESK[0] + 0.3, 1.25, DESK[2] - 1.6], [DESK[0] + 0.3, 1.3, DESK[2] + 0.6], pushK(f, 1638, 0.002), { fov: 44 });
-const S21b = (f: number) => dolly([BIS_DESK[0] - 0.05, 0.98, BIS_DESK[2] - 0.72], at(BIS_DESK, [0, 0.13, 0]), pushK(f, 1662, 0.003, 0.006, 20), { fov: 36, roll: -0.03 });
+const GP1: V3 = [-4.2, 0, 6.2]; // Grandpa on the lawn in shot 1
+export const GRANDPA1 = GP1;
+const S1a = (f: number) => dolly([-1.5, 0.9, -1.5], [-4.6, 3.2, 8], pushK(f, 0, 0.0015), { fov: 50, roll: 0.03 });
+const S1b = (f: number) => dolly(at(GP1, [1.0, 1.25, -2.0]), at(GP1, [0, 1.55, 0]), pushK(f, 95, 0.003, 0.007, 25), { fov: 40, roll: -0.04 });
+const S2a = (f: number) => dolly(at(GMA_PORCH, [0.5, 1.0, -2.6]), at(GMA_PORCH, [0, 1.0, 0]), pushK(f, 125, 0.0025, 0.006, 25), { fov: 40 });
+const S3a = (f: number) => dolly([-6.4, 1.45, 6.6], [-7.9, 1.2, 10.6], pushK(f, 186, 0.0018), { fov: 46 });
+const S3b = (f: number) => dolly(at(RK_G, [0.7, 0.35, -1.0]), at(RK_G, [0, 0.7, 0]), pushK(f, 251, 0.002), { fov: 42, roll: 0.05 });
+const S3c = (f: number) => dolly(at(RK_G, [0.5, 1.45, -1.9]), at(RK_G, [0, 1.45, 0]), pushK(f, 320, 0.003, 0.006, 25), { fov: 40, roll: -0.03 });
+const S4a = (f: number) => dolly(at(LAUNCH, [3.6, 1.2, -4.6]), at(LAUNCH, [0.5, 1.2, 0]), pushK(f, 350, 0.0016), { fov: 44 });
+const S4b = (f: number) => dolly(at(CAT, [0.4, 0.35, -1.6]), at(CAT, [0, 0.4, 0]), pushK(f, 428, 0.003), { fov: 46, roll: 0.04 });
+const S5a = (f: number) => dolly(at(CAT, [0.2, 0.32, -1.1]), at(CAT, [0, 0.22, 0]), pushK(f, 470, 0.003, 0.006, 25), { fov: 40 });
+const S5b = (f: number) => dolly(at(CAT, [-0.3, 1.25, -2.3]), at(CAT, [0.6, 1.0, 0.2]), pushK(f, 527, 0.003, 0.007, 25), { fov: 40, roll: -0.04 });
+const S6a = (f: number) => dolly([4.2, 1.5, -6.5], [11, 2.2, 0], pushK(f, 576, 0.0015), { fov: 50 });
+const S6b = (f: number) => dolly([POOL[0] - 1.5, 1.7, -7.5], at(POOL, [0, 0.9, 0.5]), pushK(f, 642, 0.0018), { fov: 46 });
+const S6c = (f: number) => dolly([POOL[0] - 0.4, 0.75, -3.2], at(POOL, [-0.9, 0.6, 0.2]), pushK(f, 700, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
+const S7a = (f: number) => zoom([-38, 1.4, -12], [-46, 8, -34], pushK(f, 731, 0.0018), { fov: 46, roll: -0.02 });
+const S8a = (f: number) => dolly([CHI[0] + 0.6, 1.7, -8], [CHI[0], 1.6, 6], pushK(f, 801, 0.0016), { fov: 44 });
+const S8b = (f: number) => dolly([CHI[0] + 0.3, 1.55, 4.0], [CHI[0] + 0.5, 1.5, 7.6], pushK(f, 860, 0.0025, 0.006, 25), { fov: 42, roll: 0.03 });
+const S9a = (f: number) => zoom([-1.0, 1.4, -8], at(LAUNCH, [0, 1.5, 0]), pushK(f, 925, 0.002), { fov: 46 });
+const S9b = (f: number) => dolly(at(GMA_PORCH, [0.3, 1.0, -1.8]), at(GMA_PORCH, [0, 1.0, 0]), pushK(f, 996, 0.003, 0.006, 25), { fov: 38, roll: -0.03 });
+const S10a = (f: number) => dolly([0.4, 1.4, 5.2], [0.2, 1.1, 8.5], pushK(f, 1047, 0.0022), { fov: 44 });
+const S10b = (f: number) => dolly([0.25, 1.45, 6.6], [0.25, 1.45, 8.1], pushK(f, 1108, 0.0025, 0.006, 25), { fov: 40, roll: 0.03 });
+const S11a = (f: number) => dolly(at(LAUNCH, [1.8, 1.4, -2.8]), at(LAUNCH, [0, 1.35, 0]), pushK(f, 1144, 0.0025), { fov: 42 });
+const S11b = (f: number) => { const y = rocketAt(11, f).p[1]; return zoom(at(LAUNCH, [5.5, 0.6, -9]), at(LAUNCH, [0, 2.5 + Math.min(y, 30) * 0.8, 0]), 1, { fov: 52, roll: 0.03 }); };
+const S12a = (f: number) => dolly(at(MOON, [3.5, 1.4, -6]), at(MOON, [0.3, 2.0, 0]), pushK(f, 1271, 0.0015), { fov: 48 });
+const S12b = (f: number) => dolly(at(MOON, [0.35, 0.28, -1.1]), at(MOON, [0, 0.12, 0]), pushK(f, 1352, 0.003, 0.006, 25), { fov: 40, roll: 0.04 });
+const S12c = (f: number) => dolly(at(MOON, [0.6, 1.5, -2.4]), at(MOON, [0, 1.45, 0]), pushK(f, 1402, 0.0025), { fov: 40, roll: -0.03 });
+const S13a = (f: number) => dolly(at(KIT, [-0.6, 1.5, -0.2]), at(KIT, [-1.0, 1.45, 2.4]), pushK(f, 1463, 0.0022), { fov: 42 });
+const S13b = (f: number) => dolly(at(KIT, [1.5, 1.35, 1.6]), at(KIT, [1.8, 0.92, 2.6]), pushK(f, 1545, 0.003, 0.007, 25), { fov: 38, roll: 0.04 });
+const S14a = (f: number) => dolly(at(MOON, [0.25, 1.55, -1.5]), at(MOON, [0, 1.5, 0]), pushK(f, 1578, 0.003, 0.008, 20), { fov: 36 });
+const S15a = (f: number) => { const y = houseLift(f); return zoom([6, 1.2, -9], [0, 4 + Math.min(y, 40) * 0.7, 12], 1, { fov: 52, roll: -0.03 }); };
 
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }],
-  2: [{ f: 75, s: S2a }, { f: 122, cut: true, s: S2b }],
-  3: [{ f: 158, s: S3a }, { f: 214, cut: true, s: S3b }, { f: 236, cut: true, s: S3c }],
-  4: [{ f: 266, s: S4a }, { f: 288, cut: true, s: S4b }],
-  5: [{ f: 333, s: S5a }],
-  6: [{ f: 408, s: S6a }, { f: 489, cut: true, s: S6b }, { f: 537, cut: true, s: S6c }],
-  7: [{ f: 573, s: S7a }],
-  8: [{ f: 636, s: S8a }],
-  9: [{ f: 670, s: S9a }],
-  10: [{ f: 711, s: S10a }],
-  11: [{ f: 746, s: S11a }],
-  12: [{ f: 803, s: S12a }],
-  13: [{ f: 849, s: S13a }, { f: 880, cut: true, s: S13b }, { f: 925, cut: true, s: S13c }, { f: 982, cut: true, s: S13d }, { f: 1012, cut: true, s: S13e }, { f: 1033, cut: true, s: S13f }],
-  14: [{ f: 1053, s: S14a }, { f: 1094, cut: true, s: S14b }],
-  15: [{ f: 1140, s: S15a }, { f: 1193, cut: true, s: S15b }],
-  16: [{ f: 1256, s: S16a }],
-  17: [{ f: 1294, s: S17a }, { f: 1378, cut: true, s: S17b }],
-  18: [{ f: 1421, s: S18a }, { f: 1485, cut: true, s: S18b }],
-  19: [{ f: 1526, s: S19a }],
-  20: [{ f: 1596, s: S20a }],
-  21: [{ f: 1638, s: S21a }, { f: 1662, cut: true, s: S21b }],
+  1: [{ f: 0, s: S1a }, { f: 95, cut: true, s: S1b }],
+  2: [{ f: 125, s: S2a }],
+  3: [{ f: 186, s: S3a }, { f: 251, cut: true, s: S3b }, { f: 320, cut: true, s: S3c }],
+  4: [{ f: 350, s: S4a }, { f: 428, cut: true, s: S4b }],
+  5: [{ f: 470, s: S5a }, { f: 527, cut: true, s: S5b }],
+  6: [{ f: 576, s: S6a }, { f: 642, cut: true, s: S6b }, { f: 700, cut: true, s: S6c }],
+  7: [{ f: 731, s: S7a }],
+  8: [{ f: 801, s: S8a }, { f: 860, cut: true, s: S8b }],
+  9: [{ f: 925, s: S9a }, { f: 996, cut: true, s: S9b }],
+  10: [{ f: 1047, s: S10a }, { f: 1108, cut: true, s: S10b }],
+  11: [{ f: 1144, s: S11a }, { f: 1238, cut: true, s: S11b }],
+  12: [{ f: 1271, s: S12a }, { f: 1352, cut: true, s: S12b }, { f: 1402, cut: true, s: S12c }],
+  13: [{ f: 1463, s: S13a }, { f: 1545, cut: true, s: S13b }],
+  14: [{ f: 1578, s: S14a }],
+  15: [{ f: 1622, s: S15a }],
 };
 
-/** impact kicks [time s, gain]: the image offset flips sign every frame and decays over 7 f */
-const KICKS: [number, number][] = [[271 / FPS, 0.45], [783 / FPS, 0.35], [893 / FPS, 0.6], [1275 / FPS, 0.35], [1400 / FPS, 0.3], [1624 / FPS, 0.25]];
+const KICKS: [number, number][] = [[442 / FPS, 0.6], [661 / FPS, 0.5], [794 / FPS, 0.5], [830 / FPS, 0.6], [944 / FPS, 0.5], [951 / FPS, 0.5], [967 / FPS, 0.6], [1242 / FPS, 1.0], [1640 / FPS, 0.6]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -196,7 +191,7 @@ export const kickAt = (t: number) => {
   return a;
 };
 export const camAt = (id: number, f: number): Cam => {
-  const c = run(CAMS[id], f), a = kickAt(T(f));
+  const c = run(CAMS[id], f), a = kickAt(f / FPS);
   if (!a) return c;
   const d: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]];
   const L = Math.hypot(...d), h = Math.hypot(d[0], d[2]) || 1;
@@ -207,40 +202,11 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 6 }, // crowd
-  { f: 75, cInf: 11 }, // Biscuit MS
-  { f: 122, cInf: 14 }, // Biscuit CU
-  { f: 160, cInf: 10 }, // the boy
-  { f: 214, cInf: 13 }, // ballot CU
-  { f: 236, cInf: 12 },
-  { f: 268, cInf: 9 }, // ballot box
-  { f: 288, cInf: 0 },
-  { f: 337, cInf: 7 }, // chamber
-  { f: 412, cInf: 9 },
-  { f: 537, cInf: 5 },
-  { f: 577, cInf: 9 },
-  { f: 640, cInf: 0 }, // bridge
-  { f: 674, cInf: 11 }, // road worker
-  { f: 715, cInf: 13 }, // the bin
-  { f: 750, cInf: 10 }, // coin
-  { f: 807, cInf: 9 }, // rival
-  { f: 853, cInf: 0 }, // studio wide
-  { f: 880, cInf: 12 },
-  { f: 982, cInf: 5 },
-  { f: 1012, cInf: 12 },
-  { f: 1033, cInf: 13 },
-  { f: 1057, cInf: 0 }, // re-elected wide
-  { f: 1094, cInf: 9 },
-  { f: 1142, cInf: 6 },
-  { f: 1193, cInf: 13 },
-  { f: 1258, cInf: 15 },
-  { f: 1298, cInf: 0 }, // empty street
-  { f: 1378, cInf: 12 },
-  { f: 1485, cInf: 5 },
-  { f: 1530, cInf: 12 }, // phone
-  { f: 1600, cInf: 6 },
-  { f: 1642, cInf: 10 },
-  { f: 1662, cInf: 14 },
+  { f: 0, cInf: 5 }, { f: 95, cInf: 12 }, { f: 125, cInf: 12 }, { f: 190, cInf: 8 }, { f: 251, cInf: 12 }, { f: 320, cInf: 11 },
+  { f: 352, cInf: 6 }, { f: 428, cInf: 13 }, { f: 470, cInf: 14 }, { f: 527, cInf: 12 }, { f: 578, cInf: 0 }, { f: 642, cInf: 5 },
+  { f: 700, cInf: 11 }, { f: 735, cInf: 0 }, { f: 805, cInf: 6 }, { f: 860, cInf: 10 }, { f: 929, cInf: 0 }, { f: 996, cInf: 13 },
+  { f: 1051, cInf: 9 }, { f: 1108, cInf: 12 }, { f: 1146, cInf: 10 }, { f: 1238, cInf: 0 }, { f: 1275, cInf: 0 }, { f: 1352, cInf: 14 },
+  { f: 1402, cInf: 11 }, { f: 1467, cInf: 10 }, { f: 1545, cInf: 13 }, { f: 1582, cInf: 14 }, { f: 1626, cInf: 0 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
