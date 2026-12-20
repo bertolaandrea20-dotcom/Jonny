@@ -317,7 +317,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         big(out, cam, "rider", x, R, RIDER_Z, 1, (t * 1.45) % 1, cue(t, [[886, "smile"], [926, "grin"]]), t);
         if (on(t, 926) && t < 926 / FPS + 0.7) {
           const u = q((t - 926 / FPS) / 0.7, 30);
-          out.fx.push({ key: `shine${u}`, cw: 300, ch: 300, draw: (p) => fxShine(p, u), x: x + 0.12, y: R + 2.0, z: RIDER_Z - 0.25, w: 0.55, h: 0.55 });
+          out.fx.push({ key: `shine${u}`, cw: 300, ch: 300, draw: (p) => fxShine(p, u), x: x + 0.55, y: R + 2.75, z: RIDER_Z - 0.25, w: 0.45, h: 0.45 });
         }
       } else {
         const x = chariotX(t);
@@ -350,12 +350,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     case 11: {
       const sat = on(t, 1386);
-      stand(out, cam, { i: 60, o: BATHER, okey: "bather" }, [BATH[0], 0.12 + batherY(t), BATH[2] + 0.1], { mode: sat && t > 46.2 ? "sit" : "stand",
+      stand(out, cam, { i: 60, o: BATHER, okey: "bather" }, [BATH[0], 0.42 + batherY(t), BATH[2] + 0.1], { mode: sat && t > 46.2 ? "sit" : "stand",
         expr: cue(t, [[1370, "smile_closed"], [1392, "relief"], [1442, "shock"], [1496, "grin"]]), blink: lidAt(t, 60) }, 1, false);
-      const sp = (t - 1398 / FPS) / 1.4;
+      const sp = (t - 1398 / FPS) / 0.9;
       if (sp > 0 && sp < 1) for (const a of [-2.3, -1.6, -0.9, 0.2]) {
         const u = q(sp, 30);
-        out.fx.push({ key: `splash${u}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, u), x: BATH[0] + Math.cos(a) * (BATH_R + 0.25), y: BATH_RIM + 0.15, z: BATH[2] + Math.sin(a) * (BATH_R + 0.25), w: 1.1, h: 1.1 });
+        out.fx.push({ key: `splash${u}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, u), x: BATH[0] + Math.cos(a) * (BATH_R + 0.25), y: BATH_RIM + 0.05, z: BATH[2] + Math.sin(a) * (BATH_R + 0.25), w: 0.75, h: 0.75 });
       }
       arrows(out, [[BATH[0] - 0.75, 0.75, BATH[2] - 0.6], [BATH[0] + 0.75, 0.75, BATH[2] - 0.6]], smooth((t - 1483 / FPS) / 0.3) * (1 - smooth((t - 1505 / FPS) / 0.3)), 0.7);
       break;

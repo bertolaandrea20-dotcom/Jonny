@@ -163,7 +163,7 @@ const S9b = (f: number) => dolly([NEPTUNE_AT[0] + 3.5, 1.45, NEPTUNE_AT[2] - 6.8
 const S10a = (f: number) => dolly([LONE[0] + 21, 3.2, LONE[2] - 15], [LONE[0], 2.2, LONE[2]], pushK(f, 1258, 0.002), { fov: 40 });
 const S10b = (f: number) => dolly([LONE[0] + 14, 1.2, LONE[2] - 10], [LONE[0] + 1, 0.9, LONE[2]], pushK(f, 1312, 0.002, 0.005, 28), { fov: 40, roll: 0.03 });
 const S11a = (f: number) => dolly([BATH[0] + 0.5, 1.75, BATH[2] - 4.6], [BATH[0], 0.95, BATH[2]], pushK(f, 1366, 0.0025), { fov: 40 });
-const S11b = (f: number) => dolly([BATH[0] + 1.7, 1.35, BATH[2] - 3.0], [BATH[0] + 0.2, 1.05, BATH[2] - 0.2], pushK(f, 1427, 0.003), { fov: 38, roll: -0.035 });
+const S11b = (f: number) => dolly([BATH[0] + 2.4, 2.7, BATH[2] - 4.6], [BATH[0] + 0.1, 1.0, BATH[2]], pushK(f, 1427, 0.003), { fov: 40, roll: -0.035 });
 const S11c = (f: number) => dolly([BATH[0] - 0.3, 1.6, BATH[2] - 3.9], [BATH[0], 1.05, BATH[2]], pushK(f, 1483, 0.002, 0.006, 25), { fov: 38 });
 const S12a = (f: number) => dolly([LONE[0] + 17, 4.6, LONE[2] - 12], [LONE[0], 2.6, LONE[2]], pushK(f, 1511, 0.0022), { fov: 40 });
 const S12b = (f: number) => dolly([LONE[0] + 13, 1.1, LONE[2] - 9.5], [LONE[0] + 1, 0.9, LONE[2]], pushK(f, 1591, 0.003, 0.006, 28), { fov: 40, roll: 0.035 });
