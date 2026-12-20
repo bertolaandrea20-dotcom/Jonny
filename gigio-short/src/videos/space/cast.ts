@@ -5,7 +5,7 @@
 // Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines their quads.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxBurst, fxShadow, fxContact, Outfit, Expr, FrontOpts, SideOpts } from "./toon";
-import { FPS, SHOTS, V3, smooth, clamp01, GIG, PLINTH, STATUE, STATUE_S, NAP, DOOR, STU, SUSP, filAt } from "./story";
+import { FPS, SHOTS, V3, smooth, clamp01, GIG, PLINTH, STATUE, STATUE_S, NAP, DOOR, STU, SUSP, filAt, calAt, arrAt } from "./story";
 import {
   folk, GIGIO, BRONZE, FILIPPO, ENNIO, YURI, JACK, MARTA, SOLDIER, SOLDIER_NR,
   fxZzz, fxConfetti, fxSweat, fxShout, fxCalendar, fxBaguette, fxTears, fxCuffs, fxBackpack,
@@ -332,7 +332,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 2: { // the army of Gigio marching across the square
       for (let r = 0; r < 5; r++) for (let c2 = 0; c2 < 7; c2++) {
-        const x = -14 + c2 * 1.5 + 1.3 * (t - 55 / FPS), z = -3.2 + r * 1.25;
+        const x = -8 + c2 * 1.5 + 1.3 * (t - 55 / FPS), z = -3.6 + r * 1.25;
         walkSide(out, cam, soldier(r * 7 + c2), [x, 0, z], 1, q((t * 2) % 1, 16), "stern", t, SC.soldier);
       }
       break;
@@ -353,7 +353,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const fp = filAt(f), ph = q(((-t * 1.8) % 1 + 1) % 1, 16);
       if (fp[0] > DOOR[0] + 0.35) walkSide(out, cam, W.filippo, fp, 1, ph, "neutral", t, SC.filippo);
       for (let i = 0; i < 5; i++) {
-        const x = -8 - 1.4 * (t - 8) - i * 2.6 + 3 * hh(i, 4), z = -2.5 - i * 1.3;
+        const x = filAt(f)[0] + 1.5 - 0.5 * (t - 8) + i * 2.4 + 2 * hh(i, 4), z = 3.4 + i * 0.9;
         walkSide(out, cam, { i: 720 + i, o: folk(20 + i), okey: `bw${i}` }, [x, 0, z], 1, q(((-t * 1.7 + i * 0.3) % 1 + 1) % 1, 16), (["nervous", "neutral", "stern"] as Expr[])[i % 3], t);
       }
       break;
@@ -365,7 +365,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 8: { // the calendar, arrested, between two soldiers
-      const x = -1.5 + 1.1 * (t - 505 / FPS), z = 1.2, ph = q((t * 2) % 1, 16);
+      const x = calAt(f), z = 1.2, ph = q((t * 2) % 1, 16);
       walkSide(out, cam, soldier(1, false), [x - 0.9, 0, z], 1, ph, "stern", t, SC.soldier);
       walkSide(out, cam, soldier(2, false), [x + 0.9, 0, z + 0.05], 1, ph, "stern", t, SC.soldier);
       calendar(out, [x, 0.05 + 0.04 * Math.abs(Math.sin(t * 12)), z - 0.05], on(t, 535) ? 1 : 0);
@@ -410,7 +410,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         lineup(out, cam, t, f, "jack");
         out.places.pop();
         stand(out, cam, W.jack, SUSP.jack, { mode: "stand", expr: "pained", blink: 0.5, facing: 0, headTilt: 0.06 * Math.sin(t * 9) }, SC.jack, false);
-        tears(out, t, [SUSP.jack[0], 1.95, SUSP.jack[2]], 1);
+        tears(out, t, [SUSP.jack[0], 1.62, SUSP.jack[2]], 1);
       }
       break;
     }
@@ -438,7 +438,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 15: {
       const up = f >= 1376;
-      const mp: V3 = up ? [-1.6, 0, 1.4] : [-2.8 + 0.6 * smooth((f - 1300) / 60), 0, 0.6];
+      const mp: V3 = up ? [0.9, 0, 1.6] : [-2.8 + 0.6 * smooth((f - 1300) / 60), 0, 0.6];
       stand(out, cam, W.marta, mp, { mode: "stand", expr: up ? "neutral" : "stern", blink: lidAt(t, 705), facing: 1, prop: "magnifier", headTilt: up ? -0.22 : 0 }, SC.marta);
       for (let i = 0; i < 3; i++) stand(out, cam, { i: 740 + i, o: folk(40 + i), okey: `sq${i}` }, [-8 + i * 2.2, 0, 9 + i], { mode: "stand", expr: "neutral", blink: lidAt(t, 740 + i), facing: 1 });
       break;
@@ -464,7 +464,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 19: { // Gigio arrested, marched off between two soldiers
-      const x = -1.4 + 1.0 * (t - 1810 / FPS), z = 1.4, ph = q((t * 2) % 1, 16);
+      const x = arrAt(f), z = 1.4, ph = q((t * 2) % 1, 16);
       walkSide(out, cam, soldier(40, false), [x - 0.75, 0, z], 1, ph, "stern", t, SC.soldier);
       walkSide(out, cam, soldier(41, false), [x + 0.75, 0, z + 0.05], 1, ph, "stern", t, SC.soldier);
       stand(out, cam, W.gigio, [x, 0, z - 0.05], { mode: "stroll", phase: ph, expr: on(t, 1843) ? "shock" : "nervous", blink: lidAt(t, 700), prop: "cuffs" }, SC.gigio);

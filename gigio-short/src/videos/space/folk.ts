@@ -21,7 +21,7 @@ export const FILIPPO: Outfit = { jacket: "#8a4a2a", pants: "#2f3a52", boots: "#2
 export const ENNIO: Outfit = { jacket: "#4f7a3a", pants: "#3b3f52", boots: "#4a3426", hat: "hair", hair: "#241a14", style: "curly", skin: "#f2c6a2", buttons: "#e8e2d0" };
 export const YURI: Outfit = { jacket: "#6a2a3a", pants: "#2c2c34", boots: "#1c1a20", hat: null, skin: "#f4cba8", buttons: "#d9c4a0" };
 export const JACK: Outfit = { jacket: "#3f8fd2", pants: "#5a4a3a", boots: "#4a3426", hat: "hair", hair: "#6a4428", style: "wavy", hairLen: 0.45, skin: "#f7d2b2", buttons: "#f4f1ea" };
-export const MARTA: Outfit = { jacket: "#c9a46a", pants: "#3b3f52", boots: "#5a3a26", hat: "hair", hair: "#6a4028", dress: "#b8925a", skin: "#f7cfae", buttons: "#6a4a2a", belt: "#6a4a2a" };
+export const MARTA: Outfit = { jacket: "#c23b48", pants: "#3b3f52", boots: "#5a3a26", hat: "hair", hair: "#6a4028", style: "long", dress: "#c23b48", skin: "#f7cfae", buttons: "#f4e2b0" };
 /** a soldier of Gigio: little, red tall shako, Gigio's moustache, rifle */
 export const SOLDIER = (v = 0): Outfit => ({ jacket: "#2f5a9a", pants: "#f2efe6", boots: "#1c1a20", hat: "shako_tall", belt: "#f4f1ea", buttons: "#e8c45a", rifle: true, moustache: "#24201c", skin: SKINS[v % 4], build: "stout" });
 export const SOLDIER_NR = (v = 0): Outfit => ({ ...SOLDIER(v), rifle: false });
@@ -81,11 +81,12 @@ export const fxCuffs = (p: Pen) => {
 };
 /** a huge hiking backpack seen behind its wearer, 400 x 400 (ground point 200, 385): open 0..1 lifts the flap */
 export const fxBackpack = (p: Pen, open = 0) => {
-  p.poly([[70, 360], [330, 360], [350, 120], [300, 40], [100, 40], [50, 120]], "#3f7a4a", 10);
-  p.poly([[60, 250], [340, 250], [338, 300], [62, 300]], "#2f6a3e", 6);
-  for (const x of [60, 340]) p.ell(x, 210, 30, 60, "#2f6a3e", 8);
+  p.poly([[110, 370], [290, 370], [305, 110], [270, 40], [130, 40], [95, 110]], "#3f7a4a", 10);
+  for (const x of [150, 250]) p.stroke([[x, 60], [x, 360]], 6, "#2f5a36");
+  p.ell(200, 300, 62, 40, "#2f6a3e", 6);
+  p.ell(200, 22, 92, 22, "#c8642a", 7); // rolled sleeping mat on top
   p.g.save(); p.g.translate(200, 60); p.g.rotate(-1.1 * open); p.g.translate(-200, -60);
-  p.poly([[90, 30], [310, 30], [320, 110], [80, 110]], "#c8642a", 9);
+  p.poly([[125, 44], [275, 44], [285, 120], [115, 120]], "#2f6a3e", 8);
   p.g.restore();
   if (open > 0.05) for (let i = 0; i < 6; i++) { const x = 120 + i * 32; p.g.save(); p.g.translate(x, 60 - 30 * open); p.g.rotate(-0.3 + 0.12 * i); p.ell(0, 0, 13, 50, "#d9934a", 6); p.g.restore(); }
 };

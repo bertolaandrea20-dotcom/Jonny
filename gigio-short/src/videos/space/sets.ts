@@ -288,8 +288,8 @@ export const buildSets = (R: THREE.Object3D): Sets => {
     { const q = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.1), new THREE.MeshLambertMaterial({ map: bakeryTex() })); q.position.set(x + 0.14, 1.75, dz - 2.4); q.rotation.y = Math.PI / 2; R.add(q); }
     bx(bb, mat("shopDoor", { color: "#2a1c16" }), x + 0.1, 0.0, dz - 0.6, x + 0.16, 2.5, dz + 0.6);
     bx(bb, mat("trimStone", { color: "#efe3c8" }), x + 0.1, 2.5, dz - 0.75, x + 0.2, 2.65, dz + 0.75);
-    const aw = new THREE.PlaneGeometry(1.4, 6.0); aw.rotateY(Math.PI / 2); aw.rotateZ(-0.5);
-    bb.add(aw, mat("awning", { map: awningTex(), side: THREE.DoubleSide }), M4(x + 0.75, 3.2, dz - 1.7));
+    const aw = new THREE.PlaneGeometry(6.0, 1.4); aw.rotateX(-Math.PI / 2); aw.rotateY(Math.PI / 2); aw.rotateZ(-0.45);
+    bb.add(aw, mat("awning", { map: awningTex(), side: THREE.DoubleSide }), M4(x + 0.65, 3.05, dz - 1.7));
     bb.add(cyl(0.3, 0.3, 0.08, 20), mat("signBoard", { color: "#e9c25a" }), M4(x + 0.6, 3.75, dz + 1.4, 0, 1, 1, 1, 0, Math.PI / 2));
     bb.build(R); }
 
@@ -304,14 +304,14 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   sb.build(R, false);
   const tb = new Batch();
   const tw2 = mat("roomTable", { color: "#6a6e74" });
-  bx(tb, tw2, SX - 1.0, 0.74, SZ - 0.4, SX + 1.0, 0.8, SZ + 0.4);
-  for (const [sx, sz] of [[-0.9, -0.3], [0.9, -0.3], [0.9, 0.3], [-0.9, 0.3]]) bx(tb, tw2, SX + sx - 0.04, 0, SZ + sz - 0.04, SX + sx + 0.04, 0.74, SZ + sz + 0.04);
-  tb.add(cyl(0.12, 0.12, 0.03, 16), mat("iron", { color: "#2e3238" }), M4(SX - 0.6, 0.8, SZ + 0.2));
-  tb.add(cyl(0.015, 0.015, 0.45, 6), mat("iron", { color: "#2e3238" }), M4(SX - 0.6, 0.8, SZ + 0.2, 0, 1, 1, 1, 0.3));
+  bx(tb, tw2, SX - 3.9, 0.74, SZ - 0.4, SX - 2.3, 0.8, SZ + 0.4);
+  for (const [sx, sz] of [[-3.8, -0.3], [-2.4, -0.3], [-2.4, 0.3], [-3.8, 0.3]]) bx(tb, tw2, SX + sx - 0.04, 0, SZ + sz - 0.04, SX + sx + 0.04, 0.74, SZ + sz + 0.04);
+  tb.add(cyl(0.12, 0.12, 0.03, 16), mat("iron", { color: "#2e3238" }), M4(SX - 2.6, 0.8, SZ + 0.2));
+  tb.add(cyl(0.015, 0.015, 0.45, 6), mat("iron", { color: "#2e3238" }), M4(SX - 2.6, 0.8, SZ + 0.2, 0, 1, 1, 1, 0.3));
   tb.build(R);
   const lampShade = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.4, 0.9) });
-  { const sh = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.22, 20, 1, true), new THREE.MeshLambertMaterial({ color: "#2e3238", side: THREE.DoubleSide })); sh.position.set(SX - 0.6, 1.3, SZ + 0.34); sh.rotation.x = -1.2; R.add(sh);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), lampShade); bulb.position.set(SX - 0.6, 1.27, SZ + 0.38); bulb.layers.set(NOINK); R.add(bulb); }
+  { const sh = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.22, 20, 1, true), new THREE.MeshLambertMaterial({ color: "#2e3238", side: THREE.DoubleSide })); sh.position.set(SX - 2.6, 1.3, SZ + 0.34); sh.rotation.x = -1.2; R.add(sh);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), lampShade); bulb.position.set(SX - 2.6, 1.27, SZ + 0.38); bulb.layers.set(NOINK); R.add(bulb); }
   // the lamp beam (posable: aimed at Ennio in shot 11)
   const beam = new THREE.Mesh(new THREE.ConeGeometry(0.75, 3.0, 32, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.95, 0.7), transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
   beam.geometry.translate(0, -1.5, 0); beam.layers.set(NOINK); beam.visible = false; R.add(beam);

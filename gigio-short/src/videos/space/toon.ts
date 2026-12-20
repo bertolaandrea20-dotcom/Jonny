@@ -19,7 +19,7 @@ export type Outfit = {
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build; beard?: string; plume?: string; shades?: boolean; beardLen?: number; casts?: number; bandage?: boolean; glasses?: boolean; bun?: boolean;
   /** hair style when hat is "hair": wavy = swept-back volume (long/short by hairLen), curly = short curls */
-  style?: "wavy" | "curly"; hairLen?: number; bronze?: boolean;
+  style?: "wavy" | "curly" | "long"; hairLen?: number; bronze?: boolean;
 };
 type P2 = [number, number];
 
@@ -344,6 +344,12 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 /** parts of a hat that sit behind the head (bonnet) */
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
+  if (o.hat === "hair" && o.style === "long") { // long hair falling behind the head to the shoulders
+    const lb = blobPts(cx - (side ? 14 : 0) * (H.a / 50), hc + 0.32 * H.b, { ...H, a: H.a * 1.16, b: H.b * 1.32, asym: 0, egg: -0.1, seed: H.seed + 5 });
+    p.shadedFill(lb, o.hair!, mul(o.hair!, SH_FELT), light, H.a * 1.16);
+    p.inkRing(lb, ow * 0.85, thick);
+    return;
+  }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -815,14 +821,19 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly([[cx2 - 24 * k, cy2 - 22 * k], [cx2 + 24 * k, cy2 - 22 * k], [cx2 + 24 * k, cy2 + 24 * k], [cx2 - 24 * k, cy2 + 24 * k]], "#fbfaf4", 3 * k);
       p.poly([[cx2 - 24 * k, cy2 - 22 * k], [cx2 + 24 * k, cy2 - 22 * k], [cx2 + 24 * k, cy2 - 10 * k], [cx2 - 24 * k, cy2 - 10 * k]], "#e2453c", 3 * k);
       for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) p.poly([[cx2 - 19 * k + c * 10 * k, cy2 - 5 * k + r * 9 * k], [cx2 - 13 * k + c * 10 * k, cy2 - 5 * k + r * 9 * k], [cx2 - 13 * k + c * 10 * k, cy2 + r * 9 * k], [cx2 - 19 * k + c * 10 * k, cy2 + r * 9 * k]], r === 1 && c === 1 ? "#e2453c" : "#a8a294", 0);
+    } else if (sign >= 3) { // a plain new law: lines of writing (no no-sign)
+      for (let i = 0; i < 6; i++) p.stroke([[x0 + 16 * u, y0 + 22 * u + i * 16 * u], [x0 + w - (16 + (i % 3) * 14) * u, y0 + 22 * u + i * 16 * u]], 5 * u, "#8a7a5a");
+      p.ell(x0 + w - 24 * u, y0 + h - 18 * u, 12 * u, 12 * u, "#c8322b", 2 * u);
     } else { // a statue on a plinth
       p.poly([[cx2 - 16 * k, cy2 + 16 * k], [cx2 + 16 * k, cy2 + 16 * k], [cx2 + 16 * k, cy2 + 26 * k], [cx2 - 16 * k, cy2 + 26 * k]], PIC, 0);
       p.ell(cx2, cy2 - 22 * k, 8 * k, 8 * k, PIC, 0);
       p.poly([[cx2 - 10 * k, cy2 - 12 * k], [cx2 + 10 * k, cy2 - 12 * k], [cx2 + 8 * k, cy2 + 16 * k], [cx2 - 8 * k, cy2 + 16 * k]], PIC, 0);
       p.stroke([[cx2 + 9 * k, cy2 - 9 * k], [cx2 + 20 * k, cy2 - 26 * k]], 5 * k, PIC);
     }
-    p.arc(cx2, cy2, R2, R2, 0, 360, 7 * k, "#e2453c");
-    p.stroke([[cx2 - R2 * 0.7, cy2 - R2 * 0.7], [cx2 + R2 * 0.7, cy2 + R2 * 0.7]], 7 * k, "#e2453c");
+    if (sign < 3) {
+      p.arc(cx2, cy2, R2, R2, 0, 360, 7 * k, "#e2453c");
+      p.stroke([[cx2 - R2 * 0.7, cy2 - R2 * 0.7], [cx2 + R2 * 0.7, cy2 + R2 * 0.7]], 7 * k, "#e2453c");
+    }
     p.dot(hx, hy, 6 * u);
   }
   if (saluteAt) { // the saluting forearm and hand over the brow

@@ -266,7 +266,7 @@ export class World {
     S.hands.rotation.z = 0.4 + 0.0004 * f;
     S.beam.visible = id === 11 && f >= 838;
     if (S.beam.visible) { // from the table lamp toward Ennio's face
-      const a = new THREE.Vector3(STU[0] - 0.6, 1.3, 0.34), b = new THREE.Vector3(SUSP.ennio[0], 1.85, SUSP.ennio[2]);
+      const a = new THREE.Vector3(STU[0] - 2.6, 1.3, 0.34), b = new THREE.Vector3(SUSP.ennio[0], 1.6, SUSP.ennio[2]);
       S.beam.position.copy(a); S.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), b.sub(a).normalize());
     }
     for (const w of S.windows) w.color.setRGB(night ? 0.12 : 1.6, night ? 0.16 : 1.8, night ? 0.35 : 2.1);
