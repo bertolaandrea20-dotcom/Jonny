@@ -118,7 +118,7 @@ const at = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 
 const G = at(GIG, [0, 1.25, 0]); // Gigio's head on the balcony
 const ST = at(STATUE, [0, 3.75, 0]); // the statue's face
-const S1a = (f: number) => dolly([4.2, 3.4, 5.5], [0.2, 5.9, 19], pushK(f, 0, 0.005), { fov: 50, roll: -0.03 });
+const S1a = (f: number) => dolly([2.6, 4.6, 10.5], [0.1, 6.1, 19], pushK(f, 0, 0.005), { fov: 42, roll: -0.03 });
 const S2a = (f: number) => dolly([6.5, 1.3, -9.5], [-1, 0.9, 0], pushK(f, 55, 0.0022), { fov: 46, roll: 0.03 });
 const S3a = (f: number) => dolly([0.9, 6.3, 16.3], G, pushK(f, 104, 0.0022, 0.005, 25), { fov: 38, roll: 0.02 });
 const S4a = (f: number) => dolly([1.6, 3.2, 12.6], at(GIG, [0, 1.1, 0]), pushK(f, 150, 0.0018), { fov: 40, roll: -0.03 });

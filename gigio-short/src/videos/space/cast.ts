@@ -376,7 +376,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 9: {
       if (f < 630) for (let i = 0; i < 5; i++) {
-        const p: V3 = [-3.2 + i * 1.6, 0, 10.5 + (i % 2) * 1.2];
+        const p: V3 = [-3.2 + i * 1.6, 0, 13.4 + (i % 2) * 1.0];
         stand(out, cam, soldier(10 + i), p, { mode: "stand", expr: (["shock", "nervous", "dazed", "shock", "nervous"] as Expr[])[i], blink: lidAt(t, 810 + i), facing: (Math.sin(t * 3 + i) > 0 ? 1 : -1) as -1 | 1, headTilt: -0.15 }, SC.soldier);
       }
       break;
