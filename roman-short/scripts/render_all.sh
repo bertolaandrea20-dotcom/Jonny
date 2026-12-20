@@ -7,6 +7,6 @@ for ((b = $1; b < n; b += $2)); do
   a=$((b * B)); e=$((a + B - 1)); ((e >= TOTAL)) && e=$((TOTAL - 1))
   d=$(printf "out/frames/b%03d" $b)
   [ "$(ls $d 2>/dev/null | wc -l)" -eq $((e - a + 1)) ] && continue
-  rm -rf $d; scripts/part.sh $a $e $d.tmp 1.3333 > out/frames/log_$b.txt 2>&1 && mv $d.tmp $d
-  echo "batch $b done $(date +%T)"
+  rm -rf $d; scripts/part.sh $a $e ${d}_tmp 1.3333 > out/frames/log_$b.txt 2>&1 && mv ${d}_tmp $d
+  [ -d $d ] && echo "batch $b done $(date +%T)"
 done
