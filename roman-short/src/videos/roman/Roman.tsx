@@ -62,7 +62,7 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   const post = useMemo(() => (
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={(getInputProps() as { post?: { msaa?: number } }).post?.msaa ?? 4}>
       {[
         on.ink ? <primitive key="ink" object={fx.ink} dispose={null} /> : null,
         on.lens && on.pre ? <primitive key="pre" object={fx.lens.pre} dispose={null} /> : null,
