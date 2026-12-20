@@ -6,7 +6,7 @@ import json, re, sys
 
 script, words_path, out = sys.argv[1:4]
 txt = open(script).read().split("## Script")[1].split("##")[0].strip().splitlines()[1:]
-toks = " ".join(l.strip() for l in txt if l.strip()).split()
+toks = " ".join(l.strip().lstrip("> ") for l in txt if l.strip()).split()
 W = json.load(open(words_path))
 assert len(toks) == len(W), (len(toks), len(W))
 for w, t in zip(W, toks):
