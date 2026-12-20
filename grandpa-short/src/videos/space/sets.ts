@@ -300,9 +300,9 @@ export const buildSets = (R: THREE.Object3D): Sets => {
     for (let i = 0; i < 6; i++) tb.add(cyl(0.04, 0.05, 0.12, 10), mat("cup" + (i % 3), { color: ["#e2453c", "#3f8fd2", "#5aa83c"][i % 3] }), M4(T[0] - 0.8 + i * 0.3, 0.78, T[2] + 0.25));
     const bc = ["#e2453c", "#f2b632", "#3f8fd2", "#5aa83c", "#c25a7a"];
     for (let i = 0; i < 10; i++) balloon(tb, px - 4.0 + i * 0.9 + 0.3 * hh(i, 2), 2.3 + 0.5 * hh(i, 3), pz + 3.6 + 0.6 * hh(i, 4), bc[i % 5]);
-    tb.add(cyl(0.03, 0.03, 2.4, 8), mat("umbPole", { color: "#f4f1ea" }), M4(px - 4.6, 0, pz + 1.2));
-    { const c = new THREE.ConeGeometry(1.4, 0.5, 16, 1, true); c.translate(0, 2.45, 0); tb.add(c, mat("umbrella", { map: stripeTex("#e2453c", "#f4f1ea", 16), side: THREE.DoubleSide }), M4(px - 4.6, 0, pz + 1.2)); }
-    for (const [x, z] of [[px - 4.6, pz - 0.6], [px - 4.0, pz + 2.6]]) chair(tb, mat("loungeWhite", { color: "#f4f1ea" }), x, z, -Math.PI / 2);
+    tb.add(cyl(0.03, 0.03, 2.4, 8), mat("umbPole", { color: "#f4f1ea" }), M4(px - 3.8, 0, pz + 1.2));
+    { const c = new THREE.ConeGeometry(1.4, 0.5, 16, 1, true); c.translate(0, 2.45, 0); tb.add(c, mat("umbrella", { map: stripeTex("#e2453c", "#f4f1ea", 16), side: THREE.DoubleSide }), M4(px - 3.8, 0, pz + 1.2)); }
+    for (const [x, z] of [[px - 3.7, pz - 0.6], [px - 3.5, pz + 2.6]]) chair(tb, mat("loungeWhite", { color: "#f4f1ea" }), x, z, -Math.PI / 2);
     tb.build(R); }
   // ---- more houses along the street, and the opposite row ----
   let si = 0;

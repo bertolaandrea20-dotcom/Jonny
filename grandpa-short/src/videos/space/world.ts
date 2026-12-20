@@ -272,7 +272,7 @@ export class World {
     S.home.rotation.z = id === 15 ? 0.03 * Math.sin(f * 0.21) * Math.min(1, houseLift(f) / 3) : 0;
     S.hole.visible = id === 7 && f >= 794;
     const inside = id === 8;
-    S.ceilHole.visible = S.shaft.visible = inside;
+    S.ceilHole.visible = inside; S.shaft.visible = inside && f < 860;
     S.rubble.visible = inside && f >= 828;
     void ROOF_HOLE;
   }

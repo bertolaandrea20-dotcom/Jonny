@@ -285,7 +285,7 @@ const rider = (out: Stage, cam: CamInfo, t: number, f: number, who: Who, fo: Fro
   const r = rocketAt(id, f);
   if (!r.show || !r.rider) return;
   const c = Math.cos(r.tilt), s = Math.sin(r.tilt), up = 0.97;
-  const pl = person(cam, who, r.p[0] - s * up, r.p[1] + c * up, r.p[2] - 0.08, { side: false, mirror: false }, { mode: "sit", blink: lidAt(t, who.i), ...fo }, {});
+  const pl = person(cam, who, r.p[0] - s * up, r.p[1] + c * up, r.p[2] - 0.36, { side: false, mirror: false }, { mode: "sit", blink: lidAt(t, who.i), ...fo }, {});
   out.places.push({ ...pl, roll: r.tilt, yaw: Math.abs(r.tilt) > 0.3 ? Math.atan2(cam.pos.x - pl.x, cam.pos.z - pl.z) : undefined });
 };
 /** foam blasting out of the bottle mouths (the rocket's base) */
@@ -333,8 +333,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 3: {
-      const p: V3 = [-9.0, 0, 10.6];
-      if (f < 251) stand(out, cam, gp(), p, { mode: "stand", expr: "grin", blink: lid(1), prop: ["hammer", q(Math.abs(Math.sin(t * 7)), 6)], facing: 1 });
+      const p: V3 = [-6.55, 0, 10.0];
+      if (f < 251) stand(out, cam, gp(), p, { mode: "stand", expr: "grin", blink: lid(1), prop: ["hammer", q(Math.abs(Math.sin(t * 7)), 6)], facing: 1 }, 1, true);
       else if (f < 320) bubbles(out, t, [RK_G[0], 0.15, RK_G[2] - 0.6], 18, 0.45, 0.85, 0.045);
       if (f >= 320) rider(out, cam, t, f, gp(), { expr: cue(t, [[320, "smile"], [336, "grin"]]) }, 3);
       else if (f >= 251) stand(out, cam, gp(), [RK_G[0] + 1.3, 0, RK_G[2] + 0.4], { mode: "stand", expr: "grin", blink: lid(1), facing: -1 });
@@ -353,7 +353,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const sq = catSquash(f);
       kitty(out, cam, { squash: q(sq, 8), mood: f >= 500 ? "offended" : "calm", lid: lidC(t) }, CAT, 0.55, sq < 0.5);
       if (f >= 494 && f < 506) puff(out, t, 494, [CAT[0], 0.2, CAT[2] - 0.1], 0.6, 0.4);
-      const gpp: V3 = [CAT[0] - 0.2, 0, CAT[2] + 1.3];
+      const gpp: V3 = [CAT[0] + 0.5, 0, CAT[2] + 0.9];
       stand(out, cam, gp({ casts: 1, bandage: true }), gpp, { mode: "stand", expr: cue(t, [[470, "dazed"], [548, "pained"]]), blink: lid(1), facing: 1, headTilt: 0.08 });
       stars(out, t, [gpp[0], 1.85, gpp[2]]);
       break;
@@ -395,7 +395,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       }
       const late = f >= 860;
       stand(out, cam, { i: 210, o: BRIDE, okey: "bride" }, [I - 0.35, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "shock"], [895, "laugh"]]) : shock ? "shock" : "smile", blink: lid(210), facing: 1 });
-      stand(out, cam, { i: 211, o: GROOM, okey: "groom" }, [I + 0.55, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "nervous"], [895, "grin"]]) : shock ? "shock" : "smile", blink: lid(211), facing: -1, wave: late && on(t, 895) ? q(0.4 + 0.2 * Math.sin(t * 6), 10) : undefined });
+      stand(out, cam, { i: 211, o: GROOM, okey: "groom" }, [I + 0.55, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "nervous"], [895, "grin"]]) : shock ? "shock" : "smile", blink: lid(211), facing: 0, wave: late && on(t, 895) ? q(0.4 + 0.2 * Math.sin(t * 6), 10) : undefined });
       stand(out, cam, { i: 212, o: PRIEST, okey: "priest" }, [I + 0.1, 0.3, 8.4], { mode: "stand", expr: shock ? "shock" : "smile_closed", blink: lid(212) });
       if (!late) {
         rider(out, cam, t, f, gp({ casts: 2, bandage: true }), { expr: shock ? "dazed" : "shock" }, 8);
@@ -413,8 +413,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 10: {
       const who = gp({ casts: 4, bandage: true });
-      stand(out, cam, { i: 30, o: DOCTOR, okey: "doc" }, [-0.6, 0.35, 8.3], { mode: "stand", expr: cue(t, [[1051, "neutral"], [1085, "stern"]]), blink: lid(30), prop: "xray", facing: 1 });
-      stand(out, cam, who, [1.0, 0.35, 8.2], { mode: "stand", expr: cue(t, [[1051, "grin"], [1124, "smile"]]), blink: lid(1), facing: -1 });
+      stand(out, cam, { i: 30, o: DOCTOR, okey: "doc" }, [-0.35, 0.35, 8.3], { mode: "stand", expr: cue(t, [[1051, "neutral"], [1085, "stern"]]), blink: lid(30), prop: "xray", facing: 1 });
+      stand(out, cam, who, [0.75, 0.35, 8.2], { mode: "stand", expr: cue(t, [[1051, "grin"], [1124, "smile"]]), blink: lid(1), facing: -1 });
       break;
     }
     case 11: {
@@ -436,18 +436,18 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 13: {
       stand(out, cam, GMA, [KIT[0] - 1.0, 0, KIT[2] + 2.55], { mode: "stand", expr: cue(t, [[1467, "smile_closed"], [1510, "neutral"], [1526, "stern"]]), blink: lid(2), prop: "phone", facing: 1 }, 1, true);
-      if (f >= 1545) { const k = q((t * 2) % 1, 10); out.fx.push({ key: `gas${k}`, cw: 400, ch: 200, draw: (pp) => fxGas(pp, k), x: KIT[0] + 1.52, y: 0.965, z: KIT[2] + 2.76, w: 0.26, h: 0.13 }); }
+      if (f >= 1545) { const k = q((t * 2) % 1, 10); out.fx.push({ key: `gas${k}`, cw: 400, ch: 200, draw: (pp) => fxGas(pp, k), x: KIT[0] + 2.08, y: 0.99, z: KIT[2] + 2.76, w: 0.36, h: 0.18 }); }
       break;
     }
     case 15: {
       const lift = houseLift(f);
       stand(out, cam, GMA, [GMA_PORCH[0], 0.42 + lift, GMA_PORCH[2]], { mode: "sit", expr: lift > 0.5 ? "neutral" : "smile_closed", blink: lid(2), prop: "knit" }, 1, false);
-      kitty(out, cam, { mood: f >= 1645 ? "shock" : "calm", lid: f >= 1645 ? 0 : lidC(t) }, [3.2, 0, -4.2], 0.55);
+      kitty(out, cam, { mood: f >= 1645 ? "shock" : "calm", lid: f >= 1645 ? 0 : lidC(t) }, [3.4, 0, -0.6], 0.55);
       if (f >= 1636) {
         const hx = HOUSE[0], hz = HOUSE[2];
         for (const [dx, dz, w] of [[-4.2, -3.5, 2.2], [4.2, -3.5, 2.2], [0, -4.2, 3.0], [-4.2, 3.5, 2.0], [4.2, 3.5, 2.0]] as [number, number, number][])
           flame(out, t, [hx + dx, lift + 0.1, hz + dz], w, 2.6 * w * Math.min(1, since(t, 1636) / 0.3 + 0.2), dx + dz);
-        boom(out, t, 1640, [hx, 1.5, hz - 5], 9, 1.6);
+        boom(out, t, 1640, [hx, 1.0, hz - 5.5], 6, 1.3);
         for (let i = 0; i < 5; i++) puff(out, t, 1644 + i * 6, [hx - 5 + i * 2.5, 0.6, hz - 5.4], 3.2, 1.2);
       }
       break;

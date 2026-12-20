@@ -596,7 +596,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       arms.push({ pts: [S, [tcx + 1.0 * T.a + 2 * u, S[1] + 0.5 * HH], [tcx + 0.15 * T.a, S[1] + 0.55 * HH]], front: true });
     } else if (prop === "phone") {
       const S = sh(1);
-      arms.push({ pts: [S, [tcx + 1.2 * T.a + 8 * u, S[1] + 0.25 * HH], [300 + 0.78 * H.a, hc + 0.25 * H.b]], front: true });
+      arms.push({ pts: [S, [tcx + 1.25 * T.a + 10 * u, S[1] + 0.2 * HH], [300 + 0.95 * H.a, hc + 0.3 * H.b]], front: true });
     } else if (prop === "point") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 12 * u, S[1] - 0.4 * HH], [tcx + 1.2 * T.a + 22 * u, S[1] - 0.85 * HH]], front: true });
@@ -657,14 +657,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(tp, ow, thick);
   }
   // in front of the body: hands holding props
+  let phoneAt: P2 | null = null;
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (prop === "phone") { // brick mobile at the ear, antenna up
-      p.poly([[hx - 7 * u, hy - 26 * u], [hx + 7 * u, hy - 26 * u], [hx + 8 * u, hy + 14 * u], [hx - 8 * u, hy + 14 * u]], "#3a3d47", 2.2 * u);
-      p.poly([[hx - 4 * u, hy - 20 * u], [hx + 4 * u, hy - 20 * u], [hx + 4 * u, hy - 12 * u], [hx - 4 * u, hy - 12 * u]], "#9fd48a", 1.2 * u);
-      p.stroke([[hx + 4 * u, hy - 26 * u], [hx + 5 * u, hy - 44 * u]], 2.6 * u);
-      p.dot(hx, hy + 4 * u, 5.5 * u);
+    if (prop === "phone") { phoneAt = [hx, hy];
     } else if (prop === "point") {
       p.stroke([[hx, hy], [hx + 6 * u, hy - 14 * u]], 3.4 * u);
       p.dot(hx, hy, 6 * u);
@@ -752,6 +749,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.glasses) { const fx = 300 + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc, 10 * u, 9 * u, null, 2.2 * u); p.stroke([[fx - 3 * u, hc - 1 * u], [fx + 3 * u, hc - 1 * u]], 2.2 * u); }
   if (o.shades) { const fx = 300 + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc - 1 * u, 11 * u, 7.5 * u, "#16161c", 2.5 * u); p.stroke([[fx - 3 * u, hc - 3 * u], [fx + 3 * u, hc - 3 * u]], 2.5 * u); p.ell(fx - 16 * u, hc - 4 * u, 3 * u, 1.6 * u, "rgba(255,255,255,0.5)", 0); }
   p.rot = null;
+  if (phoneAt) { // brick mobile held to the ear, drawn over the head so it reads
+    const [hx, hy] = phoneAt;
+    p.poly([[hx - 9 * u, hy - 30 * u], [hx + 9 * u, hy - 30 * u], [hx + 10 * u, hy + 14 * u], [hx - 10 * u, hy + 14 * u]], "#3a3d47", 2.4 * u);
+    p.poly([[hx - 5 * u, hy - 23 * u], [hx + 5 * u, hy - 23 * u], [hx + 5 * u, hy - 14 * u], [hx - 5 * u, hy - 14 * u]], "#9fd48a", 1.2 * u);
+    for (let i = 0; i < 3; i++) p.dot(hx + (i - 1) * 4 * u, hy - 6 * u, 1.4 * u, "#c9ccd2");
+    p.stroke([[hx + 5 * u, hy - 30 * u], [hx + 6 * u, hy - 50 * u]], 3 * u);
+    p.dot(hx, hy + 8 * u, 6 * u);
+  }
 };
 
 export type SideOpts = {

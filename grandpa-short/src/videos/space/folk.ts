@@ -260,7 +260,7 @@ export const guest = (v = 0): Outfit => {
   return v % 2 ? { ...o, hair: "#5a3b2a", dress: ["#f2a3c8", "#9fd4ff", "#f2e27a", "#b8e6a0"][v % 4] } : o;
 };
 export const BRIDE: Outfit = { jacket: "#fbfaf4", pants: "#fbfaf4", boots: "#f4f1ea", hat: "hair", hair: "#c98a3a", bun: true, dress: "#fbfaf4", skin: SKINS[1], buttons: "#f4f1ea" };
-export const GROOM: Outfit = { jacket: "#2a2a34", pants: "#2a2a34", boots: "#16161c", hat: "hair", hair: "#24201c", buttons: "#f4f1ea", sash: "#c8402e", skin: SKINS[2] };
+export const GROOM: Outfit = { jacket: "#2a2a34", pants: "#2a2a34", boots: "#16161c", hat: "hair", hair: "#8a5a34", buttons: "#f4f1ea", sash: "#c8402e", skin: SKINS[2] };
 export const PRIEST: Outfit = { jacket: "#1c1a20", pants: "#1c1a20", boots: "#16161c", hat: "fringe", hair: "#9a9a9a", buttons: "#f4f1ea", sash: "#f4f1ea", skin: SKINS[0], build: "stout", glasses: true };
 export const DOCTOR: Outfit = { jacket: "#f4f6f8", pants: "#3e6a8a", boots: "#2a2228", hat: "hair", hair: "#5a3b2a", buttons: "#c9ccd2", skin: SKINS[3], moustache: "#3a2a22" };
 
