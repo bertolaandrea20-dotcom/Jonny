@@ -1,5 +1,5 @@
 {
- "last_bar": "2026-12-19 20:00:00+00:00",
+ "last_bar": "2026-12-20 00:00:00+00:00",
  "sleeves": [
   {
    "instrument": "kraken:BTC/EUR",
@@ -35,11 +35,11 @@
   },
   {
    "instrument": "kraken:LTC/EUR",
-   "cash": 2.498001805406602e-16,
-   "qty": 0.41465333358963274,
-   "trades": 15,
-   "fees": 0.6601341145414032,
-   "value": 17.0423
+   "cash": 16.499188785949737,
+   "qty": 0.0,
+   "trades": 16,
+   "fees": 0.7014854648821294,
+   "value": 16.4992
   },
   {
    "instrument": "kraken:LINK/EUR",
