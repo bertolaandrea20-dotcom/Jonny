@@ -657,7 +657,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(tp, ow, thick);
   }
   // in front of the body: hands holding props
-  let phoneAt: P2 | null = null;
+  let phoneAt: P2 | null = null, xrayAt: P2 | null = null;
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
@@ -665,22 +665,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "point") {
       p.stroke([[hx, hy], [hx + 6 * u, hy - 14 * u]], 3.4 * u);
       p.dot(hx, hy, 6 * u);
-    } else if (prop === "xray") { // a held-up X-ray: skeleton, its joints held with glue bottles
-      const x0 = hx - 46 * u, y0 = hy - 92 * u, w = 72 * u, h = 96 * u;
-      p.poly([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], "#1d2a44", 2.6 * u);
-      const bone = "#dfe9f4", cx2 = x0 + w / 2;
-      p.ell(cx2, y0 + 15 * u, 9 * u, 10 * u, bone, 0);
-      p.stroke([[cx2, y0 + 25 * u], [cx2, y0 + 62 * u]], 3 * u, bone);
-      for (let i = 0; i < 4; i++) p.stroke([[cx2 - 13 * u, y0 + (32 + 7 * i) * u], [cx2 + 13 * u, y0 + (32 + 7 * i) * u]], 2 * u, bone);
-      for (const sd of [-1, 1]) {
-        p.stroke([[cx2 + sd * 15 * u, y0 + 30 * u], [cx2 + sd * 24 * u, y0 + 55 * u]], 2.6 * u, bone);
-        p.stroke([[cx2 + sd * 5 * u, y0 + 64 * u], [cx2 + sd * 11 * u, y0 + 90 * u]], 2.6 * u, bone);
-      }
-      for (const [bxx, byy] of [[cx2 - 22 * u, y0 + 46 * u], [cx2 + 9 * u, y0 + 75 * u], [cx2 + 2 * u, y0 + 52 * u]]) { // glue bottles
-        p.poly([[bxx - 4 * u, byy], [bxx + 4 * u, byy], [bxx + 4 * u, byy + 11 * u], [bxx - 4 * u, byy + 11 * u]], "#f4f1ea", 1.2 * u);
-        p.poly([[bxx - 1.6 * u, byy - 5 * u], [bxx + 1.6 * u, byy - 5 * u], [bxx + 1.6 * u, byy], [bxx - 1.6 * u, byy]], "#e2453c", 0.8 * u);
-      }
-      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "xray") { xrayAt = [hx, hy];
     } else if (prop === "knit") { // needles and a red scarf hanging down, yarn ball below
       p.poly([[hx - 26 * u, hy - 2 * u], [hx + 4 * u, hy - 2 * u], [hx + 2 * u, hy + 40 * u], [hx - 24 * u, hy + 42 * u]], "#c8402e", 2 * u);
       for (let i = 1; i < 5; i++) p.stroke([[hx - 25 * u, hy + i * 8 * u], [hx + 3 * u, hy + i * 8 * u]], 1.2 * u, "#9a2a22");
@@ -749,6 +734,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.glasses) { const fx = 300 + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc, 10 * u, 9 * u, null, 2.2 * u); p.stroke([[fx - 3 * u, hc - 1 * u], [fx + 3 * u, hc - 1 * u]], 2.2 * u); }
   if (o.shades) { const fx = 300 + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc - 1 * u, 11 * u, 7.5 * u, "#16161c", 2.5 * u); p.stroke([[fx - 3 * u, hc - 3 * u], [fx + 3 * u, hc - 3 * u]], 2.5 * u); p.ell(fx - 16 * u, hc - 4 * u, 3 * u, 1.6 * u, "rgba(255,255,255,0.5)", 0); }
   p.rot = null;
+  if (xrayAt) { // a held-up X-ray, drawn over the head: skeleton, its joints held with glue bottles
+    const [hx, hy] = xrayAt, w = 96 * u, h = 128 * u, x0 = hx - 40 * u, y0 = Math.max(4, hy - 140 * u);
+    p.poly([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], "#1d2a44", 3 * u);
+    const bone = "#dfe9f4", cx2 = x0 + w / 2, k = h / 96;
+    p.ell(cx2, y0 + 15 * k, 10 * k, 11 * k, bone, 0);
+    p.stroke([[cx2, y0 + 26 * k], [cx2, y0 + 62 * k]], 3.4 * k, bone);
+    for (let i = 0; i < 4; i++) p.stroke([[cx2 - 15 * k, y0 + (32 + 7 * i) * k], [cx2 + 15 * k, y0 + (32 + 7 * i) * k]], 2.4 * k, bone);
+    for (const sd of [-1, 1]) {
+      p.stroke([[cx2 + sd * 17 * k, y0 + 30 * k], [cx2 + sd * 27 * k, y0 + 56 * k]], 3 * k, bone);
+      p.stroke([[cx2 + sd * 6 * k, y0 + 64 * k], [cx2 + sd * 12 * k, y0 + 90 * k]], 3 * k, bone);
+    }
+    for (const [bxx, byy] of [[cx2 - 25 * k, y0 + 47 * k], [cx2 + 10 * k, y0 + 76 * k], [cx2 + 2 * k, y0 + 54 * k], [cx2 + 22 * k, y0 + 40 * k]]) { // glue bottles
+      p.poly([[bxx - 5 * k, byy], [bxx + 5 * k, byy], [bxx + 5 * k, byy + 13 * k], [bxx - 5 * k, byy + 13 * k]], "#f4f1ea", 1.2 * k);
+      p.poly([[bxx - 2 * k, byy - 6 * k], [bxx + 2 * k, byy - 6 * k], [bxx + 2 * k, byy], [bxx - 2 * k, byy]], "#e2453c", 0.8 * k);
+    }
+    p.dot(hx, hy, 6 * u);
+  }
   if (phoneAt) { // brick mobile held to the ear, drawn over the head so it reads
     const [hx, hy] = phoneAt;
     p.poly([[hx - 9 * u, hy - 30 * u], [hx + 9 * u, hy - 30 * u], [hx + 10 * u, hy + 14 * u], [hx - 10 * u, hy + 14 * u]], "#3a3d47", 2.4 * u);

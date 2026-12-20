@@ -333,7 +333,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 3: {
-      const p: V3 = [-6.55, 0, 10.0];
+      const p: V3 = [-7.0, 0, 9.3];
       if (f < 251) stand(out, cam, gp(), p, { mode: "stand", expr: "grin", blink: lid(1), prop: ["hammer", q(Math.abs(Math.sin(t * 7)), 6)], facing: 1 }, 1, true);
       else if (f < 320) bubbles(out, t, [RK_G[0], 0.15, RK_G[2] - 0.6], 18, 0.45, 0.85, 0.045);
       if (f >= 320) rider(out, cam, t, f, gp(), { expr: cue(t, [[320, "smile"], [336, "grin"]]) }, 3);
@@ -394,13 +394,13 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         }, 1, false);
       }
       const late = f >= 860;
-      stand(out, cam, { i: 210, o: BRIDE, okey: "bride" }, [I - 0.35, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "shock"], [895, "laugh"]]) : shock ? "shock" : "smile", blink: lid(210), facing: 1 });
+      stand(out, cam, { i: 210, o: BRIDE, okey: "bride" }, [I - 0.22, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "shock"], [895, "laugh"]]) : shock ? "shock" : "smile", blink: lid(210), facing: 1 });
       stand(out, cam, { i: 211, o: GROOM, okey: "groom" }, [I + 0.55, 0, 7.4], { mode: "stand", expr: late ? cue(t, [[860, "nervous"], [895, "grin"]]) : shock ? "shock" : "smile", blink: lid(211), facing: 0, wave: late && on(t, 895) ? q(0.4 + 0.2 * Math.sin(t * 6), 10) : undefined });
       stand(out, cam, { i: 212, o: PRIEST, okey: "priest" }, [I + 0.1, 0.3, 8.4], { mode: "stand", expr: shock ? "shock" : "smile_closed", blink: lid(212) });
       if (!late) {
         rider(out, cam, t, f, gp({ casts: 2, bandage: true }), { expr: shock ? "dazed" : "shock" }, 8);
         if (shock) { puff(out, t, 828, [I - 1.6, 0.4, 4.6], 3.0, 1.0); burst(out, t, 828, [I - 1.6, 1.0, 4.6], 2.4); stars(out, t, [I - 1.9, 2.4, 4.9], 0.6); }
-      } else stand(out, cam, gp({ casts: 2, bandage: true }), [I + 1.45, 0, 7.0], { mode: "stand", expr: cue(t, [[860, "dazed"], [900, "grin"]]), blink: lid(1), prop: "rings", facing: -1 });
+      } else stand(out, cam, gp({ casts: 2, bandage: true }), [I + 1.22, 0, 7.0], { mode: "stand", expr: cue(t, [[860, "dazed"], [900, "grin"]]), blink: lid(1), prop: "rings", facing: -1 });
       break;
     }
     case 9: {
@@ -413,8 +413,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 10: {
       const who = gp({ casts: 4, bandage: true });
-      stand(out, cam, { i: 30, o: DOCTOR, okey: "doc" }, [-0.35, 0.35, 8.3], { mode: "stand", expr: cue(t, [[1051, "neutral"], [1085, "stern"]]), blink: lid(30), prop: "xray", facing: 1 });
-      stand(out, cam, who, [0.75, 0.35, 8.2], { mode: "stand", expr: cue(t, [[1051, "grin"], [1124, "smile"]]), blink: lid(1), facing: -1 });
+      stand(out, cam, { i: 30, o: DOCTOR, okey: "doc" }, [-0.3, 0.35, 8.3], { mode: "stand", expr: cue(t, [[1051, "neutral"], [1085, "stern"]]), blink: lid(30), prop: "xray", facing: 1 });
+      stand(out, cam, who, [0.55, 0.35, 8.2], { mode: "stand", expr: cue(t, [[1051, "grin"], [1124, "smile"]]), blink: lid(1), facing: -1 });
       break;
     }
     case 11: {
@@ -422,7 +422,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       rider(out, cam, t, f, who, { expr: cue(t, [[1146, "stern"], [1180, "grin"], [1242, "laugh"]]) }, 11);
       if (f >= 1170 && f < 1242) bubbles(out, t, [LAUNCH[0], 0.15, LAUNCH[2] - 0.6], 26, 0.5, 1.0 + 0.6 * clamp01((f - 1170) / 60), 0.05);
       foam(out, t, f, 11, 3.2, 2.2);
-      if (f >= 1242) { boom(out, t, 1242, [LAUNCH[0], 0.8, LAUNCH[2]], 5, 1.4); for (let i = 0; i < 4; i++) puff(out, t, 1246 + i * 5, [LAUNCH[0] + (i - 1.5) * 1.2, 0.4, LAUNCH[2] - 0.5], 2.4, 1.0); }
+      if (f >= 1242) { boom(out, t, 1242, [LAUNCH[0], 0.5, LAUNCH[2] - 0.5], 3.2, 1.1); for (let i = 0; i < 4; i++) puff(out, t, 1246 + i * 5, [LAUNCH[0] + (i - 1.5) * 1.2, 0.4, LAUNCH[2] - 0.5], 2.4, 1.0); }
       break;
     }
     case 12: case 14: {

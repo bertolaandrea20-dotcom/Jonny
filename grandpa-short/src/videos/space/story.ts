@@ -138,7 +138,7 @@ const S1b = (f: number) => dolly(at(GP1, [1.0, 1.25, -2.0]), at(GP1, [0, 1.55, 0
 const S2a = (f: number) => dolly(at(GMA_PORCH, [0.5, 1.0, -2.6]), at(GMA_PORCH, [0, 1.0, 0]), pushK(f, 125, 0.0025, 0.006, 25), { fov: 40 });
 const S3a = (f: number) => dolly([-6.4, 1.45, 6.6], [-7.9, 1.2, 10.6], pushK(f, 186, 0.0018), { fov: 46 });
 const S3b = (f: number) => dolly(at(RK_G, [0.75, 0.6, -1.8]), at(RK_G, [0.1, 0.55, 0]), pushK(f, 251, 0.002), { fov: 40, roll: 0.05 });
-const S3c = (f: number) => dolly(at(RK_G, [0.5, 1.45, -1.9]), at(RK_G, [0, 1.45, 0]), pushK(f, 320, 0.003, 0.006, 25), { fov: 40, roll: -0.03 });
+const S3c = (f: number) => dolly(at(RK_G, [0.6, 1.5, -2.7]), at(RK_G, [0, 1.4, 0]), pushK(f, 320, 0.003, 0.006, 25), { fov: 40, roll: -0.03 });
 const S4a = (f: number) => dolly(at(LAUNCH, [3.6, 1.2, -4.6]), at(LAUNCH, [0.5, 1.2, 0]), pushK(f, 350, 0.0016), { fov: 44 });
 const S4b = (f: number) => dolly(at(CAT, [1.1, 0.8, -3.4]), at(CAT, [0, 0.7, 0]), pushK(f, 428, 0.003), { fov: 46, roll: 0.04 });
 const S5a = (f: number) => dolly(at(CAT, [0.2, 0.32, -1.1]), at(CAT, [0, 0.22, 0]), pushK(f, 470, 0.003, 0.006, 25), { fov: 40 });
@@ -152,7 +152,7 @@ const S8b = (f: number) => dolly([CHI[0] + 0.5, 1.6, 3.5], [CHI[0] + 0.55, 1.45,
 const S9a = (f: number) => zoom([-1.2, 1.5, -3.4], at(LAUNCH, [0, 1.6, 0]), pushK(f, 925, 0.002), { fov: 50 });
 const S9b = (f: number) => dolly(at(GMA_PORCH, [0.3, 1.0, -1.8]), at(GMA_PORCH, [0, 1.0, 0]), pushK(f, 996, 0.003, 0.006, 25), { fov: 38, roll: -0.03 });
 const S10a = (f: number) => dolly([0.2, 1.55, 4.3], [0.2, 1.35, 8.3], pushK(f, 1047, 0.0022), { fov: 46 });
-const S10b = (f: number) => dolly([-0.6, 1.9, 7.3], [-0.6, 1.9, 8.3], pushK(f, 1108, 0.0025, 0.006, 25), { fov: 40, roll: 0.03 });
+const S10b = (f: number) => dolly([-0.67, 2.06, 7.05], [-0.67, 2.06, 8.3], pushK(f, 1108, 0.0025, 0.006, 25), { fov: 40, roll: 0.03 });
 const S11a = (f: number) => dolly(at(LAUNCH, [1.8, 1.4, -2.8]), at(LAUNCH, [0, 1.35, 0]), pushK(f, 1144, 0.0025), { fov: 42 });
 const S11b = (f: number) => { const y = rocketAt(11, f).p[1]; return zoom(at(LAUNCH, [4.6, 0.5, -4.4]), at(LAUNCH, [0, 2.5 + Math.min(y, 30) * 0.8, 0]), 1, { fov: 52, roll: 0.03 }); };
 const S12a = (f: number) => dolly(at(MOON, [3.5, 1.4, -6]), at(MOON, [0.3, 2.0, 0]), pushK(f, 1271, 0.0015), { fov: 48 });
@@ -161,7 +161,7 @@ const S12c = (f: number) => dolly(at(MOON, [0.6, 1.5, -2.4]), at(MOON, [0, 1.45,
 const S13a = (f: number) => dolly(at(KIT, [-0.6, 1.5, -0.2]), at(KIT, [-1.0, 1.45, 2.4]), pushK(f, 1463, 0.0022), { fov: 42 });
 const S13b = (f: number) => dolly(at(KIT, [1.75, 1.4, 1.95]), at(KIT, [2.05, 0.97, 2.8]), pushK(f, 1545, 0.003, 0.007, 25), { fov: 38, roll: 0.04 });
 const S14a = (f: number) => dolly(at(MOON, [0.25, 1.55, -1.5]), at(MOON, [0, 1.5, 0]), pushK(f, 1578, 0.003, 0.008, 20), { fov: 36 });
-const S15a = (f: number) => { const y = houseLift(f); return zoom([6.5, 1.0, -3.2], [0, 4 + Math.min(y, 40) * 0.7, 12], 1, { fov: 52, roll: -0.03 }); };
+const S15a = (f: number) => { const y = houseLift(f); return zoom([7, 2.0, -10], [0, 4.5 + Math.min(y, 40) * 0.75, 12], 1, { fov: 54, roll: -0.03 }); };
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: 95, cut: true, s: S1b }],
