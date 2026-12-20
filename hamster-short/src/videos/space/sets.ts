@@ -279,7 +279,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const n = GORGE_Z + GORGE_W, s0 = GORGE_Z - GORGE_W;
   bx(b, rock, -3.2, -10, n - 1.5, 3.2, 0.05, n + 2, 3);
   bx(b, rock, -3.2, -10, s0 - 2, 3.2, 0.05, s0 + 1.5, 3);
-  const conc = mat("concrete", { color: "#c9c4b8" });
+  const conc = mat("concrete", { color: "#a8a49a" });
   bx(b, conc, -2.6, -0.45, n - 9.2, 2.6, 0.06, n);
   bx(b, conc, -0.6, -10, n - 5.2, 0.6, -0.45, n - 3.8);
   bx(b, conc, -0.6, -10, s0 + 4.4, 0.6, -5.2, s0 + 5.8);
@@ -417,7 +417,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   { const s = new THREE.SphereGeometry(0.035, 12, 8); s.scale(1, 1.4, 1); st.add(s, mat("micHead", { color: "#2a2a30" }), M4(POD_R[0], POD_H + 0.33, POD_R[2] - 0.33)); }
   { const c = new THREE.SphereGeometry(1, 16, 8); c.scale(0.2, 0.05, 0.16); st.add(c, mat("cushion", { color: "#c23a44" }), M4(POD_B[0], POD_H, POD_B[2])); }
   for (const x of [-4, -1.3, 1.3, 4]) {
-    st.add(cyl(0.06, 0.06, 5.2, 8), mat("iron", { color: "#2e3238" }), M4(SX + x * 1.6, 0, SZ + 5));
+    if (Math.abs(x) > 2) st.add(cyl(0.06, 0.06, 5.2, 8), mat("iron", { color: "#2e3238" }), M4(SX + x * 1.6, 0, SZ + 5));
     const can = new THREE.CylinderGeometry(0.18, 0.22, 0.45, 14); can.rotateX(Math.PI / 2 - 0.5); st.add(can, mat("canLight", { color: "#2a2a30" }), M4(SX + x, 4.6, SZ - 4.2));
   }
   bx(st, mat("iron", { color: "#2e3238" }), SX - 5, 4.85, SZ - 4.25, SX + 5, 4.95, SZ - 4.15);

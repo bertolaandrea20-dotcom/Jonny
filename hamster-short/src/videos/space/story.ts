@@ -136,7 +136,7 @@ const S6a = (f: number) => dolly([CH[0] - 2.3, 1.55, -1.2], [CH[0] - 0.2, 1.15, 
 const S6b = (f: number) => dolly([CH[0] + 2.1, 1.5, -0.6], [CH[0] + 0.1, 1.2, 3.2], pushK(f, 489, 0.0022), { fov: 44, roll: -0.03 });
 const S6c = (f: number) => dolly([CH[0] + 0.3, 2.0, -5.4], [CH[0], 1.9, 4.0], pushK(f, 537, 0.002), { fov: 46 });
 const S7a = (f: number) => dolly([CH[0] + 1.6, 1.4, -1.6], [CH[0], 1.5, 3.0], pushK(f, 573, 0.0016), { fov: 46, roll: 0.02 });
-const S8a = (f: number) => dolly([4.2, 2.2, -62.5], [-0.5, -1.5, -80], pushK(f, 636, 0.0022), { fov: 50 });
+const S8a = (f: number) => dolly([16, 2.6, -64], [-1, -2.8, -81], pushK(f, 636, 0.0022), { fov: 46 });
 const S9a = (f: number) => dolly([ROAD[0] - 2.6, 1.15, ROAD[2] - 3.4], [ROAD[0], 0.75, ROAD[2]], pushK(f, 670, 0.0025), { fov: 42, roll: -0.03 });
 const S10a = (f: number) => dolly([BIN[0] + 1.3, 1.4, BIN[2] - 1.7], [BIN[0], 0.85, BIN[2]], pushK(f, 711, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
 const S11a = (f: number) => dolly([COUPLE[0] + 0.6, 1.55, COUPLE[2] - 3.6], [COUPLE[0], 1.7, COUPLE[2]], pushK(f, 746, 0.0022, 0.005, 25), { fov: 42 });
