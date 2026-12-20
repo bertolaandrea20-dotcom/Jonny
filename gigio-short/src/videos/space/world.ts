@@ -9,7 +9,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, GEOS } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, pileAt, towerAt, clockAt, wheelAt, limoAt, TALLY } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, STU, SUSP } from "./story";
 import { buildSets, Sets } from "./sets";
 
 export type Kit = Record<string, never>;
@@ -260,23 +260,17 @@ export class World {
     return focus;
   }
 
-  /** the story-driven scenery: ballot pile, paper tower, clock hands, the wheel, the limousine, banner, night lamps */
+  /** the story-driven scenery: clock hands, the interrogation lamp beam, night lamps */
   private pose(id: number, _t: number, f: number) {
     const S = this.S, night = SHOTS[id - 1].light === "night";
-    const k = id === 4 ? pileAt(f) : 0;
-    S.pile.visible = k > 0.01;
-    S.pile.scale.set(0.3 + 1.9 * k, 0.05 + 1.5 * k, 0.3 + 1.4 * k); S.pile.position.set(TALLY[0] + 0.2 * k, 0.8 - 0.3 * k, TALLY[2] + 0.3 * k);
-    const tw = id === 7 ? towerAt(f) : id === 6 && f >= 537 ? 0.35 : 0;
-    S.tower.visible = tw > 0.01; S.tower.scale.set(1, 0.02 + 1.6 * tw, 1);
-    S.hands.rotation.z = clockAt(f);
-    S.cups.visible = id === 6 && f >= 489;
-    S.wheel.visible = id === 13 && f >= 982;
-    const sp = S.wheel.getObjectByName("spin"); if (sp) sp.rotation.z = -wheelAt(f);
-    S.banner.visible = id >= 14 && id <= 18;
-    const lp = limoAt(f); S.limo.visible = id === 20; S.limo.position.set(...lp);
-    S.headlights.color.setRGB(night ? 4 : 1.2, night ? 3.8 : 1.15, night ? 3 : 0.9);
+    S.hands.rotation.z = 0.4 + 0.0004 * f;
+    S.beam.visible = id === 11 && f >= 838;
+    if (S.beam.visible) { // from the table lamp toward Ennio's face
+      const a = new THREE.Vector3(STU[0] - 0.6, 1.3, 0.34), b = new THREE.Vector3(SUSP.ennio[0], 1.85, SUSP.ennio[2]);
+      S.beam.position.copy(a); S.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), b.sub(a).normalize());
+    }
     for (const w of S.windows) w.color.setRGB(night ? 0.12 : 1.6, night ? 0.16 : 1.8, night ? 0.35 : 2.1);
-    S.lampShade.color.setRGB(night ? 3.2 : 1.0, night ? 2.5 : 0.85, night ? 1.2 : 0.5);
+    S.lampShade.color.setRGB(night ? 3.2 : 1.6, night ? 2.5 : 1.4, night ? 1.2 : 0.9);
   }
 }
 
