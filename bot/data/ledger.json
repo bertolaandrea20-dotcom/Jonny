@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 50.25,
+  "bankroll": 45.25,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1580,6 +1580,55 @@
           "xg": [
             2.51,
             1.23
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "S0031",
+      "created_at": "2026-12-20T13:12:01Z",
+      "stake": 5.0,
+      "total_odds": 1.958,
+      "prob": 0.4641,
+      "tier": "proposta",
+      "status": "pending",
+      "legs": [
+        {
+          "match_id": "E0|2026-12-20|Arsenal|Man United",
+          "league": "E0",
+          "kickoff": "2026-12-20T16:30:00Z",
+          "home": "Arsenal",
+          "away": "Man United",
+          "pick": "1",
+          "market": "1X2",
+          "odds": 1.36,
+          "prob": 0.6941,
+          "model_prob": 0.6983,
+          "market_prob": 0.6899,
+          "xg": [
+            2.29,
+            0.82
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        },
+        {
+          "match_id": "I2|2026-12-20|Palermo|Virtus Entella",
+          "league": "I2",
+          "kickoff": "2026-12-20T16:15:00Z",
+          "home": "Palermo",
+          "away": "Virtus Entella",
+          "pick": "1",
+          "market": "1X2",
+          "odds": 1.44,
+          "prob": 0.6687,
+          "model_prob": 0.7001,
+          "market_prob": 0.6373,
+          "xg": [
+            2.15,
+            0.7
           ],
           "basis": "modello+mercato",
           "status": "pending"
