@@ -20,7 +20,7 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 export const HALL_Z = 20; // town hall front face
 export const BAL_Y = 5.2; // balcony floor
 /** Biscuit on the balcony lectern */
-export const BIS: V3 = [0, BAL_Y + 1.02, 19.0];
+export const BIS: V3 = [0, BAL_Y + 0.74, 19.0];
 export const POLL: V3 = [-10, 0, 8]; // voting counter (kid behind it, +z side)
 export const TALLY: V3 = [9, 0, 8]; // counting table with the ballot box
 export const COUPLE: V3 = [-3, 0, -4];
@@ -122,9 +122,9 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const at = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 
-const BH = at(BIS, [0, 0.2, 0]); // Biscuit's head on the balcony
-const S1a = (f: number) => zoom([3, 4.2, 16.5], [0, 1.6, 2], pushK(f, 0, 0.0018), { fov: 48, roll: -0.03 });
-const S2a = (f: number) => dolly([1.3, 5.9, 15.2], at(BIS, [0, 0.12, 0]), pushK(f, 72, 0.0022, 0.006, 25), { fov: 40, roll: 0.03 });
+const BH = at(BIS, [0, 0.3, 0]); // Biscuit's head on the balcony
+const S1a = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.7, 4], pushK(f, 0, 0.0018), { fov: 48, roll: -0.03 });
+const S2a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.22, 0]), pushK(f, 72, 0.0022, 0.006, 25), { fov: 40, roll: 0.03 });
 const S2b = (f: number) => dolly([0.35, 6.45, 17.9], BH, pushK(f, 122, 0.003, 0.007, 25), { fov: 34, roll: -0.04 });
 const S3a = (f: number) => dolly([-9.2, 1.32, 5.5], [-10, 1.15, 8.4], pushK(f, 158, 0.0018), { fov: 42 });
 const S3b = (f: number) => dolly([-9.93, 1.62, 7.75], [-10, 1.06, 8.08], pushK(f, 214, 0.003, 0.006, 25), { fov: 38, roll: 0.05 });
@@ -136,27 +136,27 @@ const S6a = (f: number) => dolly([CH[0] - 2.3, 1.55, -1.2], [CH[0] - 0.2, 1.15, 
 const S6b = (f: number) => dolly([CH[0] + 2.1, 1.5, -0.6], [CH[0] + 0.1, 1.2, 3.2], pushK(f, 489, 0.0022), { fov: 44, roll: -0.03 });
 const S6c = (f: number) => dolly([CH[0] + 0.3, 2.0, -5.4], [CH[0], 1.9, 4.0], pushK(f, 537, 0.002), { fov: 46 });
 const S7a = (f: number) => dolly([CH[0] + 1.6, 1.4, -1.6], [CH[0], 1.5, 3.0], pushK(f, 573, 0.0016), { fov: 46, roll: 0.02 });
-const S8a = (f: number) => dolly([-15, 3.0, -61], [0, -1.2, -78], pushK(f, 636, 0.0022), { fov: 46 });
+const S8a = (f: number) => dolly([4.2, 2.2, -62.5], [-0.5, -1.5, -80], pushK(f, 636, 0.0022), { fov: 50 });
 const S9a = (f: number) => dolly([ROAD[0] - 2.6, 1.15, ROAD[2] - 3.4], [ROAD[0], 0.75, ROAD[2]], pushK(f, 670, 0.0025), { fov: 42, roll: -0.03 });
-const S10a = (f: number) => dolly([BIN[0] + 0.95, 1.25, BIN[2] - 1.2], [BIN[0], 0.62, BIN[2]], pushK(f, 711, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
+const S10a = (f: number) => dolly([BIN[0] + 1.3, 1.4, BIN[2] - 1.7], [BIN[0], 0.85, BIN[2]], pushK(f, 711, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
 const S11a = (f: number) => dolly([COUPLE[0] + 0.6, 1.55, COUPLE[2] - 3.6], [COUPLE[0], 1.7, COUPLE[2]], pushK(f, 746, 0.0022, 0.005, 25), { fov: 42 });
 const S12a = (f: number) => dolly([SOAP[0] - 1.1, 1.35, SOAP[2] - 3.4], [SOAP[0], 2.1, SOAP[2]], pushK(f, 803, 0.0022), { fov: 42, roll: 0.03 });
-const S13a = (f: number) => dolly([STU[0] + 0.2, 1.8, -5.6], [STU[0], 1.3, 1], pushK(f, 849, 0.0016), { fov: 44 });
+const S13a = (f: number) => dolly([STU[0] + 0.2, 1.9, -8.6], [STU[0], 1.3, 1], pushK(f, 849, 0.0016), { fov: 48 });
 const S13b = (f: number) => dolly([POD_B[0] - 0.25, 1.38, POD_B[2] - 1.25], at(BIS_STU, [0, 0.16, 0]), pushK(f, 880, 0.0025, 0.007, 25), { fov: 38, roll: -0.03 });
 const S13c = (f: number) => dolly([POD_B[0] + 0.25, 1.36, POD_B[2] - 1.1], at(BIS_STU, [0.02, 0.16, 0]), pushK(f, 925, 0.0025, 0.005, 25), { fov: 38, roll: 0.03 });
-const S13d = (f: number) => dolly([STU[0] + 0.3, 1.6, -3.6], [STU[0] + 0.3, 1.35, 1], pushK(f, 982, 0.0018), { fov: 44 });
+const S13d = (f: number) => dolly([STU[0] - 0.2, 1.7, -8.0], [STU[0], 1.3, 1], pushK(f, 982, 0.0018), { fov: 48, roll: 0.02 });
 const S13e = (f: number) => dolly([POD_R[0] + 0.3, 1.62, POD_R[2] - 1.7], [POD_R[0], 1.62, POD_R[2] + 0.2], pushK(f, 1012, 0.003, 0.006, 25), { fov: 38, roll: -0.04 });
 const S13f = (f: number) => dolly([WHEEL[0] - 0.2, WHEEL[1] + 0.05, WHEEL[2] - 1.35], WHEEL, pushK(f, 1033, 0.003), { fov: 38, roll: 0.03 });
 const S14a = (f: number) => dolly([7, 2.2, 3], [0, 6, 19.5], pushK(f, 1053, 0.0016), { fov: 50 });
-const S14b = (f: number) => dolly([0.4, 8.2, 14.4], [0, 9.6, 19.8], pushK(f, 1094, 0.0025, 0.005, 25), { fov: 40, roll: 0.03 });
-const S15a = (f: number) => zoom([0.4, 6.4, 18.4], [0, 1.4, 11.5], pushK(f, 1140, 0.0016), { fov: 44, roll: -0.03 });
+const S14b = (f: number) => dolly([0.5, 7.6, 11.4], [0, 8.2, 19.8], pushK(f, 1094, 0.0025, 0.005, 25), { fov: 40, roll: 0.03 });
+const S15a = (f: number) => zoom([0.4, 6.4, 18.4], [0, 1.3, 12.3], pushK(f, 1140, 0.0016), { fov: 30, roll: -0.03 });
 const S15b = (f: number) => dolly([0.55, 6.32, 17.5], BH, pushK(f, 1193, 0.0022), { fov: 36 });
 const S16a = (f: number) => dolly([0.12, 6.42, 18.4], BH, pushK(f, 1256, 0.002, 0.008, 20), { fov: 32, roll: 0.02 });
 const S17a = (f: number) => dolly([1.5, 1.6, -18], [0, 2.5, -60], pushK(f, 1294, 0.0016), { fov: 46 });
-const S17b = (f: number) => dolly([0.9, 6.3, 16.6], BH, pushK(f, 1378, 0.0025, 0.006, 25), { fov: 38, roll: 0.03 });
-const S18a = (f: number) => dolly([1.0, 6.0, 16.3], at(BIS, [0, 0.15, 0]), pushK(f, 1421, 0.0018), { fov: 40, roll: -0.02 });
-const S18b = (f: number) => zoom([3, 4.2, 16.5], [0, 2.0, 2], pushK(f, 1485, 0.0018), { fov: 48, roll: -0.03 });
-const S19a = (f: number) => dolly([DESK[0] - 0.5, 1.2, DESK[2] - 1.55], [DESK[0] + 0.15, 0.92, DESK[2]], pushK(f, 1526, 0.0025, 0.005, 25), { fov: 40 });
+const S17b = (f: number) => dolly([0.9, 6.4, 16.9], BH, pushK(f, 1378, 0.0025, 0.006, 25), { fov: 38, roll: 0.03 });
+const S18a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.25, 0]), pushK(f, 1421, 0.0018), { fov: 40, roll: -0.02 });
+const S18b = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.9, 4], pushK(f, 1485, 0.0018), { fov: 48, roll: -0.03 });
+const S19a = (f: number) => dolly([DESK[0] + 0.2, 1.25, DESK[2] - 1.7], [DESK[0] + 0.2, 0.95, DESK[2]], pushK(f, 1526, 0.0025, 0.005, 25), { fov: 40 });
 const S20a = (f: number) => zoom([6, 1.2, -1.5], [-2.5, 1.0, 7.5], pushK(f, 1596, 0.0016), { fov: 44, roll: 0.03 });
 const S21a = (f: number) => dolly([DESK[0] + 0.3, 1.25, DESK[2] - 1.6], [DESK[0] + 0.3, 1.3, DESK[2] + 0.6], pushK(f, 1638, 0.002), { fov: 44 });
 const S21b = (f: number) => dolly([BIS_DESK[0] - 0.05, 0.98, BIS_DESK[2] - 0.72], at(BIS_DESK, [0, 0.13, 0]), pushK(f, 1662, 0.003, 0.006, 20), { fov: 36, roll: -0.03 });

@@ -108,14 +108,15 @@ export const biscuit = (p: Pen, o: Ham) => {
   }
   for (const s of [-1, 1]) for (const a of [-12, 0, 12]) { const b = rad(a), x0 = 200 + s * 30; p.stroke([[x0, ny + 4], [x0 + s * 52 * Math.cos(b), ny + 4 + 52 * Math.sin(b)]], 3); }
   // paws (the right one waves)
-  p.ell(200 - 34 * R, by - bh * 0.25, 17, 14, PINK, 6);
-  if (wave > 0.05) { const a = rad(-20 - 120 * wave); p.stroke([[200 + 70 * R, by - bh * 0.3], [200 + 70 * R + 50 * Math.cos(a), by - bh * 0.3 + 50 * Math.sin(a)]], 22, FUR); p.ell(200 + 70 * R + 56 * Math.cos(a), by - bh * 0.3 + 56 * Math.sin(a), 17, 15, PINK, 6); }
-  else p.ell(200 + 34 * R, by - bh * 0.25, 17, 14, PINK, 6);
+  const py = by + 44;
+  p.ell(200 - 30 * R, py, 17, 14, PINK, 6);
+  if (wave > 0.05) { const a = rad(-20 - 120 * wave), sx = 200 + 78 * R, sy = by - 10; p.stroke([[sx, sy], [sx + 50 * Math.cos(a), sy + 50 * Math.sin(a)]], 24, INK); p.stroke([[sx, sy], [sx + 50 * Math.cos(a), sy + 50 * Math.sin(a)]], 16, FUR); p.ell(sx + 58 * Math.cos(a), sy + 58 * Math.sin(a), 17, 15, PINK, 6); }
+  else p.ell(200 + 30 * R, py, 17, 14, PINK, 6);
   // mayoral chain and medallion
   if (chain) {
-    const pts: P2[] = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push([200 - 70 * R + 140 * R * u, by - bh * 0.45 + 60 * Math.sin(Math.PI * u)]); }
+    const y0 = by + 4; const pts: P2[] = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push([200 - 64 * R + 128 * R * u, y0 + 34 * Math.sin(Math.PI * u)]); }
     p.stroke(pts, 13); p.stroke(pts, 7, GOLD);
-    p.ell(200, by - bh * 0.45 + 72, 20, 20, GOLD, 6); p.ell(200, by - bh * 0.45 + 72, 8, 8, "#d9842a", 0);
+    p.ell(200, y0 + 48, 20, 20, GOLD, 6); p.ell(200, y0 + 48, 8, 8, "#d9842a", 0);
   }
   p.g.restore();
 };

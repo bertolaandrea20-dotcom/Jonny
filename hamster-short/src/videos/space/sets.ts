@@ -103,8 +103,8 @@ const stripeTex = () => ctex("barrier", 512, 64, (g) => {
   for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#f4f1ea" : "#d8322b"; g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64 + 64, 0); g.lineTo(i * 64 + 32, 64); g.lineTo(i * 64 - 32, 64); g.fill(); }
 });
 const asphaltTex = () => ctex("asphalt", 512, 512, (g, r) => {
-  g.fillStyle = "#5a5a60"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 1500; i++) { g.fillStyle = r() < 0.5 ? "#626268" : "#525258"; g.fillRect(r() * 512, r() * 512, 3, 3); }
+  g.fillStyle = "#77726a"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = r() < 0.5 ? "#7f7a72" : "#6e6962"; g.fillRect(r() * 512, r() * 512, 3, 3); }
   g.fillStyle = "#f2efe6"; g.fillRect(0, 250, 140, 12); g.fillRect(256, 250, 140, 12);
 });
 const rockTex = () => stoneHD("rockHD", ["#9a948a", "#8a857c", "#a8a296", "#7e7a72"], "#5e5a54");
@@ -206,7 +206,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const hcol = (z: number, x0: number, x1: number, yaw: number) => { for (let x = x0; x < x1; ) { const w = 6 + 2 * hh(si, 1); house(b, x + w / 2, z, yaw, w, 8, 7.5 + 3 * hh(si, 2), si++); x += w + 0.4; } };
   hrow(-26, -21, 19, Math.PI / 2); hrow(26, -21, 19, -Math.PI / 2);
   hcol(-26, -22, -5, 0); hcol(-26, 5, 22, 0);
-  hrow(-8, -64, -30, Math.PI / 2); hrow(8, -64, -30, -Math.PI / 2);
+  hrow(-8, -56, -30, Math.PI / 2); hrow(8, -56, -30, -Math.PI / 2);
   hcol(24, -21, -10, Math.PI); hcol(24, 10, 21, Math.PI);
   // ---- town hall ----
   const hallSt = { wall: "#efe2c2", shutter: "#2f6a43", door: false };
@@ -237,8 +237,8 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   for (const s of [-1, 1]) bx(b, bal, s * 3.2 - 0.12, BAL_Y + 0.6, HALL_Z - 1.72, s * 3.2 + 0.12, BAL_Y + 0.72, HALL_Z);
   for (let i = 0; i < 4; i++) { const c = new THREE.ConeGeometry(0.25, 0.4, 12); c.rotateX(Math.PI); c.translate(-2.4 + i * 1.6, BAL_Y - 0.45, HALL_Z - 0.9); b.add(c, bal); }
   const wood = mat("lectern", { color: "#7a4a2c" });
-  bx(b, wood, BIS[0] - 0.32, BAL_Y, BIS[2] - 0.22, BIS[0] + 0.32, BIS[1] - 0.02, BIS[2] + 0.25);
-  bx(b, mat("lecternTop", { color: "#5e3820" }), BIS[0] - 0.36, BIS[1] - 0.04, BIS[2] - 0.26, BIS[0] + 0.36, BIS[1], BIS[2] + 0.28);
+  bx(b, wood, BIS[0] - 0.4, BAL_Y, BIS[2] - 0.22, BIS[0] + 0.4, BIS[1] - 0.02, BIS[2] + 0.3);
+  bx(b, mat("lecternTop", { color: "#5e3820" }), BIS[0] - 0.45, BIS[1] - 0.04, BIS[2] - 0.27, BIS[0] + 0.45, BIS[1], BIS[2] + 0.34);
   flag(R, -4.0, 9.6, HALL_Z - 1.4, 1.8, Math.PI * 0.85, townFlagTex()); flag(R, 4.0, 9.6, HALL_Z - 1.4, 1.8, Math.PI * 0.15, townFlagTex());
   for (const s of [-1, 1]) { const p = new THREE.CylinderGeometry(0.05, 0.05, 3.2, 8); p.rotateZ(s * 0.7); b.add(p, mat("pole", { color: "#d9d6cf" }), M4(s * 3.4, 8.8, HALL_Z - 0.8)); }
   // bunting across the square
@@ -286,14 +286,15 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   for (let i = 0; i < 7; i++) b.add(cyl(0.025, 0.025, 0.8, 5), mat("rebar", { color: "#7a4a32" }), M4(-2.2 + i * 0.73, -0.4, n - 9.2, 0, 1, 1, 1, Math.PI / 2 + 0.2 * hh(i)));
   for (let i = 0; i < 40; i++) { const x = (hh(i, 3) - 0.5) * 120, z = GORGE_Z + (hh(i, 4) - 0.5) * 2 * (GORGE_W - 2); const r = 0.6 + 1.6 * hh(i, 5); const g = new THREE.DodecahedronGeometry(r, 0); g.scale(1, 0.6, 1); b.add(g, rock, M4(x, groundY(x, z) + 0.2, z, hh(i, 6) * 3)); }
   const crane = mat("craneYellow", { color: "#e8b02a" });
-  mast(b, 7, n + 4, 1.4, 18, crane);
-  bx(b, crane, 6.6, 18, n + 4 - 1, 7.4, 18.6, n + 4 - 24);
-  bx(b, crane, 6.6, 18, n + 4 + 0.6, 7.4, 18.6, n + 4 + 7);
-  bx(b, mat("craneWeight", { color: "#8a8680" }), 6.3, 16.6, n + 4 + 5, 7.7, 18, n + 4 + 7);
-  bx(b, mat("craneCab", { color: "#f2f1ea" }), 5.5, 16.2, n + 4 - 0.8, 6.6, 17.8, n + 4 + 0.8);
-  bx(b, mat("craneGlass", { color: "#5a7a9a" }), 5.45, 16.9, n + 4 - 0.6, 5.5, 17.6, n + 4 + 0.6);
-  b.add(cyl(0.02, 0.02, 12, 4), mat("rope", { color: "#3a3236" }), M4(7, 6, n + 4 - 21));
-  bx(b, conc, 6.5, 4.9, n + 4 - 21.5, 7.5, 6, n + 4 - 20.5);
+  const CX0 = -7;
+  mast(b, CX0, n + 4, 1.4, 18, crane);
+  bx(b, crane, CX0 - 0.4, 18, n + 4 - 1, CX0 + 0.4, 18.6, n + 4 - 24);
+  bx(b, crane, CX0 - 0.4, 18, n + 4 + 0.6, CX0 + 0.4, 18.6, n + 4 + 7);
+  bx(b, mat("craneWeight", { color: "#8a8680" }), CX0 - 0.7, 16.6, n + 4 + 5, CX0 + 0.7, 18, n + 4 + 7);
+  bx(b, mat("craneCab", { color: "#f2f1ea" }), CX0 + 0.4, 16.2, n + 4 - 0.8, CX0 + 1.5, 17.8, n + 4 + 0.8);
+  bx(b, mat("craneGlass", { color: "#5a7a9a" }), CX0 + 1.5, 16.9, n + 4 - 0.6, CX0 + 1.55, 17.6, n + 4 + 0.6);
+  b.add(cyl(0.02, 0.02, 12, 4), mat("rope", { color: "#3a3236" }), M4(CX0, 6, n + 4 - 21));
+  bx(b, conc, CX0 - 0.5, 4.9, n + 4 - 21.5, CX0 + 0.5, 6, n + 4 - 20.5);
   // ---- pines, mountains ----
   for (let i = 0, k = 0; i < 900 && k < 160; i++) {
     const a = hh(i, 7) * 6.28, d = 40 + 260 * hh(i, 8) ** 0.8, x = Math.cos(a) * d, z = Math.sin(a) * d;
@@ -322,7 +323,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const cb = new Batch();
   { const f = new THREE.PlaneGeometry(14, 14); f.rotateX(-Math.PI / 2); cb.add(f, mat("chamberFloor", { map: rep(beamHD(), 3, 3) }), M4(CX, 0, CZ)); }
   { const f = new THREE.PlaneGeometry(6, 10); f.rotateX(-Math.PI / 2); cb.add(f, mat("chamberCarpet", { map: rep(carpetTex(), 1, 1.6) }), M4(CX, 0.01, CZ - 0.5)); }
-  const wallM = mat("chamberWall", { map: rep(panelTex(), 1, 1) });
+  const wallM = mat("chamberWall", { map: rep(panelTex(), 1, 1), side: THREE.DoubleSide });
   const wall = (x0: number, z0: number, x1: number, z1: number) => { const L = Math.hypot(x1 - x0, z1 - z0), q = new THREE.PlaneGeometry(L, 5.5); q.translate(0, 2.75, 0);
     const uv = q.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 8, uv.getY(i));
     cb.add(q, wallM, M4((x0 + x1) / 2, 0, (z0 + z1) / 2, Math.atan2(z0 - z1, x1 - x0))); };
@@ -334,7 +335,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   bx(k, tw, CX - 1.0, 0.72, CZ - 4.2, CX + 1.0, 0.78, CZ + 2.7);
   bx(k, mat("baize", { color: "#3f6a4a" }), CX - 0.85, 0.781, CZ - 4.05, CX + 0.85, 0.785, CZ + 2.55);
   for (const [sx, sz] of [[-1, -4], [1, -4], [1, 2.5], [-1, 2.5], [-1, -0.8], [1, -0.8]]) bx(k, tw, CX + sx * 0.9 - 0.05, 0, CZ + sz - 0.05, CX + sx * 0.9 + 0.05, 0.72, CZ + sz + 0.05);
-  const chairM = mat("chairWood", { color: "#5a3420" }), velvet = mat("velvet", { color: "#a8323a" }), gold = mat("gold", { color: "#d9b04a" });
+  const chairM = mat("chairWood", { color: "#5a3420" }), velvet = mat("velvet", { color: "#c8402e" }), gold = mat("gold", { color: "#d9b04a" });
   for (const sx of [-1, 1]) for (const z of [-3.2, -1.6, 0, 1.4]) {
     const x = CX + sx * 1.55;
     bx(k, chairM, x - 0.25, 0.44, CZ + z - 0.25, x + 0.25, 0.5, CZ + z + 0.25);
@@ -438,7 +439,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   // ---- posable town things ----
   const pile = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat("ballotHeap", { map: rep(ballotHeapTex(), 2, 1) }));
   pile.position.set(TALLY[0], 0.8, TALLY[2]); pile.castShadow = true; pile.receiveShadow = true; R.add(pile);
-  const banner = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.25), new THREE.MeshLambertMaterial({ map: pieTex() }));
+  const banner = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.25), new THREE.MeshBasicMaterial({ map: pieTex(), color: new THREE.Color(0.92, 0.9, 0.88) }));
   banner.position.set(0, 9.0, HALL_Z - 0.06); banner.rotation.y = Math.PI; R.add(banner);
   // the black limousine (posable)
   const limo = new THREE.Group();
