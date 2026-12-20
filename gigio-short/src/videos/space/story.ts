@@ -1,14 +1,14 @@
-// Timeline of "Mayor Biscuit": shots timed to the narration words (voice/words.json, frames at 30 fps), the story
-// state (ballot pile, paper tower, clock, wheel, limousine) and the camera grammar of the cartoon-3d-short skill:
-// hard cuts on big jumps, smootherstep glides, every hold creeps in, 7-frame flip kicks on impacts, small rolls.
+// Timeline of "Gigioland": shots timed to the narration words (voice/words.json, frames at 30 fps), the story state
+// and the camera grammar of the cartoon-3d-short skill: hard cuts on big jumps, smootherstep glides, every hold creeps
+// in, 7-frame flip kicks on impacts, small rolls.
 // World layout (metres, y up):
-//   TOWN (origin): an alpine square. Town hall front at z = +20 (balcony, clock tower), houses round the square, a
-//     street running to -z, the river gorge with the unfinished bridge at z = -80, mountains all round.
-//   CH (x = +3000): the council chamber (long table, the mayor's huge chair, wall clock, a phone desk).
-//   STU (x = -3000): the TV debate studio (two podiums).
+//   TOWN (origin): the square of Gigioland. Town hall front at z = +20 (balcony, clock tower), Gigio's statue on its
+//     plinth in the middle of the square, the bakery on the west row of houses (shop front at x = -21.9).
+//   CH (x = +3000): the mayor's office (the empty chair).
+//   STU (x = -3000): the interrogation room (line-up wall, table, lamp).
 import { Light } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1685;
+export const TOTAL = 1988;
 export const D0 = 0;
 export type V3 = [number, number, number];
 
@@ -19,54 +19,50 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 // ---------------- places ----------------
 export const HALL_Z = 20; // town hall front face
 export const BAL_Y = 5.2; // balcony floor
-/** Biscuit on the balcony lectern */
-export const BIS: V3 = [0, BAL_Y + 0.74, 19.0];
-export const POLL: V3 = [-10, 0, 8]; // voting counter (kid behind it, +z side)
-export const TALLY: V3 = [9, 0, 8]; // counting table with the ballot box
-export const COUPLE: V3 = [-3, 0, -4];
-export const SOAP: V3 = [6, 0, 6]; // the rival's soapbox
-export const BIN: V3 = [-14, 0, -10];
-export const ROAD: V3 = [30, 0, -30];
-export const GORGE_Z = -80, GORGE_W = 10;
+/** Gigio on the balcony */
+export const GIG: V3 = [0, BAL_Y, 19.0];
+/** the statue: plinth top centre; the bronze Gigio stands on it at STATUE_S times life size */
+export const PLINTH: V3 = [0, 0, 5];
+export const PLINTH_H = 2.0;
+export const STATUE_S = 2.6;
+export const STATUE: V3 = [PLINTH[0], PLINTH_H, PLINTH[2]];
+/** where the sleeping Gigio sits: on the statue's right shoulder (screen right from the south) */
+export const NAP: V3 = [STATUE[0] + 0.62, STATUE[1] + 2.95, STATUE[2] - 0.12];
+/** the bakery: door on the shop front facing +x */
+export const SHOP_X = -21.9;
+export const DOOR: V3 = [SHOP_X, 0, 1.2];
 export const CH: V3 = [3000, 0, 0];
-export const BIS_CH: V3 = [CH[0], 1.0, 3.55]; // Biscuit on the cushion of the mayor's chair
-export const DESK: V3 = [CH[0] + 4.5, 0, 4.5]; // the phone desk
-export const BIS_DESK: V3 = [DESK[0] + 0.42, 0.8, DESK[2]];
 export const STU: V3 = [-3000, 0, 0];
-export const POD_B: V3 = [STU[0] + 1.5, 0, 1]; // Biscuit's podium
-export const POD_R: V3 = [STU[0] - 1.5, 0, 1]; // the rival's podium
-export const POD_H = 1.1;
-export const BIS_STU: V3 = [POD_B[0], POD_H + 0.02, POD_B[2]];
-export const WHEEL: V3 = [POD_B[0], POD_H + 0.33, POD_B[2]];
+export const LINE_Z = 2.7; // suspects stand here, the line-up wall is behind them at z = 3.2
+export const SUSP = { ennio: [STU[0] - 2.1, 0, LINE_Z] as V3, jack: [STU[0] - 0.7, 0, LINE_Z] as V3, yuri: [STU[0] + 0.7, 0, LINE_Z] as V3, filippo: [STU[0] + 2.1, 0, LINE_Z] as V3 };
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: Light; sunAz?: number; sunEl?: number; sun?: boolean };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 75, light: "day" }, // the square cheers
-  { id: 2, a: 75, b: 160, light: "day" }, // ... a hamster; by accident
-  { id: 3, a: 160, b: 268, light: "day" }, // the boy and his ballot
-  { id: 4, a: 268, b: 337, light: "day" }, // four hundred others
-  { id: 5, a: 337, b: 412, light: "day", sunAz: 60, sunEl: 40 }, // took office
-  { id: 6, a: 412, b: 577, light: "day", sunAz: 60, sunEl: 40 }, // asleep in every meeting
-  { id: 7, a: 577, b: 640, light: "day", sunAz: 60, sunEl: 40 }, // nobody approving anything
-  { id: 8, a: 640, b: 674, light: "day" }, // nothing got built
-  { id: 9, a: 674, b: 715, light: "day" }, // nothing got broken
-  { id: 10, a: 715, b: 750, light: "day" }, // nothing got wasted
-  { id: 11, a: 750, b: 807, light: "day" }, // taxes fell by half
-  { id: 12, a: 807, b: 853, light: "day" }, // the opposition
-  { id: 13, a: 853, b: 1057, light: "day", sunAz: 50, sunEl: 45 }, // the debate
-  { id: 14, a: 1057, b: 1142, light: "day" }, // re-elected
-  { id: 15, a: 1142, b: 1258, light: "day" }, // critics
-  { id: 16, a: 1258, b: 1298, light: "day" }, // he's a hamster
-  { id: 17, a: 1298, b: 1425, light: "golden" }, // no debt, no traffic, one round mayor
-  { id: 18, a: 1425, b: 1530, light: "golden" }, // sunflower seeds
-  { id: 19, a: 1530, b: 1600, light: "night", sunAz: 70, sunEl: 30 }, // the capital called
-  { id: 20, a: 1600, b: 1642, light: "night" }, // the limousine
-  { id: 21, a: 1642, b: TOTAL, light: "night", sunAz: 70, sunEl: 30 }, // does he have a brother
+  { id: 1, a: 0, b: 55, light: "day" }, // Gigioland, one mayor
+  { id: 2, a: 55, b: 104, light: "day" }, // three thousand soldiers
+  { id: 3, a: 104, b: 150, light: "golden", sunAz: 20, sunEl: 12 }, // a new law every morning
+  { id: 4, a: 150, b: 240, light: "day" }, // Monday: no walking forwards
+  { id: 5, a: 240, b: 362, light: "day" }, // Filippo walks backwards into the bakery
+  { id: 6, a: 362, b: 415, light: "day" }, // ... out with forty
+  { id: 7, a: 415, b: 505, light: "day" }, // Tuesday: no Tuesday
+  { id: 8, a: 505, b: 583, light: "day" }, // the calendar arrested
+  { id: 9, a: 583, b: 690, light: "day" }, // Wednesday: no Gigio
+  { id: 10, a: 690, b: 765, light: "day", sunAz: 60, sunEl: 45 }, // the line-up
+  { id: 11, a: 765, b: 900, light: "day", sunAz: 60, sunEl: 45 }, // Ennio asleep
+  { id: 12, a: 900, b: 1060, light: "day", sunAz: 60, sunEl: 45 }, // Jack
+  { id: 13, a: 1060, b: 1140, light: "day", sunAz: 60, sunEl: 45 }, // Yuri
+  { id: 14, a: 1140, b: 1290, light: "day", sunAz: 60, sunEl: 45 }, // Filippo's backpack
+  { id: 15, a: 1290, b: 1462, light: "day" }, // Marta and the statue
+  { id: 16, a: 1462, b: 1522, light: "day" }, // the statue snores
+  { id: 17, a: 1522, b: 1688, light: "day" }, // Gigio up there; the town saluting
+  { id: 18, a: 1688, b: 1810, light: "day" }, // he wakes, a new decree
+  { id: 19, a: 1810, b: 1885, light: "day" }, // arrested
+  { id: 20, a: 1885, b: TOTAL, light: "golden" }, // the bronze mayor
 ];
 /** crossfades (frames) at place / time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 5: 8, 8: 6, 11: 6, 13: 8, 14: 8, 17: 10, 19: 10, 20: 6, 21: 6 };
-export const FLASH_AT = 160;
+export const XFADE: Record<number, number> = { 3: 8, 4: 8, 7: 10, 9: 10, 10: 8, 15: 10, 20: 10 };
+export const FLASH_AT = 150;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -79,16 +75,11 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 
 // ---------------- story state ----------------
 const T = (f: number) => f / FPS;
-/** ballot pile on the counting table (0 .. 1), bursting out at f 271 */
-export const pileAt = (f: number) => easeOut((f - 271) / 50);
-/** paper tower of unapproved files in front of the chair, 0 .. 1 over shot 7 */
-export const towerAt = (f: number) => smooth((f - 582) / 52);
-/** chamber clock hands (radians): normal, then spinning through months in shot 6c */
-export const clockAt = (f: number) => (f < 537 ? 0.4 + 0.0004 * f : 0.4 + 0.2 + 0.0025 * (f - 537) ** 2);
-/** hamster wheel turn (radians) */
-export const wheelAt = (f: number) => Math.max(0, f - 984) * 0.5;
-/** the limousine sliding in along +x, stopping at f 1624 */
-export const limoAt = (f: number): V3 => [-3 - 34 * (1 - easeOut((f - 1598) / 26)), 0, 7.5];
+/** Filippo walking backwards along -x to the bakery door (shot 5), then out again (shot 6) */
+export const filAt = (f: number): V3 => {
+  if (f < 362) return [DOOR[0] + 9.5 - 9.2 * clamp01((f - 236) / 104), 0, DOOR[2]];
+  return [DOOR[0] + 0.3 + 2.6 * easeOut((f - 372) / 26), 0, DOOR[2]];
+};
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -122,71 +113,66 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const at = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 
-const BH = at(BIS, [0, 0.3, 0]); // Biscuit's head on the balcony
-const S1a = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.7, 4], pushK(f, 0, 0.0018), { fov: 48, roll: -0.03 });
-const S2a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.22, 0]), pushK(f, 72, 0.0022, 0.006, 25), { fov: 40, roll: 0.03 });
-const S2b = (f: number) => dolly([0.35, 6.45, 17.9], BH, pushK(f, 122, 0.003, 0.007, 25), { fov: 34, roll: -0.04 });
-const S3a = (f: number) => dolly([-9.2, 1.32, 5.5], [-10, 1.15, 8.4], pushK(f, 158, 0.0018), { fov: 42 });
-const S3b = (f: number) => dolly([-9.93, 1.62, 7.75], [-10, 1.06, 8.08], pushK(f, 214, 0.003, 0.006, 25), { fov: 38, roll: 0.05 });
-const S3c = (f: number) => dolly([-9.4, 1.3, 7.0], [-10, 1.38, 8.7], pushK(f, 236, 0.003, 0.006, 25), { fov: 38, roll: -0.04 });
-const S4a = (f: number) => dolly([8.2, 1.45, 4.9], [9, 1.15, 8.1], pushK(f, 266, 0.0022, 0.005, 25), { fov: 44 });
-const S4b = (f: number) => dolly([6.5, 4.2, 1.0], [9, 0.9, 8.4], pushK(f, 288, 0.0018), { fov: 46, roll: 0.03 });
-const S5a = (f: number) => dolly([CH[0] + 0.5, 1.75, -6.4], [CH[0], 1.4, 3.4], pushK(f, 333, 0.0016), { fov: 42 });
-const S6a = (f: number) => dolly([CH[0] - 2.3, 1.55, -1.2], [CH[0] - 0.2, 1.15, 3.4], pushK(f, 408, 0.0015), { fov: 44, roll: 0.02 });
-const S6b = (f: number) => dolly([CH[0] + 2.1, 1.5, -0.6], [CH[0] + 0.1, 1.2, 3.2], pushK(f, 489, 0.0022), { fov: 44, roll: -0.03 });
-const S6c = (f: number) => dolly([CH[0] + 0.3, 2.0, -5.4], [CH[0], 1.9, 4.0], pushK(f, 537, 0.002), { fov: 46 });
-const S7a = (f: number) => dolly([CH[0] + 1.6, 1.4, -1.6], [CH[0], 1.5, 3.0], pushK(f, 573, 0.0016), { fov: 46, roll: 0.02 });
-const S8a = (f: number) => dolly([16, 2.6, -64], [-1, -2.8, -81], pushK(f, 636, 0.0022), { fov: 46 });
-const S9a = (f: number) => dolly([ROAD[0] - 2.6, 1.15, ROAD[2] - 3.4], [ROAD[0], 0.75, ROAD[2]], pushK(f, 670, 0.0025), { fov: 42, roll: -0.03 });
-const S10a = (f: number) => dolly([BIN[0] + 1.3, 1.4, BIN[2] - 1.7], [BIN[0], 0.85, BIN[2]], pushK(f, 711, 0.003, 0.006, 25), { fov: 40, roll: 0.03 });
-const S11a = (f: number) => dolly([COUPLE[0] + 0.6, 1.55, COUPLE[2] - 3.6], [COUPLE[0], 1.7, COUPLE[2]], pushK(f, 746, 0.0022, 0.005, 25), { fov: 42 });
-const S12a = (f: number) => dolly([SOAP[0] - 1.1, 1.35, SOAP[2] - 3.4], [SOAP[0], 2.1, SOAP[2]], pushK(f, 803, 0.0022), { fov: 42, roll: 0.03 });
-const S13a = (f: number) => dolly([STU[0] + 0.2, 1.9, -8.6], [STU[0], 1.3, 1], pushK(f, 849, 0.0016), { fov: 48 });
-const S13b = (f: number) => dolly([POD_B[0] - 0.25, 1.38, POD_B[2] - 1.25], at(BIS_STU, [0, 0.16, 0]), pushK(f, 880, 0.0025, 0.007, 25), { fov: 38, roll: -0.03 });
-const S13c = (f: number) => dolly([POD_B[0] + 0.25, 1.36, POD_B[2] - 1.1], at(BIS_STU, [0.02, 0.16, 0]), pushK(f, 925, 0.0025, 0.005, 25), { fov: 38, roll: 0.03 });
-const S13d = (f: number) => dolly([STU[0] - 0.2, 1.7, -8.0], [STU[0], 1.3, 1], pushK(f, 982, 0.0018), { fov: 48, roll: 0.02 });
-const S13e = (f: number) => dolly([POD_R[0] + 0.3, 1.62, POD_R[2] - 1.7], [POD_R[0], 1.62, POD_R[2] + 0.2], pushK(f, 1012, 0.003, 0.006, 25), { fov: 38, roll: -0.04 });
-const S13f = (f: number) => dolly([WHEEL[0] - 0.2, WHEEL[1] + 0.05, WHEEL[2] - 1.35], WHEEL, pushK(f, 1033, 0.003), { fov: 38, roll: 0.03 });
-const S14a = (f: number) => dolly([7, 2.2, 3], [0, 6, 19.5], pushK(f, 1053, 0.0016), { fov: 50 });
-const S14b = (f: number) => dolly([0.5, 7.6, 11.4], [0, 8.2, 19.8], pushK(f, 1094, 0.0025, 0.005, 25), { fov: 40, roll: 0.03 });
-const S15a = (f: number) => zoom([0.4, 6.4, 18.4], [0, 1.3, 12.3], pushK(f, 1140, 0.0016), { fov: 30, roll: -0.03 });
-const S15b = (f: number) => dolly([0.55, 6.32, 17.5], BH, pushK(f, 1193, 0.0022), { fov: 36 });
-const S16a = (f: number) => dolly([0.12, 6.42, 18.4], BH, pushK(f, 1256, 0.002, 0.008, 20), { fov: 32, roll: 0.02 });
-const S17a = (f: number) => dolly([1.5, 1.6, -18], [0, 2.5, -60], pushK(f, 1294, 0.0016), { fov: 46 });
-const S17b = (f: number) => dolly([0.9, 6.4, 16.9], BH, pushK(f, 1378, 0.0025, 0.006, 25), { fov: 38, roll: 0.03 });
-const S18a = (f: number) => dolly([1.0, 6.3, 16.4], at(BIS, [0, 0.25, 0]), pushK(f, 1421, 0.0018), { fov: 40, roll: -0.02 });
-const S18b = (f: number) => zoom([2.5, 3.0, 18.4], [0, 1.9, 4], pushK(f, 1485, 0.0018), { fov: 48, roll: -0.03 });
-const S19a = (f: number) => dolly([DESK[0] + 0.2, 1.25, DESK[2] - 1.7], [DESK[0] + 0.2, 0.95, DESK[2]], pushK(f, 1526, 0.0025, 0.005, 25), { fov: 40 });
-const S20a = (f: number) => zoom([6, 1.2, -1.5], [-2.5, 1.0, 7.5], pushK(f, 1596, 0.0016), { fov: 44, roll: 0.03 });
-const S21a = (f: number) => dolly([DESK[0] + 0.3, 1.25, DESK[2] - 1.6], [DESK[0] + 0.3, 1.3, DESK[2] + 0.6], pushK(f, 1638, 0.002), { fov: 44 });
-const S21b = (f: number) => dolly([BIS_DESK[0] - 0.05, 0.98, BIS_DESK[2] - 0.72], at(BIS_DESK, [0, 0.13, 0]), pushK(f, 1662, 0.003, 0.006, 20), { fov: 36, roll: -0.03 });
+const G = at(GIG, [0, 1.25, 0]); // Gigio's head on the balcony
+const ST = at(STATUE, [0, 4.4, 0]); // the statue's face
+const S1a = (f: number) => dolly([3, 7.5, -16], [0, 6.2, 18], pushK(f, 0, 0.004), { fov: 50, roll: -0.03 });
+const S2a = (f: number) => dolly([9, 1.6, -9], [-2, 1.2, 4], pushK(f, 55, 0.0022), { fov: 46, roll: 0.03 });
+const S3a = (f: number) => dolly([0.9, 6.3, 16.3], G, pushK(f, 104, 0.0022, 0.005, 25), { fov: 38, roll: 0.02 });
+const S4a = (f: number) => dolly([1.6, 3.2, 12.6], at(GIG, [0, 1.1, 0]), pushK(f, 150, 0.0018), { fov: 40, roll: -0.03 });
+const S4b = (f: number) => dolly([0.5, 6.3, 16.9], at(GIG, [0.15, 1.35, 0]), pushK(f, 212, 0.003, 0.008, 20), { fov: 34, roll: 0.03 });
+const S5a = (f: number) => dolly([-10.5, 1.5, -6.5], [-15, 1.2, 1.2], pushK(f, 240, 0.0016), { fov: 46, roll: 0.02 });
+const S5b = (f: number) => dolly([-17.5, 1.45, -2.6], [-20.5, 1.2, 1.2], pushK(f, 300, 0.0022), { fov: 42, roll: -0.02 });
+const S6a = (f: number) => dolly([-16.4, 1.55, -2.0], [-20.6, 1.5, 1.2], pushK(f, 362, 0.002, 0.008, 25), { fov: 42, roll: 0.03 });
+const S7a = (f: number) => dolly([-1.4, 3.4, 12.8], at(GIG, [0, 1.1, 0]), pushK(f, 415, 0.0018), { fov: 40, roll: 0.03 });
+const S7b = (f: number) => dolly([-0.4, 6.3, 16.9], at(GIG, [-0.1, 1.35, 0]), pushK(f, 470, 0.003, 0.008, 20), { fov: 34, roll: -0.03 });
+const S8a = (f: number) => dolly([6.5, 1.4, -6], [1.5, 1.4, 2], pushK(f, 505, 0.0018), { fov: 44, roll: -0.03 });
+const S9a = (f: number) => zoom([0.6, 1.6, 6.5], [0, 6.2, 19.2], pushK(f, 583, 0.0018), { fov: 46, roll: 0.02 });
+const S9b = (f: number) => dolly([CH[0] + 0.3, 1.7, -4.2], [CH[0], 1.4, 3.6], pushK(f, 630, 0.0035, 0.006, 25), { fov: 42 });
+const S10a = (f: number) => dolly([STU[0] + 0.2, 1.7, -5.5], [STU[0], 1.4, LINE_Z], pushK(f, 690, 0.0016), { fov: 48 });
+const S11a = (f: number) => dolly([SUSP.ennio[0] + 0.25, 2.2, -0.2], at(SUSP.ennio, [0, 2.05, 0]), pushK(f, 765, 0.0022), { fov: 36, roll: 0.03 });
+const S11b = (f: number) => dolly([SUSP.ennio[0] + 2.4, 1.7, -2.8], at(SUSP.ennio, [0.9, 1.5, 0]), pushK(f, 838, 0.0022), { fov: 44, roll: -0.03 });
+const S12a = (f: number) => dolly([SUSP.jack[0] + 0.2, 2.0, 0.0], at(SUSP.jack, [0, 1.85, 0]), pushK(f, 900, 0.0025, 0.007, 20), { fov: 38, roll: -0.03 });
+const S12b = (f: number) => dolly([STU[0] - 0.4, 1.6, -3.4], [STU[0] - 0.7, 1.55, 1.0], pushK(f, 958, 0.0022), { fov: 44, roll: 0.03 });
+const S12c = (f: number) => dolly([SUSP.jack[0] - 0.15, 2.0, 0.6], at(SUSP.jack, [0, 1.9, 0]), pushK(f, 1022, 0.003, 0.007, 20), { fov: 36, roll: 0.04 });
+const S13a = (f: number) => dolly([SUSP.yuri[0] - 0.2, 2.0, -0.3], at(SUSP.yuri, [0, 1.7, 0]), pushK(f, 1060, 0.0022), { fov: 40, roll: 0.02 });
+const S14a = (f: number) => dolly([SUSP.filippo[0] - 0.8, 1.9, -2.3], at(SUSP.filippo, [0, 1.75, 0]), pushK(f, 1140, 0.0018), { fov: 44, roll: -0.03 });
+const S14b = (f: number) => dolly([SUSP.filippo[0] - 0.3, 2.0, -1.2], at(SUSP.filippo, [0, 2.1, 0]), pushK(f, 1236, 0.0025, 0.008, 20), { fov: 44, roll: 0.03 });
+const S15a = (f: number) => dolly([-6.5, 1.4, -4.5], [-1.5, 1.6, 2.4], pushK(f, 1290, 0.0018), { fov: 44, roll: 0.02 });
+const S15b = (f: number) => dolly([-1.2, 0.6, -2.4], at(STATUE, [0, 3.2, 0]), pushK(f, 1376, 0.0028), { fov: 52, roll: -0.04 });
+const S16a = (f: number) => dolly([0.4, 4.6, -1.2], ST, pushK(f, 1462, 0.003, 0.008, 25), { fov: 40, roll: 0.03 });
+const S17a = (f: number) => dolly([1.6, 5.4, 1.4], at(NAP, [0, 0.55, 0]), pushK(f, 1522, 0.0025), { fov: 40, roll: -0.03 });
+const S17b = (f: number) => zoom([2, 1.6, -11], [0, 4.2, 5], pushK(f, 1608, 0.0016), { fov: 52, roll: 0.02 });
+const S18a = (f: number) => dolly([1.5, 5.5, 1.6], at(NAP, [0, 0.6, 0]), pushK(f, 1688, 0.0022), { fov: 40, roll: 0.03 });
+const S18b = (f: number) => dolly([1.1, 5.7, 2.6], at(NAP, [0.05, 0.75, 0]), pushK(f, 1748, 0.003, 0.008, 20), { fov: 36, roll: -0.03 });
+const S19a = (f: number) => dolly([5.5, 1.45, -4.5], [1.5, 1.3, 1.5], pushK(f, 1810, 0.0022), { fov: 44, roll: -0.03 });
+const S20a = (f: number) => dolly([1.5, 1.4, -10], ST, pushK(f, 1885, 0.0016), { fov: 46, roll: 0.02 });
+const S20b = (f: number) => dolly([0.3, 4.9, 0.0], ST, pushK(f, 1940, 0.003, 0.006, 25), { fov: 36, roll: -0.02 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],
-  2: [{ f: 75, s: S2a }, { f: 122, cut: true, s: S2b }],
-  3: [{ f: 158, s: S3a }, { f: 214, cut: true, s: S3b }, { f: 236, cut: true, s: S3c }],
-  4: [{ f: 266, s: S4a }, { f: 288, cut: true, s: S4b }],
-  5: [{ f: 333, s: S5a }],
-  6: [{ f: 408, s: S6a }, { f: 489, cut: true, s: S6b }, { f: 537, cut: true, s: S6c }],
-  7: [{ f: 573, s: S7a }],
-  8: [{ f: 636, s: S8a }],
-  9: [{ f: 670, s: S9a }],
-  10: [{ f: 711, s: S10a }],
-  11: [{ f: 746, s: S11a }],
-  12: [{ f: 803, s: S12a }],
-  13: [{ f: 849, s: S13a }, { f: 880, cut: true, s: S13b }, { f: 925, cut: true, s: S13c }, { f: 982, cut: true, s: S13d }, { f: 1012, cut: true, s: S13e }, { f: 1033, cut: true, s: S13f }],
-  14: [{ f: 1053, s: S14a }, { f: 1094, cut: true, s: S14b }],
-  15: [{ f: 1140, s: S15a }, { f: 1193, cut: true, s: S15b }],
-  16: [{ f: 1256, s: S16a }],
-  17: [{ f: 1294, s: S17a }, { f: 1378, cut: true, s: S17b }],
-  18: [{ f: 1421, s: S18a }, { f: 1485, cut: true, s: S18b }],
-  19: [{ f: 1526, s: S19a }],
-  20: [{ f: 1596, s: S20a }],
-  21: [{ f: 1638, s: S21a }, { f: 1662, cut: true, s: S21b }],
+  2: [{ f: 55, s: S2a }],
+  3: [{ f: 104, s: S3a }],
+  4: [{ f: 150, s: S4a }, { f: 212, cut: true, s: S4b }],
+  5: [{ f: 240, s: S5a }, { f: 300, cut: true, s: S5b }],
+  6: [{ f: 362, s: S6a }],
+  7: [{ f: 415, s: S7a }, { f: 470, cut: true, s: S7b }],
+  8: [{ f: 505, s: S8a }],
+  9: [{ f: 583, s: S9a }, { f: 630, cut: true, s: S9b }],
+  10: [{ f: 690, s: S10a }],
+  11: [{ f: 765, s: S11a }, { f: 838, cut: true, s: S11b }],
+  12: [{ f: 900, s: S12a }, { f: 958, cut: true, s: S12b }, { f: 1022, cut: true, s: S12c }],
+  13: [{ f: 1060, s: S13a }],
+  14: [{ f: 1140, s: S14a }, { f: 1236, cut: true, s: S14b }],
+  15: [{ f: 1290, s: S15a }, { f: 1376, cut: true, s: S15b }],
+  16: [{ f: 1462, s: S16a }],
+  17: [{ f: 1522, s: S17a }, { f: 1608, cut: true, s: S17b }],
+  18: [{ f: 1688, s: S18a }, { f: 1748, cut: true, s: S18b }],
+  19: [{ f: 1810, s: S19a }],
+  20: [{ f: 1885, s: S20a }, { f: 1940, cut: true, s: S20b }],
 };
 
 /** impact kicks [time s, gain]: the image offset flips sign every frame and decays over 7 f */
-const KICKS: [number, number][] = [[271 / FPS, 0.45], [783 / FPS, 0.35], [893 / FPS, 0.6], [1275 / FPS, 0.35], [1400 / FPS, 0.3], [1624 / FPS, 0.25]];
+const KICKS: [number, number][] = [[218 / FPS, 0.4], [396 / FPS, 0.5], [475 / FPS, 0.4], [535 / FPS, 0.45], [1239 / FPS, 0.6], [1495 / FPS, 0.3], [1775 / FPS, 0.4], [1843 / FPS, 0.5]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -207,40 +193,12 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 6 }, // crowd
-  { f: 75, cInf: 11 }, // Biscuit MS
-  { f: 122, cInf: 14 }, // Biscuit CU
-  { f: 160, cInf: 10 }, // the boy
-  { f: 214, cInf: 13 }, // ballot CU
-  { f: 236, cInf: 12 },
-  { f: 268, cInf: 9 }, // ballot box
-  { f: 288, cInf: 0 },
-  { f: 337, cInf: 7 }, // chamber
-  { f: 412, cInf: 9 },
-  { f: 537, cInf: 5 },
-  { f: 577, cInf: 9 },
-  { f: 640, cInf: 0 }, // bridge
-  { f: 674, cInf: 11 }, // road worker
-  { f: 715, cInf: 13 }, // the bin
-  { f: 750, cInf: 10 }, // coin
-  { f: 807, cInf: 9 }, // rival
-  { f: 853, cInf: 0 }, // studio wide
-  { f: 880, cInf: 12 },
-  { f: 982, cInf: 5 },
-  { f: 1012, cInf: 12 },
-  { f: 1033, cInf: 13 },
-  { f: 1057, cInf: 0 }, // re-elected wide
-  { f: 1094, cInf: 9 },
-  { f: 1142, cInf: 6 },
-  { f: 1193, cInf: 13 },
-  { f: 1258, cInf: 15 },
-  { f: 1298, cInf: 0 }, // empty street
-  { f: 1378, cInf: 12 },
-  { f: 1485, cInf: 5 },
-  { f: 1530, cInf: 12 }, // phone
-  { f: 1600, cInf: 6 },
-  { f: 1642, cInf: 10 },
-  { f: 1662, cInf: 14 },
+  { f: 0, cInf: 0 }, { f: 55, cInf: 6 }, { f: 104, cInf: 12 }, { f: 150, cInf: 8 }, { f: 212, cInf: 13 },
+  { f: 240, cInf: 5 }, { f: 300, cInf: 8 }, { f: 362, cInf: 10 }, { f: 415, cInf: 8 }, { f: 470, cInf: 13 },
+  { f: 505, cInf: 8 }, { f: 583, cInf: 4 }, { f: 630, cInf: 9 }, { f: 690, cInf: 5 }, { f: 765, cInf: 13 }, { f: 838, cInf: 9 },
+  { f: 900, cInf: 13 }, { f: 958, cInf: 8 }, { f: 1022, cInf: 14 }, { f: 1060, cInf: 12 }, { f: 1140, cInf: 9 }, { f: 1236, cInf: 9 },
+  { f: 1290, cInf: 8 }, { f: 1376, cInf: 4 }, { f: 1462, cInf: 10 }, { f: 1522, cInf: 12 }, { f: 1608, cInf: 0 }, { f: 1688, cInf: 12 },
+  { f: 1748, cInf: 14 }, { f: 1810, cInf: 8 }, { f: 1885, cInf: 4 }, { f: 1940, cInf: 12 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
