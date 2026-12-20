@@ -9,17 +9,20 @@ speed = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
 k = Kokoro(f"{mdir}/kokoro-v1.0.onnx", f"{mdir}/voices-v1.0.bin")
 txt = open(script).read().split("## Script")[1].split("##")[0].strip().splitlines()[1:]
 lines = [l.strip() for l in txt if l.strip()]
+# TTS-only respellings (captions keep the script spelling)
+SAY = {"Baiae": "Bye-eye", "1957": "nineteen fifty-seven", "1958": "nineteen fifty-eight", "2200": "twenty-two hundred", "Kaputnik": "Ka-pootnik"}
 SR = 24000; GAP = {",": .10, ".": .38, "?": .42, "!": .38, ":": .2}
 audio, words, t = [np.zeros(int(.25 * SR))], [], .25
 for li, line in enumerate(lines):
     # sentence-level splits keep '?' pauses; clause split on commas
-    sents = re.findall(r"[^.?!]+[.?!]", line)
+    sents = [x for x in re.findall(r"[^.?!]+(?:[.?!]|$)", line) if x.strip()]
     for s in sents:
         clauses = re.findall(r"[^,]+,?", s.strip())
         for c in clauses:
             c = c.strip()
             if not c: continue
-            say = c.replace("Baiae", "Bye-eye")
+            say = c
+            for a, b in SAY.items(): say = say.replace(a, b)
             y, sr = k.create(say, voice=voice, speed=speed, lang="en-us")
             y = np.asarray(y, dtype=np.float32)
             env = np.abs(y) > 0.01
