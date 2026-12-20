@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxBurst, fxStars, fxShadow, fxContact, Outfit, Expr, FrontOpts, SideOpts } from "./toon";
 import {
-  FPS, SHOTS, V3, smooth, clamp01, PAD_Y, PRESS, BUSH, TABLE, SOV, PODIUM, YARD, UN, MINI, KID_MINI, SPUT_R, LOW_R, VAN_R, BURN_F,
+  FPS, SHOTS, V3, smooth, clamp01, PAD_Y, STAND, pressSpot, LAND, PRESS, BUSH, TABLE, SOV, PODIUM, YARD, UN, MINI, KID_MINI, SPUT_R, LOW_R, VAN_R, BURN_F,
   rocketAt, flungAt, orbit, orbitFwd, sputTh, vanTh, burnAt, sovRise, ballAt,
 } from "./story";
 import {
@@ -259,7 +259,7 @@ const puff = (out: Stage, seed: number, t: number, t0: number, life: number, p: 
 const padSmoke = (out: Stage, t: number, t0: number, base: V3, spread: number, size: number, n = 14, every = 0.12) => {
   for (let i = 0; i < n; i++) {
     const s = i % 2 ? 1 : -1, b = t0 + i * every;
-    puff(out, i, t, b, 2.6, [base[0] + s * 0.6, base[1] + 0.5, base[2] + (i % 3 - 1) * 0.8], [s * spread * (0.7 + 0.3 * ((i * 7) % 3)), 0.6 + 0.2 * (i % 3), (i % 3 - 1) * 0.6], size);
+    puff(out, i, t, b, 2.6, [base[0] + s * 1.8, base[1] + 0.5, base[2] + (i % 3 - 1) * 0.8], [s * spread * (0.7 + 0.3 * ((i * 7) % 3)), 0.6 + 0.2 * (i % 3), (i % 3 - 1) * 0.6], size);
   }
 };
 const beep = (out: Stage, key: string, t: number, p: V3, w: number, rate = 1.1) => {
@@ -277,21 +277,31 @@ const local3 = (r: number, th: number, o: V3): V3 => {
   return [p[0] + fw[0] * o[0] + up[0] * o[1], p[1] + fw[1] * o[0] + up[1] * o[1], p[2] + o[2]];
 };
 
+/** a four-point twinkle star, 500 x 500 */
+const twinkle = (p: Pen, u: number) => {
+  const pts: [number, number][] = [];
+  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 + u * 0.4, r = i % 2 ? 34 : 200 + 30 * Math.sin(u * 9); pts.push([250 + Math.cos(a) * r, 250 + Math.sin(a) * r]); }
+  p.poly(pts, "#fff6d0", 10);
+  p.ell(250, 250, 40, 40, "#ffffff", 0);
+};
+
 // ---- the people ----
-const CAMS3: V3[] = [[PRESS[0] - 4, 0.5, PRESS[2] - 0.8], [PRESS[0] - 0.6, 0.5, PRESS[2] - 0.9], [PRESS[0] + 3.2, 0.5, PRESS[2] - 0.7]];
-/** the press stand: three cameramen behind their tripod cameras, two reporters at the rail */
+/** the press deck, staged on the press camera's ray: a cameraman in profile at his tripod camera (screen left), a reporter
+ *  and a second cameraman (screen right, further back) watching the rocket */
 const press = (out: Stage, cam: CamInfo, t: number, exprs: [number, Expr][][]) => {
-  CAMS3.forEach((c, i) => {
-    const h = Math.hypot(c[0], c[2]), p: V3 = [c[0] + (c[0] / h) * 0.75, 0.5, c[2] + (c[2] / h) * 0.75];
-    stand(out, cam, { i: 10 + i, o: cameraman(i), okey: `cm${i}` }, p, { mode: "stand", expr: cue(t, exprs[i % exprs.length]), blink: lidAt(t, 10 + i), facing: i === 1 ? 0 : -1 });
-  });
-  for (const [i, x] of [[0, PRESS[0] + 5.2], [1, PRESS[0] - 5.4]] as const)
-    stand(out, cam, { i: 20 + i, o: reporter(i), okey: `rp${i}` }, [x, 0.5, PRESS[2] - 1.3], { mode: "stand", expr: cue(t, exprs[(i + 1) % exprs.length]), blink: lidAt(t, 20 + i) });
+  const side = (who: Who, p: V3, mirror: boolean, expr: Expr) => {
+    const so: SideOpts = { mode: "stand", expr, blink: lidAt(t, who.i) };
+    out.places.push(person(cam, who, p[0], p[1], p[2], { side: true, mirror }, {}, so));
+    blob(out, p[0], p[1], p[2]);
+  };
+  side({ i: 10, o: cameraman(0), okey: "cm0" }, pressSpot(3.3, -0.58), false, cue(t, exprs[0]));
+  side({ i: 11, o: cameraman(1), okey: "cm1" }, pressSpot(8.6, 1.95), true, cue(t, exprs[1]));
+  stand(out, cam, { i: 20, o: reporter(0), okey: "rp0" }, pressSpot(3.2, 0.66), { mode: "stand", expr: cue(t, exprs[2]), blink: lidAt(t, 20), facing: -1 });
 };
 /** Vanguard's flame + liftoff smoke for the Cape shots */
 const vanguardFx = (out: Stage, id: number, t: number, smoke0: number) => {
-  const rs = rocketAt(id, t), ny = PAD_Y + rs.y - 0.55;
-  flame(out, 0, ny, 0, 1.6, 3.6, rs.flame * (0.7 + 0.3 * Math.min(1, rs.y)), t);
+  const rs = rocketAt(id, t), ny = PAD_Y + STAND + rs.y - 0.6, h = Math.min(6, 2.0 + 0.35 * Math.max(0, rs.y));
+  flame(out, 0, ny, 0, 1.3 * (h / 2.0) ** 0.5, h, rs.flame * (0.55 + 0.45 * Math.min(1, rs.y / 2)), t);
   if (smoke0 > 0) padSmoke(out, t, smoke0, [0, PAD_Y, 0], 3.2, 4.5);
 };
 
@@ -328,14 +338,14 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         puff(out, i, t, 427 / FPS + i * 0.07, 2.4, [SOV[0] + sgn * 3, 2, SOV[2] + ((i % 3) - 1) * 3], [sgn * 9, 1.4, ((i % 3) - 1) * 3], 12, "#e9e4dc");
       }
       for (let i = 0; i < 3; i++)
-        stand(out, cam, { i: 40 + i, o: SOV_ENG, okey: "sov" }, [SOV[0] + 21 + i * 1.6, 0.02, SOV[2] - 30 - i * 1.1], { mode: "stand", expr: cue(t, [[0, "stern"], [429 + i * 3, "laugh"]]), blink: lidAt(t, 40 + i),
+        stand(out, cam, { i: 40 + i, o: SOV_ENG, okey: "sov" }, [SOV[0] + 27.3 - 0.79 * (i - 1) * 1.2, 0.02, SOV[2] - 35.3 - 0.61 * (i - 1) * 1.2 + (i === 1 ? 1.0 : 0)], { mode: "stand", expr: cue(t, [[0, "stern"], [429 + i * 3, "laugh"]]), blink: lidAt(t, 40 + i),
           wave: on(t, 432) ? q(0.5 + 0.5 * Math.sin(t * 9 + i), 20) : undefined, facing: -1 });
       break;
     }
     case 5: {
-      const th = sputTh(5, t), p = local3(SPUT_R, th, [0, 0.35, 0.8]);
+      const th = sputTh(5, t), p = local3(SPUT_R, th, [0, 0.55, 0.98]);
       const lid = lidAt(t, 50), wag = q(Math.sin(t * 9), 8);
-      out.fx.push({ key: `dog|${wag}|${lid}`, cw: 400, ch: 400, draw: (pp) => fxDog(pp, wag, lid), x: p[0], y: p[1], z: p[2], w: 0.95, h: 0.95 });
+      out.fx.push({ key: `dog|${wag}|${lid}`, cw: 400, ch: 400, draw: (pp) => fxDog(pp, wag, lid), x: p[0], y: p[1], z: p[2], w: 0.85, h: 0.85 });
       beep(out, "d", t, local3(SPUT_R, th, [0, 1.9, 0]), 1.6);
       break;
     }
@@ -348,7 +358,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       }
       // the table: an engineer, the little satellite and a grapefruit beside it
       stand(out, cam, { i: 66, o: engineer(1), okey: "en1" }, [TABLE[0] + 0.1, 0, TABLE[2] + 0.85], { mode: "stand", expr: cue(t, [[0, "smile_closed"], [604, "grin"]]), blink: lidAt(t, 66) });
-      prop(out, "grapefruit", fxGrapefruit, [TABLE[0] + 0.17, 0.94, TABLE[2] - 0.02], 0.33);
+      prop(out, "grapefruit", fxGrapefruit, [TABLE[0] + 0.2, 0.94, TABLE[2] - 0.04], 0.33);
       burst(out, t, 604, [TABLE[0] + 0.04, 1.07, TABLE[2] - 0.12], 0.6);
       break;
     }
@@ -366,8 +376,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 8: {
       for (let i = 0; i < 6; i++) puff(out, i, t, 776 / FPS - 1 + i * 0.5, 3.2, [((i % 3) - 1) * 2.5 + 1, 3, 0], [0.4, 2.0, 0], 9, "#6a625e");
       if (f >= 850) {
-        beep(out, "b", t, [BUSH[0] - 0.3, 0.75, BUSH[2] + 0.2], 1.1, 1.4);
-        burst(out, t, 850, [BUSH[0] - 0.3, 0.6, BUSH[2] + 0.3], 1.4, "#ffffff", 0.35);
+        beep(out, "b", t, [LAND[0], LAND[1] + 0.3, LAND[2]], 0.7, 1.4);
+        burst(out, t, 850, [LAND[0], LAND[1] + 0.2, LAND[2] + 0.05], 1.2, "#ffffff", 0.35);
       } else {
         const p = flungAt(t);
         out.fx.push({ key: "trail", cw: 500, ch: 300, draw: (pp) => fxBeep(pp, 0.15), x: p[0], y: p[1], z: p[2], w: 1.4, h: 0.85 });
@@ -460,13 +470,18 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         blink: lidAt(t, 90), wave: on(t, 1768) ? q(0.75 + 0.1 * Math.sin(t * 7), 20) : undefined, headTilt: laugh ? 0.08 * Math.sin(t * 14) : 0 });
       if (on(t, 1768)) {
         const u = smooth(since(t, 1768) / 0.2);
-        prop(out, "grapefruit", fxGrapefruit, [PODIUM[0] + 0.62, 1.9 + 0.05 * Math.sin(t * 7), PODIUM[2] + 1.0], 0.38 * u);
+        prop(out, "grapefruit", fxGrapefruit, [PODIUM[0] - 0.5, 1.92 + 0.04 * Math.sin(t * 7), PODIUM[2] + 1.1], 0.34 * u);
       }
-      burst(out, t, 1771, [PODIUM[0] + 0.62, 2.0, PODIUM[2] + 0.95], 0.9);
+      burst(out, t, 1771, [PODIUM[0] - 0.5, 2.0, PODIUM[2] + 1.05], 0.9);
       break;
     }
     case 17: {
-      if (f >= 1855) beep(out, "v17", t, local3(VAN_R, vanTh(17, t), [0, 0.5, 0]), 1.6, 0.9);
+      const vp = local3(VAN_R, vanTh(17, t), [0, 0, 0]);
+      if (f >= 1855 && f < 1924) beep(out, "v17", t, [vp[0], vp[1] + 0.5, vp[2]], 1.6, 0.9);
+      if (f >= 1930) { // a twinkle that keeps the tiny satellite findable as the camera pulls out
+        const d = cam.pos.distanceTo(new THREE.Vector3(...vp)), u = q(0.3 + 0.1 * Math.sin(t * 5), 20);
+        out.fx.push({ key: `twinkle${u}`, cw: 500, ch: 500, draw: (pp) => twinkle(pp, u), x: vp[0], y: vp[1], z: vp[2], w: 0.05 * d, h: 0.05 * d });
+      }
       break;
     }
   }

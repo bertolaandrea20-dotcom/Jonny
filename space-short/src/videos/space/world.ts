@@ -9,7 +9,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, GEOS } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, rocketAt, flungAt, orbit, orbitFwd, sputTh, vanTh, burnAt, BURN_F, ballAt, sovRise, SPUT_R, LOW_R, VAN_R, PAD_Y, TABLE, YARD, V3 } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, rocketAt, flungAt, orbit, orbitFwd, sputTh, vanTh, burnAt, BURN_F, ballAt, sovRise, SPUT_R, LOW_R, VAN_R, PAD_Y, STAND, TABLE, YARD, V3 } from "./story";
 import { buildSets, Sets } from "./sets";
 
 export type Kit = Record<string, never>;
@@ -265,7 +265,7 @@ export class World {
     const S = this.S, rs = rocketAt(id, t);
     // Vanguard (pivots on its base, falls toward +x, scorches when it blows up)
     S.rocket.visible = rs.show;
-    S.rocket.position.set(0, PAD_Y + rs.y, 0);
+    S.rocket.position.set(0, PAD_Y + STAND + rs.y, 0);
     S.rocket.rotation.set(0, 0, -rs.tilt);
     for (const m of S.rocketMats) m.color.copy(m.userData.base as THREE.Color).lerp(BURNT, 0.82 * rs.burnt);
     S.r7.position.y = 0.8 + (id === 4 ? sovRise(t) : 0);
@@ -288,11 +288,11 @@ export class World {
     S.sput.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshPhongMaterial | undefined; if (m?.emissive) m.emissive.setRGB(3.2 * g, 1.1 * g * g, 0.15 * g); });
     // the little satellite: on the table (shot 6), flung into the bushes (8-9)
     S.spare.visible = id === 6 || id === 8 || id === 9;
-    if (id === 6) { S.spare.position.set(TABLE[0] - 0.12, 0.94 + 0.09, TABLE[2] + 0.02); S.spare.scale.setScalar(1); }
-    else if (id === 8 || id === 9) { const p = flungAt(t); S.spare.position.set(...(p as V3)); S.spare.rotation.set(2.1 * Math.min(t, 850 / FPS), 3.3 * Math.min(t, 850 / FPS), 0); S.spare.scale.setScalar(f < 845 ? 3 : 1.6); }
+    if (id === 6) { S.spare.position.set(TABLE[0] - 0.1, 0.94 + 0.09, TABLE[2] + 0.02); S.spare.scale.setScalar(1); S.spare.rotation.set(0.3, 0.6, 0); }
+    else if (id === 8 || id === 9) { const p = flungAt(t); S.spare.position.set(...(p as V3)); S.spare.rotation.set(2.1 * Math.min(t, 850 / FPS), 3.3 * Math.min(t, 850 / FPS), 0); S.spare.scale.setScalar(f < 845 ? 3 : 1.4); }
     // Sputnik seen from the yard: a bright dot sliding across the stars
     S.yardDot.visible = id === 3;
-    if (id === 3) { const u = (f - 309) / 85; S.yardDot.position.set(YARD[0] + 4 - 22 * u, 22 + 2 * u, YARD[2] + 56); S.yardDot.scale.setScalar(0.42 * (1 + 0.25 * Math.sin(f * 1.7))); }
+    if (id === 3) { const u = (f - 309) / 85; S.yardDot.position.set(YARD[0] + 6 - 24 * u, 26 + 2 * u, YARD[2] + 56); S.yardDot.scale.setScalar(0.42 * (1 + 0.25 * Math.sin(f * 1.7))); }
     // the mini planet: balls, and its air shell for shot 12
     const bs = ballAt(id, t);
     S.balls.forEach((m, i) => { const b = bs[i]; m.visible = !!b && b.show; if (b) m.position.set(...b.p); });

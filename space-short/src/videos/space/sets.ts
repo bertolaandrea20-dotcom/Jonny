@@ -5,11 +5,12 @@
 // and a little throwing planet with balls.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "./build";
+import type { V3 } from "./story";
 import { ctex, rep, rng, grassHD, stoneHD, beamHD } from "./paint";
 import { twoTone } from "./shade";
 import { NOINK } from "./ink";
 import {
-  PAD_Y, ROCKET_H, ROCKET_R, GANTRY, PRESS, BUSH, TABLE, SOV, PODIUM, YARD, UN, EARTH_C, EARTH_R, AIR_R, MINI, MINI_R, MINI_AIR,
+  pressSpot, STAND, PAD_Y, ROCKET_H, ROCKET_R, GANTRY, PRESS, BUSH, TABLE, SOV, PODIUM, YARD, UN, EARTH_C, EARTH_R, AIR_R, MINI, MINI_R, MINI_AIR,
 } from "./story";
 
 const mat = (key: string, p: THREE.MeshLambertMaterialParameters) => lam(key, () => p);
@@ -54,7 +55,7 @@ const redFlagTex = () => ctex("flagRed", 480, 240, (g) => {
 });
 /** cartoon Earth: blue ocean, green and ochre continents, ice caps, cloud swirls (equirect 2048 x 1024) */
 const earthTex = () => ctex("earthMap", 2048, 1024, (g, r) => {
-  const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#3d8ad6"); gr.addColorStop(0.5, "#2f74c4"); gr.addColorStop(1, "#3d8ad6");
+  const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#2a6cbc"); gr.addColorStop(0.5, "#1f58a6"); gr.addColorStop(1, "#2a6cbc");
   g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   const blob = (cx: number, cy: number, s: number, col: string, n = 14) => {
     g.fillStyle = col; g.beginPath();
@@ -62,9 +63,9 @@ const earthTex = () => ctex("earthMap", 2048, 1024, (g, r) => {
     g.closePath(); g.fill();
   };
   const lands: [number, number, number][] = [[420, 330, 170], [560, 640, 120], [1080, 300, 230], [1180, 560, 150], [1500, 330, 200], [1700, 700, 110], [880, 520, 90], [300, 520, 70]];
-  for (const [x, y, s] of lands) { for (let k = 0; k < 4; k++) blob(x + (r() - 0.5) * s, y + (r() - 0.5) * s * 0.6, s * (0.55 + 0.3 * r()), "#6cb45a"); blob(x, y, s * 0.4, "#d6b46a", 10); }
+  for (const [x, y, s] of lands) { for (let k = 0; k < 4; k++) blob(x + (r() - 0.5) * s, y + (r() - 0.5) * s * 0.6, s * (0.55 + 0.3 * r()), "#4f9a44"); blob(x, y, s * 0.4, "#c49a52", 10); }
   g.fillStyle = "#f4f6fa"; g.fillRect(0, 0, 2048, 70); g.fillRect(0, 960, 2048, 64);
-  for (let i = 0; i < 70; i++) { g.fillStyle = "rgba(255,255,255,0.78)"; g.beginPath(); g.ellipse(r() * 2048, 120 + r() * 780, 30 + r() * 110, 10 + r() * 26, r() * 0.6 - 0.3, 0, 7); g.fill(); }
+  for (let i = 0; i < 45; i++) { g.fillStyle = "rgba(255,255,255,0.7)"; g.beginPath(); g.ellipse(r() * 2048, 120 + r() * 780, 18 + r() * 60, 6 + r() * 14, r() * 0.6 - 0.3, 0, 7); g.fill(); }
 });
 const miniTex = () => ctex("miniGrass", 1024, 512, (g, r) => {
   g.fillStyle = "#7fc25a"; g.fillRect(0, 0, 1024, 512);
@@ -109,6 +110,20 @@ const shrub = (b: Batch, x: number, y: number, z: number, s: number, k: number, 
     b.add(c, mat("shrub" + col, { color: col }), M4(x, y, z, hh(k, 9) * 3));
   }
 };
+/** saw palmetto: a clump of fan fronds on short stems, fanned up and out (the scrub of the Cape) */
+const palmetto = (b: Batch, x: number, y: number, z: number, s: number, k: number) => {
+  const cols = ["#4f8f3e", "#5a9a44", "#467f38"];
+  for (let i = 0; i < 9; i++) {
+    const yaw = (i / 9) * 6.28 + hh(k, i) * 0.5, tilt = 0.5 + 0.5 * hh(k, i + 11), L = (0.75 + 0.35 * hh(k, i + 5)) * s;
+    const stem = new THREE.CylinderGeometry(0.015 * s, 0.02 * s, L, 5); stem.translate(0, L / 2, 0);
+    b.add(stem, mat("palmStem", { color: "#7a8a4a" }), M4(x, y, z, yaw, 1, 1, 1, tilt));
+    const tip = V(0, L, 0).applyEuler(new THREE.Euler(tilt, yaw, 0, "YXZ")).add(V(x, y, z));
+    for (let j = 0; j < 5; j++) {
+      const f = new THREE.SphereGeometry(1, 8, 4); f.scale(0.05 * s, 0.012 * s, 0.32 * s); f.translate(0, 0, 0.3 * s);
+      b.add(f, mat("frond" + cols[(i + j) % 3], { color: cols[(i + j) % 3] }), M4(tip.x, tip.y, tip.z, yaw + (j - 2) * 0.32, 1, 1, 1, -0.4 - tilt * 0.6));
+    }
+  }
+};
 /** lattice tower: corner posts + braces every `step` metres */
 const lattice = (b: Batch, x: number, z: number, w: number, h: number, col: string, step = 2.6) => {
   const m = mat("lat" + col, { color: col }), t = 0.12;
@@ -147,7 +162,7 @@ const vanguard = () => {
   add(cyl(R0 * 0.73, R0 * 0.73, 0.7), black, h1 + 3.0);
   const nose = new THREE.ConeGeometry(R0 * 0.72, ROCKET_H - h1 - 0.8 - h2, 24); nose.translate(0, (ROCKET_H - h1 - 0.8 - h2) / 2, 0);
   add(nose, red, h1 + 0.8 + h2);
-  for (let k = 0; k < 4; k++) { const f = new THREE.BoxGeometry(0.06, 1.6, 0.9); f.translate(0, 0.8, R0 + 0.4); f.rotateY((k * Math.PI) / 2 + Math.PI / 4); add(f, black); }
+  for (let k = 0; k < 4; k++) { const f = new THREE.BoxGeometry(0.05, 1.0, 0.45); f.translate(0, 0.5, R0 + 0.2); f.rotateY((k * Math.PI) / 2 + Math.PI / 4); add(f, grey); }
   const noz = new THREE.CylinderGeometry(0.32, 0.5, 0.6, 16); noz.translate(0, -0.3, 0); add(noz, black);
   return { g, mats };
 };
@@ -193,7 +208,7 @@ const sputnik2 = () => {
   return g;
 };
 /** Vanguard 1, "the grapefruit": a small ball with six short antennas and dark solar-cell patches */
-const grapefruitSat = (r = 0.4) => {
+const grapefruitSat = (r = 0.4, antL = 3.2) => {
   const g = new THREE.Group();
   g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 28, 18), metal("van", "#dfe2e8")));
   const cell = twoTone(new THREE.MeshLambertMaterial({ color: "#26305a" }));
@@ -202,7 +217,7 @@ const grapefruitSat = (r = 0.4) => {
     p.position.set(d[0] * r * 0.97, d[1] * r * 0.97, d[2] * r * 0.97); p.lookAt(d[0] * 9, d[1] * 9, d[2] * 9); g.add(p);
   }
   for (let k = 0; k < 6; k++) {
-    const L = r * 3.2, ant = new THREE.CylinderGeometry(r * 0.03, r * 0.03, L, 5); ant.translate(0, L / 2 + r * 0.8, 0);
+    const L = r * antL, ant = new THREE.CylinderGeometry(r * 0.025, r * 0.025, L, 5); ant.translate(0, L / 2 + r * 0.8, 0);
     const mesh = new THREE.Mesh(ant, metal("ant", "#c0c4cc"));
     mesh.rotation.set(k < 3 ? 0.5 : Math.PI - 0.5, (k % 3) * 2.09, 0); g.add(mesh);
   }
@@ -228,6 +243,9 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   b.add(boxGeo(V(-7, -0.5, -7), V(7, PAD_Y, 7), 4), pad);
   b.add(boxGeo(V(-1.3, PAD_Y - 0.01, -3.5), V(1.3, PAD_Y + 0.005, 3.5)), mat("trench", { color: "#3a3638" }));
   lattice(b, GANTRY[0], GANTRY[2], 2.4, 25, "#c8463a");
+  // the launch stand: four legs and a ring holding the rocket STAND m above the pad
+  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.add(boxGeo(V(sx * 0.95 - 0.12, PAD_Y, sz * 0.95 - 0.12), V(sx * 0.95 + 0.12, PAD_Y + STAND, sz * 0.95 + 0.12)), mat("latGrey", { color: "#8a8c92" }));
+  { const ring = new THREE.TorusGeometry(0.9, 0.1, 8, 32); ring.rotateX(Math.PI / 2); b.add(ring, mat("latGrey", { color: "#8a8c92" }), M4(0, PAD_Y + STAND - 0.1, 0)); }
   for (const y of [8, 13.5, 19]) b.add(boxGeo(V(GANTRY[0] - 1.4, y - 0.1, GANTRY[2] - 1.4), V(GANTRY[0] + 3.4, y + 0.1, GANTRY[2] + 1.4)), mat("latGrey", { color: "#8a8c92" }));
   // blockhouse dome, a fuel truck shape, the press stand with TV cameras
   const dome = new THREE.SphereGeometry(6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(1, 0.6, 1);
@@ -237,7 +255,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   b.add(boxGeo(V(PRESS[0] - 6, 0, PRESS[2] - 2), V(PRESS[0] + 6, 0.5, PRESS[2] + 2.5)), deck);
   b.add(boxGeo(V(PRESS[0] - 6, 0.5, PRESS[2] - 2.05), V(PRESS[0] + 6, 1.45, PRESS[2] - 1.95)), mat("rail", { color: "#e9e6de" }));
   const camBody = mat("tvcam", { color: "#3a3a42" }), lens = mat("tvlens", { color: "#1c1c22" }), tri = mat("tripod", { color: "#6a6a72" });
-  const tvs: [number, number][] = [[PRESS[0] - 4, PRESS[2] - 0.8], [PRESS[0] - 0.6, PRESS[2] - 0.9], [PRESS[0] + 3.2, PRESS[2] - 0.7]];
+  const tvs: [number, number][] = [pressSpot(3.7, -1.12), pressSpot(9, 1.5), [PRESS[0] - 4, 0, PRESS[2] - 0.8] as V3].map((p) => [p[0], p[2]] as [number, number]);
   for (const [x, z] of tvs) {
     const yaw = Math.atan2(-x, -z);
     for (let k = 0; k < 3; k++) { const l = new THREE.CylinderGeometry(0.03, 0.03, 1.5, 5); l.translate(0, 0.72, 0); l.rotateZ(0.22); b.add(l, tri, M4(x, 0.5, z, yaw + (k * 2.09))); }
@@ -251,21 +269,21 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   b.add(boxGeo(V(TABLE[0] - 0.9, 0.86, TABLE[2] - 0.5), V(TABLE[0] + 0.9, 0.94, TABLE[2] + 0.5)), mat("tableTop", { color: "#8a6a4a" }));
   for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.add(boxGeo(V(TABLE[0] + sx * 0.8 - 0.04, 0, TABLE[2] + sz * 0.4 - 0.04), V(TABLE[0] + sx * 0.8 + 0.04, 0.86, TABLE[2] + sz * 0.4 + 0.04)), mat("tableLeg", { color: "#5a4632" }));
   const usFlag = usFlagTex();
-  flagPole(b, R, 9, 17, 9, usFlag, 2.6);
-  flagPole(b, R, PRESS[0] + 7.5, PRESS[2] + 1, 7, usFlag, 2.0);
+  flagPole(b, R, -13, 13, 9, usFlag, 2.6);
+  flagPole(b, R, PRESS[0] + 7.5, PRESS[2] + 3, 7, usFlag, 2.0);
   // palms + scrub
   const rnd = rng(11);
   for (let i = 0, n = 0; i < 400 && n < 40; i++) {
     const x = (rnd() - 0.5) * 220, z = -30 + rnd() * 170;
-    if (Math.hypot(x, z) < 16 || Math.hypot(x - PRESS[0], z - PRESS[2]) < 9 || Math.hypot(x + 28, z - 30) < 9) continue;
+    if (Math.hypot(x, z) < 16 || Math.hypot(x - PRESS[0], z - PRESS[2]) < 9 || Math.hypot(x + 28, z - 30) < 9 || Math.hypot(x - BUSH[0], z - BUSH[2] + 2) < 6) continue;
     palm(b, x, 0.05, z, 0.9 + rnd() * 0.5, n++);
   }
   for (let i = 0, n = 0; i < 600 && n < 70; i++) {
     const x = (rnd() - 0.5) * 200, z = -36 + rnd() * 160;
-    if (Math.hypot(x, z) < 9 || Math.hypot(x - PRESS[0], z - PRESS[2]) < 8 || Math.hypot(x - TABLE[0], z - TABLE[2]) < 3) continue;
+    if (Math.hypot(x, z) < 9 || Math.hypot(x - PRESS[0], z - PRESS[2]) < 8 || Math.hypot(x - TABLE[0], z - TABLE[2]) < 3 || Math.hypot(x - BUSH[0], z - BUSH[2] + 2) < 5) continue;
     shrub(b, x, 0.05, z, 0.7 + rnd() * 0.6, n++);
   }
-  shrub(b, BUSH[0], 0.05, BUSH[2], 1.1, 3); shrub(b, BUSH[0] + 1.6, 0.05, BUSH[2] + 0.8, 0.9, 5); shrub(b, BUSH[0] - 1.4, 0.05, BUSH[2] + 1.6, 0.8, 7);
+  palmetto(b, BUSH[0], 0.05, BUSH[2], 1.4, 3); palmetto(b, BUSH[0] + 1.5, 0.05, BUSH[2] + 0.9, 1.2, 5); palmetto(b, BUSH[0] - 1.3, 0.05, BUSH[2] + 1.4, 1.1, 7); shrub(b, BUSH[0] + 0.2, 0.05, BUSH[2] + 2.6, 0.9, 9);
 
   // ---- Soviet steppe pad ----
   const [SX, , SZ] = SOV;
@@ -277,7 +295,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2, x = SX + Math.cos(a) * 5.6, z = SZ + Math.sin(a) * 5.6; const s = new THREE.BoxGeometry(0.8, 20, 1.2); s.translate(0, 10, 0); b.add(s, arm, M4(x, 0.8, z, -a, 1, 1, 1, 0, 0.18 * (k % 2 ? -1 : 1))); }
   flagPole(b, R, SX + 16, SZ - 12, 10, redFlagTex(), 3.0);
   // podium for the premier, with a big red flag backdrop
-  b.add(boxGeo(V(PODIUM[0] - 0.7, 0, PODIUM[2] + 0.2), V(PODIUM[0] + 0.7, 1.15, PODIUM[2] + 0.9)), mat("podium", { color: "#8a2a2a" }));
+  b.add(boxGeo(V(PODIUM[0] - 0.6, 0, PODIUM[2] + 0.3), V(PODIUM[0] + 0.6, 0.98, PODIUM[2] + 0.85)), mat("podium", { color: "#6a2a2a" }));
   const back = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: redFlagTex() }));
   back.position.set(PODIUM[0], 2.6, PODIUM[2] + 3.5); back.rotation.y = Math.PI; R.add(back);
   for (const sx of [-4.6, 4.6]) b.add(cyl(0.08, 0.08, 4.9, 8), mat("pole", { color: "#d9d6cf" }), M4(PODIUM[0] + sx, 0, PODIUM[2] + 3.45));
@@ -287,11 +305,11 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const yg = new THREE.PlaneGeometry(300, 300, 1, 1); yg.rotateX(-Math.PI / 2);
   { const uv = yg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 40, uv.getY(i) * 40); }
   b.add(yg, mat("yardGrass", { map: rep(grassHD(), 1, 1) }), M4(YX, 0.01, YZ));
-  b.add(boxGeo(V(YX - 9, 0, YZ + 7), V(YX + 6, 5.5, YZ + 9)), mat("houseWall", { color: "#e8dcc4" }));
-  const roofG = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1); roofG.rotateY(Math.PI / 4); roofG.scale(16.5, 2.6, 3.6); roofG.translate(YX - 1.5, 6.8, YZ + 8);
+  b.add(boxGeo(V(YX - 9, 0, YZ + 14), V(YX + 6, 4.2, YZ + 16)), mat("houseWall", { color: "#e8dcc4" }));
+  const roofG = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1); roofG.rotateY(Math.PI / 4); roofG.scale(16.5, 2.2, 3.6); roofG.translate(YX - 1.5, 5.3, YZ + 15);
   b.add(roofG, mat("houseRoof", { color: "#7a4a3a" }));
   const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.4), new THREE.MeshBasicMaterial({ map: windowTex(), color: new THREE.Color(1.4, 1.3, 1.1) }));
-  win.position.set(YX - 2.5, 2.2, YZ + 6.98); win.rotation.y = Math.PI; win.layers.set(NOINK); R.add(win);
+  win.position.set(YX - 2.5, 2.0, YZ + 13.98); win.rotation.y = Math.PI; win.layers.set(NOINK); R.add(win);
   for (let i = 0; i < 26; i++) b.add(boxGeo(V(YX - 14 + i * 0.75, 0, YZ + 4.3), V(YX - 13.75 + i * 0.75, 1.05 + (i % 2 ? 0.05 : 0), YZ + 4.36)), mat("fence", { color: "#f2efe6" }));
   b.add(boxGeo(V(YX - 14, 0.75, YZ + 4.36), V(YX + 5.5, 0.85, YZ + 4.42)), mat("fence", { color: "#f2efe6" }));
   b.add(boxGeo(V(YX - 0.1, 0.72, YZ + 0.5), V(YX + 1.3, 0.78, YZ + 1.3)), mat("tableTop", { color: "#8a6a4a" }));
@@ -337,9 +355,9 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const airMat = (c: string, k: number) => new THREE.ShaderMaterial({
     uniforms: { col: { value: new THREE.Color(c) }, k: { value: k } }, transparent: true, depthWrite: false, side: THREE.FrontSide,
     vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }",
-    fragmentShader: "uniform vec3 col; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(vN, vV)); gl_FragColor = vec4(col, clamp(k * (0.25 + 1.6 * f * f), 0.0, 0.85)); }",
+    fragmentShader: "uniform vec3 col; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(vN, vV)); gl_FragColor = vec4(col, clamp(k * (0.06 + 2.4 * f * f * f * f), 0.0, 0.9)); }",
   });
-  const earthAir = new THREE.Mesh(new THREE.SphereGeometry(AIR_R, 120, 60), airMat("#8fc4ff", 0.55));
+  const earthAir = new THREE.Mesh(new THREE.SphereGeometry(AIR_R, 120, 60), airMat("#6fb0ff", 0.5));
   earthAir.position.set(...EARTH_C); earthAir.layers.set(NOINK); earthAir.renderOrder = 2; R.add(earthAir);
   const mini = new THREE.Mesh(new THREE.SphereGeometry(MINI_R, 64, 32), twoTone(new THREE.MeshLambertMaterial({ map: miniTex() })));
   mini.position.set(...MINI); mini.rotation.z = 0.2; mini.castShadow = true; mini.receiveShadow = true; R.add(mini);
@@ -366,7 +384,7 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   const sput = sputnik(); R.add(sput);
   const sput2 = sputnik2(); R.add(sput2);
   const van = grapefruitSat(0.42); R.add(van);
-  const spare = grapefruitSat(0.09); spare.position.set(TABLE[0] - 0.15, 0.94 + 0.09, TABLE[2] + 0.05); R.add(spare);
+  const spare = grapefruitSat(0.09, 1.9); spare.position.set(TABLE[0] - 0.15, 0.94 + 0.09, TABLE[2] + 0.05); R.add(spare);
   const yardDot = new THREE.Sprite(new THREE.SpriteMaterial({ color: new THREE.Color(5, 5, 4), fog: false, depthWrite: false }));
   yardDot.layers.set(NOINK); R.add(yardDot);
   void stoneHD;

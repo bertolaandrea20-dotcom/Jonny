@@ -18,11 +18,19 @@ const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 // ---------------- places ----------------
 export const PAD_Y = 0.6; // top of the concrete pad
+export const STAND = 1.0; // the rocket stands on a launch stand this high above the pad (flame visible under it)
 export const ROCKET_H = 21, ROCKET_R = 0.62;
 export const GANTRY: V3 = [-4.6, 0, 0.4];
 export const PRESS: V3 = [15, 0, 32]; // press stand (TV cameras on tripods, reporters)
 export const BUSH: V3 = [10.5, 0, -8.5]; // palmetto scrub where the satellite lands
 export const TABLE: V3 = [-7.5, 0, 11]; // the engineers' table with the satellite and the grapefruit
+/** the press camera (shots 1, 7, 14): locked off behind the press stand, zooming; people and TV cameras are staged on its ray */
+export const PCAM: V3 = [PRESS[0] - 1.2, 1.75, PRESS[2] + 3.6];
+const PU = (() => { const x = 0.5 - PCAM[0], z = 0 - PCAM[2], n = Math.hypot(x, z); return [x / n, z / n]; })();
+/** a spot on the press deck d metres along the press camera's view and o metres to screen right */
+export const pressSpot = (d: number, o: number): V3 => [PCAM[0] + PU[0] * d - PU[1] * o, 0.5, PCAM[2] + PU[1] * d + PU[0] * o];
+/** where the thrown-clear satellite lands: the near edge of the palmetto bush */
+export const LAND: V3 = [BUSH[0] + 0.4, 0.14, BUSH[2] - 1.05];
 export const SOV: V3 = [3000, 0, 0];
 export const PODIUM: V3 = [3014, 0, 22];
 export const YARD: V3 = [-3000, 0, 0];
@@ -52,7 +60,7 @@ export const SHOTS: ShotDef[] = [
   { id: 14, a: 1596, b: 1690, light: "golden" }, // March 1958: Vanguard goes up
   { id: 15, a: 1690, b: 1732, light: "space", sunAz: 115, sunEl: 25 }, // much higher, almost no air
   { id: 16, a: 1732, b: 1804, light: "day" }, // Khrushchev: the grapefruit satellite
-  { id: 17, a: 1804, b: TOTAL, light: "space", sunAz: 20, sunEl: 4, sun: true }, // still up there, sunrise
+  { id: 17, a: 1804, b: TOTAL, light: "space", sunAz: 35, sunEl: 14, sun: true }, // still up there, sunrise
 ];
 /** crossfades (frames) at place / time changes; a white 4-frame flash after the hook */
 export const XFADE: Record<number, number> = { 3: 8, 4: 8, 6: 8, 10: 8, 11: 8, 14: 10, 16: 8, 17: 10 };
@@ -77,16 +85,16 @@ export const rocketAt = (id: number, t: number): RocketState => {
   if (id === 6) return { y: 0, tilt: 0, flame: 0, burnt: 0, show: true, boom: 0 };
   if (id === 7) {
     const up = 1.2 * smooth((f - 684) / 13) - 1.2 * smooth((f - 709) / 26);
-    return { y: up, tilt: 1.25 * smooth((f - 748) / 22) ** 1.6, flame: smooth((f - 664) / 5) * (1 - smooth((f - 742) / 6)), burnt: smooth((f - 746) / 8), show: true, boom: f >= 745 ? (f - 745) / FPS : 0 };
+    return { y: up, tilt: 1.45 * smooth((f - 748) / 22) ** 1.6, flame: smooth((f - 664) / 5) * (1 - smooth((f - 742) / 6)), burnt: smooth((f - 746) / 8), show: true, boom: f >= 745 ? (f - 745) / FPS : 0 };
   }
-  if (id === 8 || id === 9) return { y: -0.4, tilt: 1.25, flame: 0, burnt: 1, show: true, boom: 0 };
+  if (id === 8 || id === 9) return { y: -1.0, tilt: 1.45, flame: 0, burnt: 1, show: true, boom: 0 };
   if (id === 14) { const u = Math.max(0, t - 1627 / FPS); return { y: 0.5 * 5.5 * u * u, tilt: 0, flame: smooth((f - 1612) / 8), burnt: 0, show: true, boom: 0 }; }
   return { y: 0, tilt: 0, flame: 0, burnt: 0, show: id !== 16, boom: 0 };
 };
 /** the little satellite thrown clear in shot 8: arc from the fireball into the bushes, landing at f 850 */
 export const flungAt = (t: number): V3 => {
   const u = clamp01((t * FPS - 778) / 72);
-  const a: V3 = [0.8, 14, 0.2], b: V3 = [BUSH[0] - 0.3, 0.32, BUSH[2] + 0.4];
+  const a: V3 = [0.8, 14, 0.2], b: V3 = LAND;
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 9 * Math.sin(Math.PI * u) * (1 - 0.3 * u), a[2] + (b[2] - a[2]) * u];
 };
 /** a point on a circular orbit around EARTH_C in the x-y plane (theta 0 = top), and its forward tangent */
@@ -152,6 +160,8 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
   if (punch > rate) for (let i = 0; i < Math.min(x, n); i++) s += (punch - rate) * Math.max(0, Math.min(1, (i + 0.5) / 8, (n - i - 0.5) / 8));
   return Math.exp(-s);
 };
+/** a locked-off camera that zooms in (fov x k) instead of travelling: keeps foreground people in front of the lens */
+const zoom = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot => ({ pos, look, ...rest, fov: (rest.fov ?? 40) * k });
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 /** camera in a satellite's local frame: fwd along the orbit, up = radial, side = +z */
@@ -162,23 +172,23 @@ const local = (r: number, th: number, off: V3, lookOff: V3, k: number, rest: Par
 };
 
 const RT = PAD_Y + ROCKET_H;
-const S1a = (f: number) => dolly([PRESS[0] - 1.2, 2.5, PRESS[2] + 3.6], [0.5, 7.5, 0], pushK(f, 0, 0.0018), { fov: 40, roll: -0.03 });
+const S1a = (f: number) => zoom(PCAM, [0.5, 7, 0], pushK(f, 0, 0.0012), { fov: 40, roll: -0.03 });
 const S1b = (f: number) => dolly([7.5, 1.4, -7], [0, 1.9, 0], pushK(f, 126, 0.002, 0.004, 30), { fov: 44, roll: 0.035 });
 const S2a = (f: number) => local(SPUT_R, sputTh(2, T(f)), [-3.8, 1.1, 4.4], [0, -0.2, 0], pushK(f, 160, 0.002), { fov: 42 });
 const S2b = (f: number) => local(SPUT_R, sputTh(2, T(f)), [1.8, 0.6, 2.8], [0, 0, 0], pushK(f, 284, 0.003, 0.006, 25), { fov: 38, roll: 0.04 });
 const S3a = (f: number) => dolly([YARD[0] + 3.4, 1.25, YARD[2] - 5.2], [YARD[0] + 0.2, 1.6, YARD[2] + 0.6], pushK(f, 305, 0.0022), { fov: 44 });
-const S3b = (f: number) => dolly([YARD[0] + 1.6, 1.05, YARD[2] - 2.4], [YARD[0] - 2, 9, YARD[2] + 20], pushK(f, 352, 0.002), { fov: 46, roll: -0.03 });
-const S4a = (f: number) => dolly([SOV[0] + 34, 3.5, SOV[2] - 44], [SOV[0], 14, SOV[2]], pushK(f, 390, 0.0018), { fov: 42 });
+const S3b = (f: number) => dolly([YARD[0] + 0.6, 0.5, YARD[2] - 2.6], [YARD[0] - 3, 10, YARD[2] + 20], pushK(f, 352, 0.002), { fov: 50, roll: -0.03 });
+const S4a = (f: number) => dolly([SOV[0] + 34, 2.0, SOV[2] - 44], [SOV[0], 14, SOV[2]], pushK(f, 390, 0.0012), { fov: 42 });
 const S4b = (f: number) => { const y = sovRise(T(f)); return dolly([SOV[0] + 30, 6 + y * 0.4, SOV[2] - 40], [SOV[0], 14 + y * 0.8, SOV[2]], pushK(f, 429, 0.0015), { fov: 44, roll: 0.03 }); };
-const S5a = (f: number) => local(SPUT_R, sputTh(5, T(f)), [0.2, 0.35, 2.7], [0, 0.35, 0], pushK(f, 461, 0.003, 0.006, 25), { fov: 36 });
+const S5a = (f: number) => local(SPUT_R, sputTh(5, T(f)), [0.2, 0.6, 2.9], [0, 0.55, 0.9], pushK(f, 461, 0.003, 0.006, 25), { fov: 36 });
 const S6a = (f: number) => dolly([16, 3.2, 20], [-1, 5.5, 2], pushK(f, 496, 0.0018), { fov: 44 });
 const S6b = (f: number) => dolly([4.2, 0.9, -4.6], [0, 12, 0], pushK(f, 549, 0.0016), { fov: 52, roll: 0.05 });
 const S6c = (f: number) => dolly([TABLE[0] + 0.5, 1.3, TABLE[2] - 1.0], [TABLE[0] + 0.03, 1.04, TABLE[2]], pushK(f, 600, 0.003, 0.006, 25), { fov: 38, roll: -0.03 });
-const S7a = (f: number) => dolly([PRESS[0] - 2.6, 2.1, PRESS[2] - 5.5], [0.4, 7, 0], pushK(f, 625, 0.0018), { fov: 38 });
+const S7a = (f: number) => zoom(PCAM, [0.4, 7, 0], pushK(f, 625, 0.0015), { fov: 38 });
 const S7b = (f: number) => dolly([6.2, 1.2, -6.2], [0, 2.2, 0], pushK(f, 656, 0.0022, 0.004, 30), { fov: 46, roll: 0.03 });
-const S7c = (f: number) => dolly([PRESS[0] + 2, 3.2, PRESS[2] + 4], [0, 7, 0], pushK(f, 740, 0.0015), { fov: 46 });
+const S7c = (f: number) => zoom(PCAM, [0.3, 6.5, 0], pushK(f, 740, 0.0012), { fov: 50 });
 const S8a = (f: number) => { const p = flungAt(T(f)); return { pos: [PRESS[0] - 6, 3.0, PRESS[2] - 12] as V3, look: [p[0] * 0.6 + 2, 2 + p[1] * 0.7, p[2] * 0.6] as V3, fov: 46 }; };
-const S8b = (f: number) => dolly([BUSH[0] + 1.6, 0.7, BUSH[2] - 2.1], [BUSH[0] - 0.3, 0.4, BUSH[2] + 0.4], pushK(f, 845, 0.003, 0.006, 25), { fov: 38, roll: 0.035 });
+const S8b = (f: number) => dolly([LAND[0] + 0.85, 0.62, LAND[2] - 1.3], [LAND[0], 0.24, LAND[2] + 0.15], pushK(f, 845, 0.003, 0.006, 25), { fov: 38, roll: 0.035 });
 const S9a = (f: number) => dolly([9, 2.2, -12], [0, 2.2, 0], pushK(f, 906, 0.0022), { fov: 44 });
 const S10a = (f: number) => dolly([UN[0] + 2, 6.5, UN[2] - 16], [UN[0], 2.2, UN[2] + 4], pushK(f, 1001, 0.002), { fov: 46 });
 const S10b = (f: number) => dolly([UN[0] - 1.2, 1.55, UN[2] - 2.0], [UN[0] + 0.9, 1.35, UN[2] + 1.0], pushK(f, 1038, 0.0025), { fov: 40 });
@@ -190,12 +200,12 @@ const S11c = (f: number) => dolly([MINI[0] - 3.2, MINI[1] + 8.4, MINI[2] + 4.8],
 const S12a = (f: number) => dolly([MINI[0] - 2, MINI[1] + 4, MINI[2] + 48], MW, pushK(f, 1451, 0.0015), { fov: 40 });
 const S13a = (f: number) => local(LOW_R, sputTh(13, T(f)), [-4.2, 1.5, 5.4], [0.4, -0.3, 0], pushK(f, 1497, 0.0022), { fov: 44 });
 const S13b = (f: number) => local(LOW_R, sputTh(13, T(f)), [-10, 4, 14], [1.5, -1.5, 0], pushK(f, 1560, 0.0015), { fov: 46 });
-const S14a = (f: number) => { const y = rocketAt(14, T(f)).y; return dolly([PRESS[0] - 2, 2.2, PRESS[2] - 6], [0.4, 9 + y * 0.9, 0], pushK(f, 1592, 0.0016), { fov: 42 }); };
+const S14a = (f: number) => { const y = rocketAt(14, T(f)).y; return zoom(PCAM, [0.4, 8 + y * 0.9, 0], pushK(f, 1592, 0.0016), { fov: 42 }); };
 const S15a = (f: number) => local(VAN_R, vanTh(15, T(f)), [-4.6, 3.2, 7.5], [0, -1.6, 0], pushK(f, 1690, 0.0025), { fov: 46 });
-const S16a = (f: number) => dolly([PODIUM[0] + 1.4, 1.75, PODIUM[2] - 3.6], [PODIUM[0], 1.75, PODIUM[2]], pushK(f, 1728, 0.0025, 0.006, 30), { fov: 38, roll: 0.03 });
-const S17a = (f: number) => local(VAN_R, vanTh(17, T(f)), [-1.0, 0.45, 2.6], [0, 0, 0], pushK(f, 1800, 0.002), { fov: 40 });
-const S17b = (f: number) => local(VAN_R, vanTh(17, T(f)), [-2.6, 1.0, 5.2], [0.2, -0.3, 0], pushK(f, 1844, 0.0025, 0.005, 30), { fov: 40, roll: -0.03 });
-const S17c = (f: number) => local(VAN_R, vanTh(17, T(f)), [-60, 130, 380], [0, -260, 0], 1, { fov: 50 });
+const S16a = (f: number) => dolly([PODIUM[0] + 0.9, 1.55, PODIUM[2] - 2.4], [PODIUM[0] - 0.1, 1.55, PODIUM[2] + 1.25], pushK(f, 1728, 0.0025, 0.006, 30), { fov: 38, roll: 0.03 });
+const S17a = (f: number) => local(VAN_R, vanTh(17, T(f)), [-1.0, 1.1, 2.3], [0, -0.35, 0], pushK(f, 1800, 0.002), { fov: 40 });
+const S17b = (f: number) => local(VAN_R, vanTh(17, T(f)), [-2.6, 2.4, 4.8], [0.2, -0.8, 0], pushK(f, 1844, 0.0025, 0.005, 30), { fov: 40, roll: -0.03 });
+const S17c = (f: number) => local(VAN_R, vanTh(17, T(f)), [-60, 130, 380], [0, -120, 0], 1, { fov: 50 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: 126, cut: true, s: S1b }],
@@ -258,7 +268,7 @@ export const DOF: Dof[] = [
   { f: 740, cInf: 0 }, // fireball wide
   { f: 776, cInf: 0 },
   { f: 845, cInf: 14 }, // the ball in the bushes
-  { f: 906, cInf: 9 }, // newspapers over the wreck
+  { f: 906, cInf: 9, focus: (f) => { const c = camAt(9, f), d = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], n = Math.hypot(...d); return [c.pos[0] + d[0] / n * 3.2, c.pos[1] + d[1] / n * 3.2, c.pos[2] + d[2] / n * 3.2]; } }, // newspapers over the wreck
   { f: 1005, cInf: 0 }, // UN wide
   { f: 1038, cInf: 11 },
   { f: 1120, cInf: 13 },
