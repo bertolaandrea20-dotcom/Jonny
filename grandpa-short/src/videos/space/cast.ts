@@ -352,7 +352,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 5: {
       const sq = catSquash(f);
       kitty(out, cam, { squash: q(sq, 8), mood: f >= 500 ? "offended" : "calm", lid: lidC(t) }, CAT, 0.55, sq < 0.5);
-      if (f >= 494 && f < 506) puff(out, t, 494, [CAT[0], 0.2, CAT[2] - 0.1], 0.6, 0.4);
+      if (f >= 494 && f < 506) puff(out, t, 494, [CAT[0], 0.04, CAT[2] - 0.15], 0.45, 0.35);
       const gpp: V3 = [CAT[0] + 0.5, 0, CAT[2] + 0.9];
       stand(out, cam, gp({ casts: 1, bandage: true }), gpp, { mode: "stand", expr: cue(t, [[470, "dazed"], [548, "pained"]]), blink: lid(1), facing: 1, headTilt: 0.08 });
       stars(out, t, [gpp[0], 1.85, gpp[2]]);
@@ -368,11 +368,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         facing: (i % 3 - 1) as -1 | 0 | 1, wave: !shock && i % 2 ? q(0.5 + 0.4 * Math.sin(t * 6 + i), 10) : undefined, prop: i === 3 ? "cake" : null,
       }));
       stand(out, cam, { i: 120, o: { ...KID, jacket: "#e2453c", hat: "party", cap: "#f2c443" }, okey: "bday" }, BDAY, { mode: "stand", expr: shock ? "shock" : "laugh", blink: lid(120) }, 0.8);
-      if (f >= 657) { const u = q(Math.min(0.99, since(t, 657) / 1.2), 24); out.fx.push({ key: `splash${u}`, cw: 800, ch: 800, draw: (pp) => fxSplash(pp, u), x: POOL[0] - 1, y: 0.5, z: POOL[2], w: 3.6, h: 3.6 }); }
+      if (f >= 657) { const u = q(Math.min(0.99, since(t, 657) / 1.2), 24); out.fx.push({ key: `splash${u}`, cw: 800, ch: 800, draw: (pp) => fxSplash(pp, u), x: POOL[0] + 0.2, y: 0.9, z: POOL[2], w: 4.4, h: 4.4 }); }
       if (f >= 662) { // Grandpa bobs up wearing a party hat
         const up = smooth(since(t, 672) / 0.4);
-        if (up > 0) stand(out, cam, gp({ casts: 1, bandage: true, party: true }), [POOL[0] - 0.9, -1.25 + 0.15 * up, POOL[2] + 0.2], { mode: "stand", expr: cue(t, [[662, "dazed"], [713, "nervous"]]), blink: lid(1), wave: on(t, 713) ? q(0.6 + 0.3 * Math.sin(t * 9), 10) : undefined }, 1, false);
-        for (let i = 0; i < 9; i++) bubbles(out, t + i, [POOL[0] - 1.6 + i * 0.3, -0.12, POOL[2] - 0.6 + 0.4 * hh(i, 1)], 1, 0.1, 0.25, 0.08);
+        if (up > 0) stand(out, cam, gp({ casts: 1, bandage: true, party: true }), [POOL[0] + 0.2, -1.25 + 0.15 * up, POOL[2] + 0.2], { mode: "stand", expr: cue(t, [[662, "dazed"], [713, "nervous"]]), blink: lid(1), wave: on(t, 713) ? q(0.6 + 0.3 * Math.sin(t * 9), 10) : undefined }, 1, false);
+        for (let i = 0; i < 9; i++) bubbles(out, t + i, [POOL[0] - 0.5 + i * 0.3, -0.12, POOL[2] - 0.6 + 0.4 * hh(i, 1)], 1, 0.1, 0.25, 0.08);
       }
       break;
     }

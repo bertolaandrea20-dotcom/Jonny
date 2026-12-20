@@ -439,7 +439,7 @@ ev(meow(r, 520, 0.45, True), F(502), 0.5, what="offended mrrow")
 ev(G.oof(r, "oof"), F(549), 0.7, what="Grandpa groans")
 # 6: attempt two, the pool party
 ev(G.rattle(F(605 - 584), r, 60), F(584), 0.6)
-ev(fizz(F(652 - 590), r), F(590), 0.8, what="fizz blast over the fence")
+ev(fizz(F(655 - 600), r), F(600), 0.8, what="fizz blast over the fence")
 ev(G.whoosh(1.0, r, 0.6, 400, 3000), F(630), 0.5)
 ev(laugh(r, 170, 5), F(645), 0.5, 0.3, what="party laughter")
 ev(G.splash_big(r), F(659), 1.0, what="SPLASH into the pool")
