@@ -9,7 +9,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, GEOS } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef, rocketAt, flungAt, orbit, orbitFwd, sputTh, vanTh, burnAt, BURN_F, ballAt, sovRise, SPUT_R, LOW_R, VAN_R, PAD_Y, STAND, TABLE, YARD, V3 } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, pileAt, towerAt, clockAt, wheelAt, limoAt, TALLY } from "./story";
 import { buildSets, Sets } from "./sets";
 
 export type Kit = Record<string, never>;
@@ -130,7 +130,7 @@ export class World {
     const wg = new THREE.PlaneGeometry(1900, 1900); wg.rotateX(-Math.PI / 2);
     const wm = new THREE.Mesh(wg, waterM);
     wm.receiveShadow = true;
-    R.add(wm); this.water = wm;
+    wm.position.y = -7.2; R.add(wm); this.water = wm;
 
   }
 
@@ -194,7 +194,7 @@ export class World {
     const starry = s.light === "night" || s.light === "space";
     this.stars.visible = starry; this.stars.position.copy(cam.position);
     (this.stars.material as THREE.PointsMaterial).opacity = s.light === "night" ? 0.55 : 1;
-    this.water.visible = s.light !== "space";
+    this.water.visible = Math.abs(camAt(id, s.a).pos[0]) < 1000;
     this.sunDisc.visible = this.sunHalo.visible = showSun;
     if (showSun) {
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
@@ -260,49 +260,25 @@ export class World {
     return focus;
   }
 
-  /** the story-driven scenery: Vanguard on its pad, the R-7, satellites on their orbits, the mini-planet balls */
-  private pose(id: number, t: number, f: number) {
-    const S = this.S, rs = rocketAt(id, t);
-    // Vanguard (pivots on its base, falls toward +x, scorches when it blows up)
-    S.rocket.visible = rs.show;
-    S.rocket.position.set(0, PAD_Y + STAND + rs.y, 0);
-    S.rocket.rotation.set(0, 0, -rs.tilt);
-    for (const m of S.rocketMats) m.color.copy(m.userData.base as THREE.Color).lerp(BURNT, 0.82 * rs.burnt);
-    S.r7.position.y = 0.8 + (id === 4 ? sovRise(t) : 0);
-    // satellites: local frame x = along the orbit, y = radial up, z = +z
-    const place = (o: THREE.Object3D, r: number, th: number, spin = 0) => {
-      const p = orbit(r, th), fw = orbitFwd(th), up = new THREE.Vector3(Math.sin(th), Math.cos(th), 0);
-      const x = new THREE.Vector3(...fw), z = new THREE.Vector3().crossVectors(x, up);
-      o.position.set(...p);
-      o.quaternion.setFromRotationMatrix(this.m4.makeBasis(x, up, z));
-      if (spin) o.rotateX(spin);
-      o.visible = true;
-    };
-    S.sput.visible = S.sput2.visible = S.van.visible = false;
-    if (id === 2) place(S.sput, SPUT_R, sputTh(2, t), 0.25 * t);
-    if (id === 13) { place(S.sput, LOW_R, sputTh(13, t), 0.25 * t); S.sput.visible = f < BURN_F; }
-    if (id === 5) place(S.sput2, SPUT_R, sputTh(5, t));
-    if (id === 15) place(S.van, VAN_R, vanTh(15, t), 0.4 * t);
-    if (id === 17) place(S.van, VAN_R, vanTh(17, t), 0.4 * t);
-    const g = id === 13 ? burnAt(t) : 0;
-    S.sput.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshPhongMaterial | undefined; if (m?.emissive) m.emissive.setRGB(3.2 * g, 1.1 * g * g, 0.15 * g); });
-    // the little satellite: on the table (shot 6), flung into the bushes (8-9)
-    S.spare.visible = id === 6 || id === 8 || id === 9;
-    if (id === 6) { S.spare.position.set(TABLE[0] - 0.1, 0.94 + 0.09, TABLE[2] + 0.02); S.spare.scale.setScalar(1); S.spare.rotation.set(0.3, 0.6, 0); }
-    else if (id === 8 || id === 9) { const p = flungAt(t); S.spare.position.set(...(p as V3)); S.spare.rotation.set(2.1 * Math.min(t, 850 / FPS), 3.3 * Math.min(t, 850 / FPS), 0); S.spare.scale.setScalar(f < 845 ? 3 : 1.4); }
-    // Sputnik seen from the yard: a bright dot sliding across the stars
-    S.yardDot.visible = id === 3;
-    if (id === 3) { const u = (f - 309) / 85; S.yardDot.position.set(YARD[0] + 6 - 24 * u, 26 + 2 * u, YARD[2] + 56); S.yardDot.scale.setScalar(0.42 * (1 + 0.25 * Math.sin(f * 1.7))); }
-    // the mini planet: balls, and its air shell for shot 12
-    const bs = ballAt(id, t);
-    S.balls.forEach((m, i) => { const b = bs[i]; m.visible = !!b && b.show; if (b) m.position.set(...b.p); });
-    const gl = Math.max(0, ...bs.map((b) => b.glow));
-    S.ballMat.emissive.setRGB(2.6 * gl, 0.9 * gl, 0.1 * gl);
-    S.miniAir.visible = id === 12;
-    S.earthAir.visible = true;
+  /** the story-driven scenery: ballot pile, paper tower, clock hands, the wheel, the limousine, banner, night lamps */
+  private pose(id: number, _t: number, f: number) {
+    const S = this.S, night = SHOTS[id - 1].light === "night";
+    const k = id === 4 ? pileAt(f) : 0;
+    S.pile.visible = k > 0.01;
+    S.pile.scale.set(0.3 + 1.9 * k, 0.05 + 1.5 * k, 0.3 + 1.4 * k); S.pile.position.set(TALLY[0] + 0.2 * k, 0.8 - 0.3 * k, TALLY[2] + 0.3 * k);
+    const tw = id === 7 ? towerAt(f) : id === 6 && f >= 537 ? 0.35 : 0;
+    S.tower.visible = tw > 0.01; S.tower.scale.set(1, 0.02 + 1.6 * tw, 1);
+    S.hands.rotation.z = clockAt(f);
+    S.cups.visible = id === 6 && f >= 489;
+    S.wheel.visible = id === 13 && f >= 982;
+    const sp = S.wheel.getObjectByName("spin"); if (sp) sp.rotation.z = -wheelAt(f);
+    S.banner.visible = id >= 14 && id <= 18;
+    const lp = limoAt(f); S.limo.visible = id === 20; S.limo.position.set(...lp);
+    S.headlights.color.setRGB(night ? 4 : 1.2, night ? 3.8 : 1.15, night ? 3 : 0.9);
+    for (const w of S.windows) w.color.setRGB(night ? 0.12 : 1.6, night ? 0.16 : 1.8, night ? 0.35 : 2.1);
+    S.lampShade.color.setRGB(night ? 3.2 : 1.0, night ? 2.5 : 0.85, night ? 1.2 : 0.5);
   }
 }
-const BURNT = new THREE.Color("#2e2724");
 
 const WATER_DECL = `#include <common>
 varying vec3 vWP;

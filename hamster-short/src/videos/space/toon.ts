@@ -17,7 +17,7 @@ export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
-  build?: Build; beard?: string; plume?: string;
+  build?: Build; beard?: string; plume?: string; shades?: boolean; beardLen?: number;
 };
 type P2 = [number, number];
 
@@ -680,6 +680,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && !["hair", "bonnet", "cap", "wreath", "crown", "dixie"].includes(o.hat);
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (o.beard && o.beardLen) { const bl = o.beardLen * H.b; p.poly([[300 - 0.62 * H.a, hc + 0.45 * H.b], [300 + 0.62 * H.a, hc + 0.45 * H.b], [300 + 0.3 * H.a, hc + 0.9 * H.b + bl * 0.6], [300, hc + 0.9 * H.b + bl], [300 - 0.3 * H.a, hc + 0.9 * H.b + bl * 0.6]], o.beard, ow * 0.8); }
+  if (o.shades) { const fx = 300 + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc - 1 * u, 11 * u, 7.5 * u, "#16161c", 2.5 * u); p.stroke([[fx - 3 * u, hc - 3 * u], [fx + 3 * u, hc - 3 * u]], 2.5 * u); p.ell(fx - 16 * u, hc - 4 * u, 3 * u, 1.6 * u, "rgba(255,255,255,0.5)", 0); }
   p.rot = null;
 };
 

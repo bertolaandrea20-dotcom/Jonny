@@ -4,14 +4,13 @@
 // the sun, painted crescent in the drawing); standing ones get a soft multiply contact blob. Effects are unlit cards.
 // Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines their quads.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxBurst, fxStars, fxShadow, fxContact, Outfit, Expr, FrontOpts, SideOpts } from "./toon";
+import { Pen, bodyFront, bodySide, fxBurst, fxShadow, fxContact, Outfit, Expr, FrontOpts, SideOpts } from "./toon";
 import {
-  FPS, SHOTS, V3, smooth, clamp01, PAD_Y, STAND, pressSpot, LAND, PRESS, BUSH, TABLE, SOV, PODIUM, YARD, UN, MINI, KID_MINI, SPUT_R, LOW_R, VAN_R, BURN_F,
-  rocketAt, flungAt, orbit, orbitFwd, sputTh, vanTh, burnAt, sovRise, ballAt,
+  FPS, SHOTS, V3, smooth, clamp01, BIS, POLL, TALLY, COUPLE, SOAP, BIN, ROAD, GORGE_Z, GORGE_W, CH, BIS_CH, DESK, BIS_DESK, POD_R, BIS_STU, WHEEL, HALL_Z,
 } from "./story";
 import {
-  reporter, cameraman, engineer, sailor, DAD, KID_PJ, SOV_ENG, SOV_DIP, US_DIP, PREMIER, THROWER,
-  fxDog, fxGrapefruit, fxFolder, fxBeep, fxFlame, fxSmoke, fxFireball, fxPaper, fxStreak, fxSweat, fxTwitch,
+  folk, BOY, clerk, councillor, RIVAL, critic, MIB, WORKER, biscuit, Ham,
+  fxZzz, fxBallot, fxPencil, fxCoin, fxSeed, fxConfetti, fxFly, fxJackhammer, fxTumbleweed, fxCobweb, fxRing, fxSweat, fxShout,
 } from "./folk";
 import { LIGHTS } from "./lights";
 import { NOINK } from "./ink";
@@ -242,67 +241,71 @@ const prop = (out: Stage, key: string, draw: (p: Pen) => void, p: V3, scale = 1)
   out.places.push({ key, geo: "prop", x: p[0], y: p[1], z: p[2], scale, draw, size: [400, 400, 1] });
 
 // ---- effect helpers ----
-/** rocket exhaust under a nozzle at (x, y, z): the card's nozzle sits at its top centre */
-const flame = (out: Stage, x: number, y: number, z: number, w: number, h: number, k: number, t: number) => {
-  if (k <= 0.02) return;
-  const ph = q((t * 7) % 1, 6), kk = q(k, 10);
-  out.fx.push({ key: `flame${ph}|${kk}`, cw: 400, ch: 900, draw: (p) => fxFlame(p, ph * 6.28, kk), x, y: y - h * 0.48, z, w, h });
-};
-/** a growing, fading smoke cluster born at time t0 (s), drifting by (vx, vy, vz) m/s */
-const puff = (out: Stage, seed: number, t: number, t0: number, life: number, p: V3, v: V3, size: number, col = "#eeeae4") => {
-  const u = (t - t0) / life;
-  if (u < 0 || u >= 1) return;
-  const uq = q(u, 24), d = t - t0, g = 0.55 + 0.9 * Math.sqrt(u);
-  out.fx.push({ key: `smoke${seed % 5}|${uq}|${col}`, cw: 600, ch: 600, draw: (pp) => fxSmoke(pp, seed % 5, uq, col), x: p[0] + v[0] * d, y: p[1] + v[1] * d, z: p[2] + v[2] * d, w: size * g, h: size * g, soft: true });
-};
-/** liftoff smoke rolling out both ways along the pad from time t0, a puff every `every` s */
-const padSmoke = (out: Stage, t: number, t0: number, base: V3, spread: number, size: number, n = 14, every = 0.12) => {
-  for (let i = 0; i < n; i++) {
-    const s = i % 2 ? 1 : -1, b = t0 + i * every;
-    puff(out, i, t, b, 2.6, [base[0] + s * 1.8, base[1] + 0.5, base[2] + (i % 3 - 1) * 0.8], [s * spread * (0.7 + 0.3 * ((i * 7) % 3)), 0.6 + 0.2 * (i % 3), (i % 3 - 1) * 0.6], size);
-  }
-};
-const beep = (out: Stage, key: string, t: number, p: V3, w: number, rate = 1.1) => {
-  const u = q((t * rate) % 1, 24);
-  out.fx.push({ key: `beep${key}|${u}`, cw: 500, ch: 300, draw: (pp) => fxBeep(pp, u), x: p[0], y: p[1], z: p[2], w, h: w * 0.6 });
-};
+/** a growing, fading cartoon puff is not needed here; burst = a quick star flash */
 const burst = (out: Stage, t: number, f0: number, p: V3, size: number, col = "#ffe38a", dur = 0.5) => {
   const u = since(t, f0) / dur;
   if (u < 0 || u >= 1) return;
   const uq = q(u, 30);
   out.fx.push({ key: `burst${col}|${uq}`, cw: 500, ch: 500, draw: (pp) => fxBurst(pp, uq, col, 12, 60, 240), x: p[0], y: p[1], z: p[2], w: size, h: size });
 };
-const local3 = (r: number, th: number, o: V3): V3 => {
-  const p = orbit(r, th), fw = orbitFwd(th), up: V3 = [Math.sin(th), Math.cos(th), 0];
-  return [p[0] + fw[0] * o[0] + up[0] * o[1], p[1] + fw[1] * o[0] + up[1] * o[1], p[2] + o[2]];
+const zzz = (out: Stage, key: string, t: number, p: V3, size: number, rate = 0.45) => {
+  const u = q((t * rate + hh(key.length, 3)) % 1, 30);
+  out.fx.push({ key: `zzz|${u}`, cw: 300, ch: 400, draw: (pp) => fxZzz(pp, u), x: p[0], y: p[1], z: p[2], w: size * 0.75, h: size });
+};
+const CONF = ["#e2453c", "#f2b632", "#3f8fd2", "#5aa83c", "#f4f1ea", "#c25a7a"];
+/** confetti falling in a box around c (half sizes hx, hz), from height top */
+const confetti = (out: Stage, t: number, c: V3, hx: number, hz: number, top: number, n: number, size = 0.12, kind: "conf" | "seed" = "conf") => {
+  for (let i = 0; i < n; i++) {
+    const sp = 0.7 + 0.6 * hh(i, 1), y = top - ((t * sp * 1.6 + hh(i, 2) * top) % top);
+    const x = c[0] + (hh(i, 3) - 0.5) * 2 * hx + 0.3 * Math.sin(t * 2 + i), z = c[2] + (hh(i, 4) - 0.5) * 2 * hz;
+    const rot = t * (2 + 3 * hh(i, 5)) * (i % 2 ? 1 : -1);
+    if (kind === "seed") out.fx.push({ key: "seed", cw: 120, ch: 200, draw: fxSeed, x, y: c[1] + y, z, w: size * 0.6, h: size, rot });
+    else { const col = CONF[i % CONF.length]; out.fx.push({ key: `conf${col}`, cw: 120, ch: 80, draw: (pp) => fxConfetti(pp, col), x, y: c[1] + y, z, w: size, h: size * 0.66, rot }); }
+  }
 };
 
-/** a four-point twinkle star, 500 x 500 */
-const twinkle = (p: Pen, u: number) => {
-  const pts: [number, number][] = [];
-  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 + u * 0.4, r = i % 2 ? 34 : 200 + 30 * Math.sin(u * 9); pts.push([250 + Math.cos(a) * r, 250 + Math.sin(a) * r]); }
-  p.poly(pts, "#fff6d0", 10);
-  p.ell(250, 250, 40, 40, "#ffffff", 0);
+// ---- Biscuit ----
+/** Biscuit as a lit card: the 400 x 400 prop card, resolution by distance */
+const ham = (out: Stage, cam: CamInfo, o: Ham, p: V3, scale = 0.6, shadow = true) => {
+  const d = cam.pos.distanceTo(tmp.set(p[0], p[1] + 0.2, p[2])) / scale;
+  const k = d < 1.4 ? 4 : d < 3 ? 2.5 : d < 7 ? 1.2 : 0.6;
+  out.places.push({ key: `ham|${fkey(o)}`, geo: "prop", x: p[0], y: p[1], z: p[2], scale, draw: (pp) => biscuit(pp, o), size: [400 * k, 400 * k, k] });
+  if (shadow) blob(out, p[0], p[1] + 0.005, p[2], scale * 0.55);
+};
+const lidH = (t: number, i = 99) => lidAt(t, i) >= 1 ? 1 : lidAt(t, i) >= 0.5 ? 0.5 : 0;
+
+// ---- crowds ----
+type Spot = { p: V3; i: number };
+const SQUARE: Spot[] = (() => {
+  const out: Spot[] = [];
+  for (let i = 0; i < 40; i++) {
+    const row = Math.floor(i / 8), col = i % 8;
+    out.push({ i, p: [-8.4 + col * 2.4 + (row % 2) * 1.1 + (hh(i, 1) - 0.5) * 0.8, 0, 2 + row * 2.6 + (hh(i, 2) - 0.5) * 0.9] });
+  }
+  return out;
+})();
+const cheer = (out: Stage, cam: CamInfo, t: number, spots: Spot[], lively = 1) => {
+  for (const { p, i } of spots) {
+    const up = hh(i, 7) < 0.55 * lively;
+    stand(out, cam, { i: 300 + i, o: folk(i), okey: `f${i % 24}` }, p, {
+      mode: "stand", expr: (["laugh", "grin", "smile", "laugh"] as Expr[])[i % 4], blink: lidAt(t, 300 + i), facing: (i % 3 - 1) as -1 | 0 | 1,
+      wave: up ? q(0.55 + 0.35 * Math.sin(t * 7 + i), 10) : undefined, headTilt: up ? -0.12 : 0,
+    }, i % 5 === 3 ? 0.72 : 1);
+  }
 };
 
 // ---- the people ----
-/** the press deck, staged on the press camera's ray: a cameraman in profile at his tripod camera (screen left), a reporter
- *  and a second cameraman (screen right, further back) watching the rocket */
-const press = (out: Stage, cam: CamInfo, t: number, exprs: [number, Expr][][]) => {
-  const side = (who: Who, p: V3, mirror: boolean, expr: Expr) => {
-    const so: SideOpts = { mode: "stand", expr, blink: lidAt(t, who.i) };
-    out.places.push(person(cam, who, p[0], p[1], p[2], { side: true, mirror }, {}, so));
-    blob(out, p[0], p[1], p[2]);
-  };
-  side({ i: 10, o: cameraman(0), okey: "cm0" }, pressSpot(3.3, -0.58), false, cue(t, exprs[0]));
-  side({ i: 11, o: cameraman(1), okey: "cm1" }, pressSpot(8.6, 1.95), true, cue(t, exprs[1]));
-  stand(out, cam, { i: 20, o: reporter(0), okey: "rp0" }, pressSpot(3.2, 0.66), { mode: "stand", expr: cue(t, exprs[2]), blink: lidAt(t, 20), facing: -1 });
-};
-/** Vanguard's flame + liftoff smoke for the Cape shots */
-const vanguardFx = (out: Stage, id: number, t: number, smoke0: number) => {
-  const rs = rocketAt(id, t), ny = PAD_Y + STAND + rs.y - 0.6, h = Math.min(6, 2.0 + 0.35 * Math.max(0, rs.y));
-  flame(out, 0, ny, 0, 1.3 * (h / 2.0) ** 0.5, h, rs.flame * (0.55 + 0.45 * Math.min(1, rs.y / 2)), t);
-  if (smoke0 > 0) padSmoke(out, t, smoke0, [0, PAD_Y, 0], 3.2, 4.5);
+const COUNCIL: [number, number][] = [[-1, -3.2], [1, -3.2], [-1, -1.6], [1, -1.6], [-1, 0], [1, 0], [-1, 1.4], [1, 1.4]];
+const council = (out: Stage, cam: CamInfo, t: number, mode: "stand" | "sit", expr: (i: number) => Expr, old = 0, asleep = 0, clap = false) => {
+  COUNCIL.forEach(([sx, z], i) => {
+    const p: V3 = [CH[0] + sx * (mode === "sit" ? 1.55 : 1.45), 0, CH[2] + z];
+    const sleep = hh(i, 21) < asleep;
+    stand(out, cam, { i: 400 + i, o: councillor(i, old), okey: `c${i}${old}` }, p, {
+      mode, expr: sleep ? "relief" : expr(i), blink: sleep ? 1 : lidAt(t, 400 + i), facing: (sx > 0 ? -1 : 1) as -1 | 1,
+      wave: clap ? q(0.45 + 0.25 * Math.abs(Math.sin(t * 9 + i)), 10) : undefined, headTilt: sleep ? 0.2 * sx : 0,
+    }, 1, mode === "stand");
+    if (sleep) zzz(out, `c${i}`, t + i * 0.37, [p[0], 1.65, p[2]], 0.32);
+  });
 };
 
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
@@ -310,181 +313,186 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], f = t * FPS;
   LNAME = s.light;
   findSun(cam, SUN);
+  const chewing = (rate = 2.2) => q((t * rate) % 1, 8);
   switch (id) {
     case 1: {
-      press(out, cam, t, [[0, "neutral"], [0, "smile_closed"], [0, "grin"]].map((e, i) => [[0, e[1] as Expr], [148 + i, "shock"]]));
-      vanguardFx(out, 1, t, 129 / FPS);
+      cheer(out, cam, t, SQUARE, 1);
+      confetti(out, t, [0, 0, 7], 9, 6, 6, 50);
       break;
     }
     case 2: {
-      const p = orbit(SPUT_R, sputTh(2, t));
-      beep(out, "s", t, [p[0], p[1] + 0.1, p[2]], 3.4);
+      const wave = f < 122 ? q(0.6 + 0.35 * Math.sin(t * 8), 10) : 0;
+      const look = on(t, 130) ? -1 : 0;
+      ham(out, cam, { lid: lidH(t), mouth: f < 122 ? "smile" : "chew", chew: f < 122 ? 0 : chewing(), wave, look }, BIS);
+      if (f < 122) confetti(out, t, [BIS[0], BIS[1] - 1.5, BIS[2] - 4], 3, 2, 4, 14);
+      cheer(out, cam, t, SQUARE.filter((x) => x.p[2] < 6), 1);
       break;
     }
     case 3: {
-      const radio: V3 = [YARD[0] + 0.65, 1.02, YARD[2] + 0.82];
-      if (f >= 313) beep(out, "r", t, [radio[0], radio[1], radio[2] - 0.1], 1.0);
-      const up = on(t, 346);
-      stand(out, cam, { i: 30, o: DAD, okey: "dad" }, [YARD[0] - 0.9, 0, YARD[2] + 1.1], { mode: "stand", expr: cue(t, [[0, "smile_closed"], [346, "grin"], [374, "nervous"]]), blink: lidAt(t, 30), facing: 1,
-        headTilt: up ? -0.25 : 0, wave: up ? q(0.55, 20) : undefined });
-      stand(out, cam, { i: 31, o: KID_PJ, okey: "kidpj" }, [YARD[0] + 1.9, 0, YARD[2] + 0.5], { mode: "stand", expr: cue(t, [[0, "grin"], [346, "laugh"], [374, "shock"]]), blink: lidAt(t, 31), facing: -1 }, 0.72);
+      const kid: V3 = [POLL[0], 0, POLL[2] + 0.75];
+      stand(out, cam, { i: 500, o: BOY, okey: "boy" }, kid, { mode: "stand", expr: cue(t, [[0, "grin"], [175, "whistle"], [205, "smile_closed"], [237, "laugh"]]), blink: lidAt(t, 500), facing: 0, headTilt: f < 236 ? 0.12 : 0 }, 0.72, false);
+      const d = clamp01(0.25 + (f - 175) / 55);
+      out.fx.push({ key: `ballot|${q(d, 20)}`, cw: 500, ch: 340, draw: (pp) => fxBallot(pp, q(d, 20)), x: POLL[0], y: 1.058, z: POLL[2] - 0.02, w: 0.36, h: 0.245, flat: true, rot: Math.PI });
+      if (f < 236) {
+        const w = Math.sin(t * 20) * 0.02, pos: V3 = f >= 214 ? [POLL[0] + 0.05 + w, 1.13, POLL[2] + 0.02] : [POLL[0] + 0.14 + w, 1.2, POLL[2] - 0.05];
+        out.fx.push({ key: "pencil", cw: 120, ch: 500, draw: fxPencil, x: pos[0], y: pos[1], z: pos[2], w: f >= 214 ? 0.04 : 0.05, h: f >= 214 ? 0.16 : 0.2, rot: 0.5 + w * 4 });
+      }
+      for (let i = 0; i < 3; i++) stand(out, cam, { i: 510 + i, o: folk(10 + i), okey: `q${i}` }, [POLL[0] + 3.2 + i * 1.1, 0, POLL[2] + 2.4 + i * 0.7], { mode: "stand", expr: "neutral", blink: lidAt(t, 510 + i), facing: -1 });
       break;
     }
     case 4: {
-      const y = 0.8 + sovRise(t), lit = smooth((f - 426) / 5);
-      flame(out, SOV[0], y - 0.3, SOV[2], 7, 15, lit, t);
-      if (f >= 427) for (let i = 0; i < 16; i++) {
-        const sgn = i % 2 ? 1 : -1;
-        puff(out, i, t, 427 / FPS + i * 0.07, 2.4, [SOV[0] + sgn * 3, 2, SOV[2] + ((i % 3) - 1) * 3], [sgn * 9, 1.4, ((i % 3) - 1) * 3], 12, "#e9e4dc");
+      const sh = on(t, 271);
+      for (let i = 0; i < 2; i++) stand(out, cam, { i: 520 + i, o: clerk(i), okey: `cl${i}` }, [TALLY[0] - 0.5 + i * 1.1, 0, TALLY[2] + 0.85], {
+        mode: "stand", expr: sh ? (f > 300 ? (i ? "dazed" : "shock") : "shock") : "neutral", blink: lidAt(t, 520 + i), facing: i ? -1 : 1, wave: sh ? q(0.85, 10) : undefined }, 1, false);
+      // ballots erupting from the box, then raining
+      const box: V3 = [TALLY[0] - 0.52, 1.25, TALLY[2]];
+      for (let i = 0; i < 60; i++) {
+        const t0 = 271 / FPS + (i % 30) * 0.03 + Math.floor(i / 30) * 0.5, u = t - t0;
+        if (u < 0 || u > 1.6) continue;
+        const a = hh(i, 8) * 6.28, v = 2 + 2.5 * hh(i, 9), up = 5 + 3 * hh(i, 10);
+        const x = box[0] + Math.cos(a) * v * u, z = box[2] + Math.sin(a) * v * u * 0.6, y = box[1] + up * u - 4.9 * u * u;
+        if (y < 0.1) continue;
+        const d = q(0.8 + 0.2 * hh(i, 11), 5);
+        out.fx.push({ key: `ballot|${d}`, cw: 500, ch: 340, draw: (pp) => fxBallot(pp, d), x, y, z, w: 0.3, h: 0.2, rot: u * 9 * (i % 2 ? 1 : -1) });
       }
-      for (let i = 0; i < 3; i++)
-        stand(out, cam, { i: 40 + i, o: SOV_ENG, okey: "sov" }, [SOV[0] + 27.3 - 0.79 * (i - 1) * 1.2, 0.02, SOV[2] - 35.3 - 0.61 * (i - 1) * 1.2 + (i === 1 ? 1.0 : 0)], { mode: "stand", expr: cue(t, [[0, "stern"], [429 + i * 3, "laugh"]]), blink: lidAt(t, 40 + i),
-          wave: on(t, 432) ? q(0.5 + 0.5 * Math.sin(t * 9 + i), 20) : undefined, facing: -1 });
+      if (f >= 288) for (let i = 0; i < 30; i++) {
+        const y = 5 - ((t * 1.2 + hh(i, 12) * 5) % 5), x = TALLY[0] + (hh(i, 13) - 0.5) * 5, z = TALLY[2] + (hh(i, 14) - 0.5) * 3;
+        out.fx.push({ key: "ballot|1", cw: 500, ch: 340, draw: (pp) => fxBallot(pp, 1), x, y, z, w: 0.3, h: 0.2, rot: t * 3 + i });
+      }
+      burst(out, t, 271, [box[0], box[1] + 0.2, box[2] - 0.1], 1.2, "#ffffff", 0.4);
       break;
     }
     case 5: {
-      const th = sputTh(5, t), p = local3(SPUT_R, th, [0, 0.55, 0.98]);
-      const lid = lidAt(t, 50), wag = q(Math.sin(t * 9), 8);
-      out.fx.push({ key: `dog|${wag}|${lid}`, cw: 400, ch: 400, draw: (pp) => fxDog(pp, wag, lid), x: p[0], y: p[1], z: p[2], w: 0.85, h: 0.85 });
-      beep(out, "d", t, local3(SPUT_R, th, [0, 1.9, 0]), 1.6);
+      ham(out, cam, { lid: lidH(t), mouth: "smile", wave: on(t, 389) ? q(0.5 + 0.3 * Math.sin(t * 8), 10) : 0 }, [BIS_CH[0], 1.04, BIS_CH[2]]);
+      council(out, cam, t, "stand", (i) => (["grin", "laugh", "smile", "grin"] as Expr[])[i % 4], 0, 0, true);
+      burst(out, t, 360, [BIS_CH[0], 1.5, BIS_CH[2] - 0.2], 1.0);
+      confetti(out, t, [CH[0], 0, 1], 2, 3, 3, 26, 0.1);
       break;
     }
     case 6: {
-      vanguardFx(out, 6, t, 0);
-      // the Navy hurrying: sailors and engineers trotting toward the pad
-      for (let i = 0; i < 6; i++) {
-        const x = 9 + i * 1.6 - 2.6 * since(t, 500) * (1 + 0.1 * (i % 2)), z = 5 + (i % 3) * 1.4;
-        walkSide(out, cam, { i: 60 + i, o: i % 2 ? sailor(i) : engineer(i), okey: `${i % 2 ? "sl" : "en"}${i}` }, [x, 0, z], -1, (t * 2.2 + i * 0.3) % 1, (["grin", "stern", "nervous"] as Expr[])[i % 3], t);
+      ham(out, cam, { pose: "sleep" }, [BIS_CH[0], 1.04, BIS_CH[2]]);
+      zzz(out, "b", t, [BIS_CH[0] - 0.05, 1.55, BIS_CH[2] - 0.1], 0.42);
+      if (f < 489) {
+        council(out, cam, t, "sit", (i) => (["nervous", "neutral", "nervous", "stern"] as Expr[])[i % 4]);
+        stand(out, cam, { i: 450, o: councillor(5), okey: "pres" }, [CH[0] - 2.0, 0, CH[2] + 1.7], { mode: "stand", expr: cue(t, [[412, "grin"], [455, "nervous"]]), blink: lidAt(t, 450), facing: 1, wave: q(0.6 + 0.15 * Math.sin(t * 5), 10) });
+      } else if (f < 537) {
+        council(out, cam, t, "sit", (i) => (["neutral", "relief", "nervous", "neutral"] as Expr[])[i % 4], 0, 0.35);
+      } else {
+        council(out, cam, t, "sit", () => "relief", 1, 1.1);
+        for (const [x, y, z, r] of [[CH[0] - 0.75, 3.25, CH[2] + 4.4, 0], [CH[0] + 0.75, 3.25, CH[2] + 4.4, Math.PI / 2]] as const)
+          out.fx.push({ key: "cobweb", cw: 400, ch: 400, draw: fxCobweb, x, y, z, w: 0.6, h: 0.6, rot: r + Math.PI });
       }
-      // the table: an engineer, the little satellite and a grapefruit beside it
-      stand(out, cam, { i: 66, o: engineer(1), okey: "en1" }, [TABLE[0] + 0.1, 0, TABLE[2] + 0.85], { mode: "stand", expr: cue(t, [[0, "smile_closed"], [604, "grin"]]), blink: lidAt(t, 66) });
-      prop(out, "grapefruit", fxGrapefruit, [TABLE[0] + 0.2, 0.94, TABLE[2] - 0.04], 0.33);
-      burst(out, t, 604, [TABLE[0] + 0.04, 1.07, TABLE[2] - 0.12], 0.6);
       break;
     }
     case 7: {
-      press(out, cam, t, [[[0, "smile"], [666, "grin"], [711, "nervous"], [747, "shock"]], [[0, "neutral"], [686, "grin"], [747, "shock"]], [[0, "smile_closed"], [692, "laugh"], [711, "pained"], [747, "shock"]]]);
-      vanguardFx(out, 7, t, 667 / FPS);
-      const rs = rocketAt(7, t);
-      if (rs.boom > 0) {
-        const u = q(Math.min(1, rs.boom / 1.3), 30);
-        out.fx.push({ key: `fireball|${u}`, cw: 800, ch: 800, draw: (pp) => fxFireball(pp, u), x: 0.8, y: 6.5, z: 0.5, w: 20, h: 20 });
-        for (let i = 0; i < 8; i++) puff(out, 3 + i, t, 747 / FPS + 0.25 + i * 0.09, 3.2, [((i % 4) - 1.5) * 3, 5 + (i % 3) * 3, 0], [((i % 4) - 1.5) * 1.2, 2.2, 0.3], 9, "#6a625e");
-      }
+      ham(out, cam, { pose: "sleep" }, [BIS_CH[0], 1.04, BIS_CH[2]]);
+      zzz(out, "b", t, [BIS_CH[0] - 0.05, 2.6 + 0.4 * smooth((f - 582) / 52), BIS_CH[2] - 0.6], 0.42);
+      council(out, cam, t, "sit", (i) => (["nervous", "neutral", "pained", "neutral"] as Expr[])[i % 4], 0, 0.25);
       break;
     }
     case 8: {
-      for (let i = 0; i < 6; i++) puff(out, i, t, 776 / FPS - 1 + i * 0.5, 3.2, [((i % 3) - 1) * 2.5 + 1, 3, 0], [0.4, 2.0, 0], 9, "#6a625e");
-      if (f >= 850) {
-        beep(out, "b", t, [LAND[0], LAND[1] + 0.3, LAND[2]], 0.7, 1.4);
-        burst(out, t, 850, [LAND[0], LAND[1] + 0.2, LAND[2] + 0.05], 1.2, "#ffffff", 0.35);
-      } else {
-        const p = flungAt(t);
-        out.fx.push({ key: "trail", cw: 500, ch: 300, draw: (pp) => fxBeep(pp, 0.15), x: p[0], y: p[1], z: p[2], w: 1.4, h: 0.85 });
-      }
+      const n = GORGE_Z + GORGE_W;
+      stand(out, cam, { i: 530, o: WORKER, okey: "wk" }, [0.6, 0.06, n - 8.5], { mode: "sit", expr: "relief", blink: 1, facing: 0, headTilt: 0.25 }, 1, false);
+      zzz(out, "w", t, [0.75, 1.9, n - 8.5], 0.6);
+      zzz(out, "cr", t + 0.6, [5.7, 18.6, n + 4], 1.6);
       break;
     }
     case 9: {
-      for (let i = 0; i < 4; i++) puff(out, i, t, 906 / FPS - 1.2 + i * 0.8, 3.6, [((i % 3) - 1) * 2 + 1, 2, 0], [0.3, 1.6, 0], 8, "#6a625e");
-      // papers spin in toward the lens and pile up: 931, 952, 964, 982
-      const dir = new THREE.Vector3(-cam.pos.x, 2.2 - cam.pos.y, -cam.pos.z).normalize();
-      [931, 952, 964, 982].forEach((fw, i) => {
-        const u = smooth(since(t, fw - 4) / 0.3);
-        if (u <= 0) return;
-        const d = 3.2 - 0.05 * i, c = new THREE.Vector3().copy(cam.pos).addScaledVector(dir, d);
-        const sx = [-0.18, 0.22, -0.1, 0.12][i], sy = [0.12, -0.05, 0.2, -0.12][i];
-        c.addScaledVector(cam.right, sx * u + 2.5 * (1 - u) * (i % 2 ? 1 : -1)); c.y += sy;
-        const rot = [0.12, -0.16, 0.08, -0.06][i] + (1 - u) * 7 * (i % 2 ? -1 : 1);
-        out.fx.push({ key: `paper${i}`, cw: 600, ch: 800, draw: (pp) => fxPaper(pp, i), x: c.x, y: c.y, z: c.z, w: 1.05 * (0.3 + 0.7 * u), h: 1.4 * (0.3 + 0.7 * u), rot });
-      });
+      stand(out, cam, { i: 540, o: WORKER, okey: "wk2" }, [ROAD[0] + 0.6, 0, ROAD[2] + 0.55], { mode: "sit", expr: "relief", blink: 1, headTilt: -0.2 }, 1, true);
+      zzz(out, "w2", t, [ROAD[0] + 0.75, 1.75, ROAD[2] + 0.5], 0.5);
+      out.places.push({ key: "jack", geo: "prop", x: ROAD[0] - 0.45, y: 0, z: ROAD[2] + 0.25, scale: 0.6, draw: (pp) => { pp.g.save(); pp.g.translate(200, 385); pp.g.rotate(0.22); pp.g.scale(0.62, 0.62); pp.g.translate(-120, -600); fxJackhammer(pp); pp.g.restore(); }, size: [800, 800, 2] });
       break;
     }
     case 10: {
-      const sov: V3 = [UN[0] + 0.9, 0, UN[2] + 1.2], us: V3 = [UN[0] + 1.3, 0, UN[2] - 0.9];
-      stand(out, cam, { i: 70, o: SOV_DIP, okey: "sdip" }, sov, { mode: "stand", expr: cue(t, [[0, "smile_closed"], [1059, "smile"], [1098, "grin"], [1131, "smile_closed"]]), blink: lidAt(t, 70), facing: -1 });
-      stand(out, cam, { i: 71, o: US_DIP, okey: "udip" }, us, { mode: "stand", expr: cue(t, [[0, "neutral"], [1098, "nervous"], [1123, "pained"]]), blink: lidAt(t, 71), facing: 1 });
-      if (on(t, 1096)) {
-        const u = smooth(since(t, 1096) / 0.25);
-        out.fx.push({ key: "folder", cw: 420, ch: 300, draw: fxFolder, x: sov[0] + 0.05, y: 1.05 + 0.1 * u, z: sov[2] - 0.55, w: 0.48 * u, h: 0.34 * u, rot: 0.1 });
-      }
-      if (on(t, 1124)) {
-        const tw = q((t * 6) % 1, 6);
-        out.fx.push({ key: `twitch${tw}`, cw: 200, ch: 200, draw: (pp) => fxTwitch(pp, tw), x: us[0] + 0.32, y: 1.72, z: us[2] + 0.1, w: 0.22, h: 0.22 });
-        const u = clamp01(since(t, 1128) / 0.3);
-        out.fx.push({ key: "sweat", cw: 160, ch: 220, draw: fxSweat, x: us[0] - 0.25, y: 1.85 - 0.15 * ((t * 0.8) % 1), z: us[2] + 0.1, w: 0.12 * u, h: 0.16 * u });
-      }
-      // delegates in the rows
-      for (let i = 0; i < 26; i++) {
-        const row = i % 4, k = (Math.floor(i / 4) * 2 - 6) + (row % 2), rr = 12 + row * 3.2, a = k * (0.07 - row * 0.004);
-        const x = UN[0] + Math.sin(a) * rr - Math.sin(a) * -0.75, z = UN[2] + 30 - Math.cos(a) * rr - 0.75 * Math.cos(a);
-        const o = [reporter(i), engineer(i), US_DIP, SOV_DIP][i % 4];
-        stand(out, cam, { i: 200 + i, o, okey: `dl${i % 4}${i % 3}` }, [x + (i % 2 ? 0.55 : -0.55), 0, z], { mode: "sit", expr: (["neutral", "smile_closed", "stern"] as Expr[])[i % 3], blink: lidAt(t, 200 + i) }, 1, false);
-      }
+      const a = t * 3.1, r = 0.22 + 0.06 * Math.sin(t * 5), fl = q((t * 12) % 1, 2);
+      out.fx.push({ key: `fly${fl}`, cw: 200, ch: 160, draw: (pp) => fxFly(pp, fl), x: BIN[0] + Math.cos(a) * r, y: 0.98 + 0.08 * Math.sin(t * 7), z: BIN[2] + Math.sin(a) * r, w: 0.09, h: 0.072, rot: 0.3 * Math.sin(t * 6) });
       break;
     }
-    case 11:
+    case 11: {
+      const happy = on(t, 783);
+      stand(out, cam, { i: 550, o: folk(0), okey: "cp0" }, [COUPLE[0] - 0.55, 0, COUPLE[2]], { mode: "stand", expr: happy ? "laugh" : "shock", blink: lidAt(t, 550), facing: 1, wave: happy ? q(0.8 + 0.1 * Math.sin(t * 9), 10) : undefined });
+      stand(out, cam, { i: 551, o: folk(1), okey: "cp1" }, [COUPLE[0] + 0.55, 0, COUPLE[2] + 0.1], { mode: "stand", expr: happy ? "laugh" : "shock", blink: lidAt(t, 551), facing: -1, wave: happy ? q(0.8 + 0.1 * Math.sin(t * 8 + 1), 10) : undefined });
+      for (let i = 0; i < 6; i++) stand(out, cam, { i: 560 + i, o: folk(4 + i), okey: `bg${i}` }, [COUPLE[0] - 4 + i * 1.6, 0, COUPLE[2] + 5 + (i % 2) * 1.4], { mode: "stand", expr: happy ? "grin" : "neutral", blink: lidAt(t, 560 + i), wave: happy && i % 2 ? q(0.7, 10) : undefined });
+      const sp = clamp01(since(t, 783) / 0.45), pop = smooth(since(t, 752) / 0.2);
+      if (pop > 0) out.fx.push({ key: `coin|${q(sp, 20)}`, cw: 500, ch: 500, draw: (pp) => fxCoin(pp, q(sp, 20)), x: COUPLE[0], y: 2.1 + 0.05 * Math.sin(t * 4), z: COUPLE[2] - 0.2, w: 0.9 * pop, h: 0.9 * pop });
+      burst(out, t, 783, [COUPLE[0], 2.1, COUPLE[2] - 0.25], 1.6);
+      if (happy) confetti(out, t, [COUPLE[0], 0, COUPLE[2] + 1], 3, 2, 3.5, 24, 0.1);
+      break;
+    }
     case 12: {
-      const throws = id === 11 ? [1196, 1250, 1313] : [1456];
-      let wave: number | undefined;
-      for (const tf of throws) { const u = since(t, tf - 6) / 0.45; if (u >= 0 && u < 1) wave = q(u < 0.4 ? 0.9 : 0.9 - (u - 0.4) * 1.5, 20); }
-      const dazed = id === 11 && on(t, 1430);
-      stand(out, cam, { i: 80, o: THROWER, okey: "kid" }, KID_MINI, { mode: "stand", expr: dazed ? "dazed" : cue(t, [[1153, "grin"], [1229, "smile"], [1250, "grin"], [1313, "laugh"], [1364, "grin"], [1401, "nervous"], [1451, "grin"], [1480, "nervous"]]),
-        blink: lidAt(t, 80), wave, facing: 1, headTilt: dazed ? 0.18 : 0 }, 0.85);
-      if (dazed) {
-        const u = q((t * 1.6) % 1, 20);
-        out.fx.push({ key: `stars${u}`, cw: 400, ch: 400, draw: (pp) => fxStars(pp, u), x: KID_MINI[0], y: KID_MINI[1] + 1.75, z: KID_MINI[2] + 0.1, w: 0.9, h: 0.9 });
-        burst(out, t, 1428, [KID_MINI[0] - 0.15, KID_MINI[1] + 1.6, KID_MINI[2] + 0.2], 1.1, "#ffffff", 0.35);
-      }
-      const bs = ballAt(id, t);
-      if (id === 12) for (const b of bs) if (b.glow > 0.05) {
-        const u = q(b.glow, 10);
-        out.fx.push({ key: `glow${u}`, cw: 500, ch: 500, draw: (pp) => fxBurst(pp, 0.3, "#ffb040", 10, 30, 200), x: b.p[0], y: b.p[1], z: b.p[2], w: 1.1 * u, h: 1.1 * u });
-      }
-      void MINI;
+      const yell = on(t, 831);
+      stand(out, cam, { i: 570, o: RIVAL, okey: "rival" }, [SOAP[0], 0.6, SOAP[2]], { mode: "stand", expr: cue(t, [[0, "stern"], [812, "shock"], [831, "stern"], [849, "shock"]]), blink: lidAt(t, 570), facing: -1, wave: q(yell ? 0.95 : 0.75 + 0.15 * Math.sin(t * 10), 10) });
+      if (yell) { const tt = q((t * 4) % 1, 6); out.fx.push({ key: `shout${tt}`, cw: 400, ch: 300, draw: (pp) => fxShout(pp, tt), x: SOAP[0] - 0.75, y: 2.75, z: SOAP[2] - 0.2, w: 0.75, h: 0.56 }); }
+      for (let i = 0; i < 4; i++) stand(out, cam, { i: 575 + i, o: folk(14 + i), okey: `ls${i}` }, [SOAP[0] - 2.2 + i * 1.3 + (i > 1 ? 1.6 : 0), 0, SOAP[2] + 1.6 + (i % 2) * 0.8], { mode: "stand", expr: (["nervous", "neutral", "stern", "nervous"] as Expr[])[i], blink: lidAt(t, 575 + i) });
       break;
     }
     case 13: {
-      const th = sputTh(13, t), p = orbit(LOW_R, th), g = burnAt(t);
-      if (f < BURN_F && g > 0.15) {
-        const fw = new THREE.Vector3(...orbitFwd(th)), view = new THREE.Vector3(p[0], p[1], p[2]).sub(cam.pos).normalize();
-        const up = new THREE.Vector3().crossVectors(cam.right, view), rot = Math.atan2(fw.dot(up), fw.dot(cam.right));
-        const L = 2.4 + 4 * g, u = q(g, 12);
-        out.fx.push({ key: `streak${u}`, cw: 900, ch: 300, draw: (pp) => fxStreak(pp, u), x: p[0] - fw.x * L * 0.42, y: p[1] - fw.y * L * 0.42, z: p[2], w: L, h: L / 3, rot });
+      const rp: V3 = [POD_R[0], 0, POD_R[2] + 0.32];
+      const sweat = on(t, 990);
+      stand(out, cam, { i: 580, o: RIVAL, okey: "rival" }, rp, { mode: "stand", expr: cue(t, [[853, "stern"], [893, "shock"], [928, "shock"], [963, "pained"], [990, "nervous"], [1025, "pained"]]), blink: lidAt(t, 580), facing: 1,
+        wave: f < 893 ? q(0.7 + 0.15 * Math.sin(t * 9), 10) : undefined }, 1, false);
+      if (sweat) for (let i = 0; i < 3; i++) { const u = ((t * 0.9 + i / 3) % 1); out.fx.push({ key: "sweat", cw: 160, ch: 220, draw: fxSweat, x: rp[0] + (i - 1) * 0.22, y: 1.95 - 0.3 * u, z: rp[2] - 0.15, w: 0.07, h: 0.095 }); }
+      if (f < 982) {
+        const bite = f >= 893 && f < 913;
+        const pap = 1 - smooth((f - 928) / 36), ch = smooth((f - 930) / 36);
+        ham(out, cam, { pose: bite ? "bite" : "sit", lid: lidH(t), mouth: f >= 913 ? "chew" : "closed", chew: chewing(3), mic: true, papers: q(pap, 10), cheeks: q(ch, 20), wide: f >= 913 && f < 925 }, BIS_STU, 0.5);
+        burst(out, t, 893, [BIS_STU[0] + 0.05, BIS_STU[1] + 0.26, BIS_STU[2] - 0.12], 0.5, "#ffffff", 0.35);
+        if (f >= 930 && f < 966) { const k = q(((f - 930) / 9) % 1, 6); out.fx.push({ key: "ballot|0", cw: 500, ch: 340, draw: (pp) => fxBallot(pp, 0), x: BIS_STU[0] - 0.12 + 0.08 * k, y: BIS_STU[1] + 0.08 + 0.1 * k, z: BIS_STU[2] - 0.08, w: 0.1 * (1 - k * 0.7), h: 0.07 * (1 - k * 0.7), rot: k * 3 }); }
+      } else {
+        const ph = q((t * 4.5) % 1, 8);
+        ham(out, cam, { pose: "run", phase: ph, lid: lidH(t) }, [WHEEL[0] - 0.02, WHEEL[1] - 0.3 + 0.014, WHEEL[2]], 0.55, false);
       }
-      burst(out, t, BURN_F, p, 4, "#ffd27a", 0.6);
-      if (f < BURN_F) beep(out, "s13", t, [p[0], p[1] + 0.9, p[2]], 2.4 * (1 - g));
       break;
     }
     case 14: {
-      press(out, cam, t, [[[0, "nervous"], [1629, "grin"], [1664, "laugh"]], [[0, "neutral"], [1634, "laugh"]], [[0, "nervous"], [1640, "relief_open"]]]);
-      vanguardFx(out, 14, t, 1614 / FPS);
+      cheer(out, cam, t, SQUARE, 1);
+      confetti(out, t, [0, 0, 8], 10, 8, 9, 70);
+      ham(out, cam, { lid: lidH(t), mouth: "smile", wave: q(0.55 + 0.35 * Math.sin(t * 8), 10) }, BIS);
+      burst(out, t, 1117, [0, 9.0, HALL_Z - 0.4], 3.2);
       break;
     }
     case 15: {
-      beep(out, "v15", t, local3(VAN_R, vanTh(15, t), [0, 0.6, 0]), 2.2);
+      const cr: V3[] = [[-1.4, 0, 11.6], [0.1, 0, 12.2], [1.5, 0, 11.4], [-0.6, 0, 13.4], [0.9, 0, 13.6]];
+      cr.forEach((p, i) => stand(out, cam, { i: 600 + i, o: critic(i), okey: `cr${i}` }, p, { mode: "stand", expr: (["stern", "shock", "stern", "shock", "pained"] as Expr[])[(i + Math.floor(t * 2)) % 5], blink: lidAt(t, 600 + i),
+        wave: q(0.75 + 0.2 * Math.sin(t * 11 + i * 2), 10), headTilt: -0.2, facing: (i % 3 - 1) as -1 | 0 | 1 }));
+      if (f < 1195) for (let i = 0; i < 2; i++) { const tt = q((t * 4 + i * 0.5) % 1, 6); out.fx.push({ key: `shout${tt}`, cw: 400, ch: 300, draw: (pp) => fxShout(pp, tt), x: cr[i * 2][0] + 0.6, y: 2.5, z: cr[i * 2][2] - 0.3, w: 0.7, h: 0.52 }); }
+      ham(out, cam, { lid: on(t, 1195) ? 0.35 : lidH(t), mouth: "chew", chew: chewing(1.6) }, BIS);
       break;
     }
     case 16: {
-      const laugh = on(t, 1742);
-      stand(out, cam, { i: 90, o: PREMIER, okey: "prem" }, [PODIUM[0], 0, PODIUM[2] + 1.25], { mode: "stand", expr: cue(t, [[0, "smile_closed"], [1742, "laugh"], [1771, "grin"], [1790, "laugh"]]),
-        blink: lidAt(t, 90), wave: on(t, 1768) ? q(0.75 + 0.1 * Math.sin(t * 7), 20) : undefined, headTilt: laugh ? 0.08 * Math.sin(t * 14) : 0 });
-      if (on(t, 1768)) {
-        const u = smooth(since(t, 1768) / 0.2);
-        prop(out, "grapefruit", fxGrapefruit, [PODIUM[0] - 0.5, 1.92 + 0.04 * Math.sin(t * 7), PODIUM[2] + 1.1], 0.34 * u);
-      }
-      burst(out, t, 1771, [PODIUM[0] - 0.5, 2.0, PODIUM[2] + 1.05], 0.9);
+      ham(out, cam, { lid: f >= 1272 && f < 1276 ? 1 : 0, mouth: on(t, 1275) ? "open" : "closed" }, BIS);
       break;
     }
     case 17: {
-      const vp = local3(VAN_R, vanTh(17, t), [0, 0, 0]);
-      if (f >= 1855 && f < 1924) beep(out, "v17", t, [vp[0], vp[1] + 0.5, vp[2]], 1.6, 0.9);
-      if (f >= 1930) { // a twinkle that keeps the tiny satellite findable as the camera pulls out
-        const d = cam.pos.distanceTo(new THREE.Vector3(...vp)), u = q(0.3 + 0.1 * Math.sin(t * 5), 20);
-        out.fx.push({ key: `twinkle${u}`, cw: 500, ch: 500, draw: (pp) => twinkle(pp, u), x: vp[0], y: vp[1], z: vp[2], w: 0.05 * d, h: 0.05 * d });
+      if (f < 1378) {
+        const u = clamp01((f - 1345) / 40), x = -6 + 12 * u;
+        if (u > 0 && u < 1) { const r = q((-u * 9) % 6.28, 12); out.fx.push({ key: `tumble${r}`, cw: 400, ch: 400, draw: (pp) => fxTumbleweed(pp, r), x, y: 0.42 + 0.15 * Math.abs(Math.sin(u * 14)), z: -34, w: 0.85, h: 0.85 }); }
+      } else {
+        const rd = smooth((f - 1388) / 12);
+        ham(out, cam, { lid: lidH(t), mouth: "smile", round: q(rd, 12) }, BIS);
       }
       break;
     }
+    case 18: {
+      if (f < 1485) ham(out, cam, { lid: lidH(t), mouth: on(t, 1444) ? "open" : "smile", round: 1, wave: on(t, 1440) ? 0.95 : 0 }, BIS);
+      else { cheer(out, cam, t, SQUARE, 1.4); confetti(out, t, [0, 0, 7], 10, 7, 8, 90, 0.16, "seed"); }
+      break;
+    }
+    case 19: {
+      ham(out, cam, { pose: "sleep" }, BIS_DESK, 0.42);
+      zzz(out, "d", t, [BIS_DESK[0] - 0.05, 1.12, BIS_DESK[2] - 0.05], 0.28);
+      if (f >= 1534) { const u = q((t * 2.2) % 1, 12); out.fx.push({ key: `ring|${u}`, cw: 500, ch: 300, draw: (pp) => fxRing(pp, u), x: DESK[0] - 0.05, y: 1.02, z: DESK[2] - 0.08, w: 0.6, h: 0.36 }); }
+      break;
+    }
+    case 20: {
+      break;
+    }
+    case 21: {
+      const m: V3[] = [[DESK[0] - 0.15, 0, DESK[2] + 0.9], [DESK[0] + 0.75, 0, DESK[2] + 0.85]];
+      m.forEach((p, i) => stand(out, cam, { i: 620 + i, o: MIB(i), okey: `mib${i}` }, p, { mode: "stand", expr: "stern", blink: 0, facing: (i ? -1 : 1) as -1 | 1, headTilt: (i ? -1 : 1) * 0.12 }, 1, false));
+      ham(out, cam, { lid: lidH(t), mouth: f >= 1662 ? "chew" : "closed", chew: chewing(1.4), look: f < 1662 ? 1 : 0 }, BIS_DESK, 0.42);
+      break;
+    }
   }
-  void TABLE; void VAN_R;
   return out;
 };
