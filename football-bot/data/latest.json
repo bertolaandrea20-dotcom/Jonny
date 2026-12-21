@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-20T19:16:25Z",
-  "decision": "Limite di 1 schedina/e al giorno già raggiunto.",
+  "run_at": "2026-12-21T16:48:19Z",
+  "decision": "Nessuna combinazione da 2-3 eventi arriva a quota ~2 con le regole: oggi non si gioca.",
   "sources": {
-    "football-data.co.uk": "ok (3 partite nei prossimi giorni)",
+    "football-data.co.uk": "ok (2 partite nei prossimi giorni)",
     "the-odds-api UCL": "ODDS_API_KEY mancante",
     "the-odds-api UEL": "ODDS_API_KEY mancante",
     "the-odds-api UECL": "ODDS_API_KEY mancante",
@@ -11,50 +11,8 @@
   "proposals": [
     {
       "date": "2026-12-21",
-      "matches": 3,
-      "tier": "proposta",
-      "total_odds": 2.203,
-      "prob": 0.3942,
-      "legs": [
-        {
-          "match_id": "E0|2026-12-21|Chelsea|Aston Villa",
-          "league": "E0",
-          "kickoff": "2026-12-21T20:00:00Z",
-          "home": "Chelsea",
-          "away": "Aston Villa",
-          "pick": "O25",
-          "market": "OU25",
-          "odds": 1.53,
-          "prob": 0.6596,
-          "model_prob": 0.7105,
-          "market_prob": 0.6087,
-          "xg": [
-            1.98,
-            1.69
-          ],
-          "basis": "modello+mercato",
-          "eligible": true
-        },
-        {
-          "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-          "league": "T1",
-          "kickoff": "2026-12-21T17:00:00Z",
-          "home": "Trabzonspor",
-          "away": "Kocaelispor",
-          "pick": "1",
-          "market": "1X2",
-          "odds": 1.44,
-          "prob": 0.5976,
-          "model_prob": 0.5563,
-          "market_prob": 0.6389,
-          "xg": [
-            1.51,
-            0.7
-          ],
-          "basis": "modello+mercato",
-          "eligible": false
-        }
-      ]
+      "matches": 2,
+      "tier": null
     }
   ],
   "candidates": [
@@ -68,7 +26,7 @@
       "market": "OU25",
       "odds": 1.53,
       "prob": 0.6596,
-      "model_prob": 0.7105,
+      "model_prob": 0.7104,
       "market_prob": 0.6087,
       "xg": [
         1.98,
@@ -76,25 +34,6 @@
       ],
       "basis": "modello+mercato",
       "eligible": true
-    },
-    {
-      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-      "league": "T1",
-      "kickoff": "2026-12-21T17:00:00Z",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.44,
-      "prob": 0.5976,
-      "model_prob": 0.5563,
-      "market_prob": 0.6389,
-      "xg": [
-        1.51,
-        0.7
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
     },
     {
       "match_id": "SP1|2026-12-21|Ath Bilbao|Betis",
@@ -111,44 +50,6 @@
       "xg": [
         1.53,
         1.31
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-      "league": "T1",
-      "kickoff": "2026-12-21T17:00:00Z",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.29,
-      "prob": 0.5131,
-      "model_prob": 0.621,
-      "market_prob": 0.4052,
-      "xg": [
-        1.51,
-        0.7
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-      "league": "T1",
-      "kickoff": "2026-12-21T17:00:00Z",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.56,
-      "prob": 0.4869,
-      "model_prob": 0.379,
-      "market_prob": 0.5948,
-      "xg": [
-        1.51,
-        0.7
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -220,7 +121,7 @@
       "market": "OU25",
       "odds": 2.38,
       "prob": 0.3404,
-      "model_prob": 0.2895,
+      "model_prob": 0.2896,
       "market_prob": 0.3913,
       "xg": [
         1.98,
@@ -287,25 +188,6 @@
       "eligible": false
     },
     {
-      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-      "league": "T1",
-      "kickoff": "2026-12-21T17:00:00Z",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 4.49,
-      "prob": 0.2422,
-      "model_prob": 0.2794,
-      "market_prob": 0.2049,
-      "xg": [
-        1.51,
-        0.7
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "E0|2026-12-21|Chelsea|Aston Villa",
       "league": "E0",
       "kickoff": "2026-12-21T20:00:00Z",
@@ -323,28 +205,9 @@
       ],
       "basis": "modello+mercato",
       "eligible": false
-    },
-    {
-      "match_id": "T1|2026-12-21|Trabzonspor|Kocaelispor",
-      "league": "T1",
-      "kickoff": "2026-12-21T17:00:00Z",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 5.89,
-      "prob": 0.1602,
-      "model_prob": 0.1643,
-      "market_prob": 0.1562,
-      "xg": [
-        1.51,
-        0.7
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
     }
   ],
-  "n_candidates": 15,
+  "n_candidates": 10,
   "n_eligible": 1,
   "stats": {
     "slips_settled": 28,
