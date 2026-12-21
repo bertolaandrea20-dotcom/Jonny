@@ -1,884 +1,884 @@
 [
-{
-"word": "Three",
-"start": 0.26,
-"end": 0.646,
-"line": 0
-},
-{
-"word": "armies",
-"start": 0.646,
-"end": 1.097,
-"line": 0
-},
-{
-"word": "One",
-"start": 1.407,
-"end": 1.75,
-"line": 0
-},
-{
-"word": "town",
-"start": 1.75,
-"end": 2.161,
-"line": 0
-},
-{
-"word": "Zero",
-"start": 2.471,
-"end": 2.927,
-"line": 0
-},
-{
-"word": "brain",
-"start": 2.927,
-"end": 3.325,
-"line": 0
-},
-{
-"word": "cells",
-"start": 3.325,
-"end": 3.667,
-"line": 0
-},
-{
-"word": "Luca",
-"start": 4.097,
-"end": 4.478,
-"line": 1
-},
-{
-"word": "Civalleri",
-"start": 4.478,
-"end": 5.184,
-"line": 1
-},
-{
-"word": "led",
-"start": 5.184,
-"end": 5.455,
-"line": 1
-},
-{
-"word": "the",
-"start": 5.455,
-"end": 5.618,
-"line": 1
-},
-{
-"word": "Communists",
-"start": 5.618,
-"end": 6.379,
-"line": 1
-},
-{
-"word": "And",
-"start": 7.129,
-"end": 7.355,
-"line": 2
-},
-{
-"word": "every",
-"start": 7.355,
-"end": 7.694,
-"line": 2
-},
-{
-"word": "soldier",
-"start": 7.694,
-"end": 8.202,
-"line": 2
-},
-{
-"word": "smelled",
-"start": 8.202,
-"end": 8.597,
-"line": 2
-},
-{
-"word": "Jack",
-"start": 9.027,
-"end": 9.352,
-"line": 3
-},
-{
-"word": "Desi",
-"start": 9.352,
-"end": 9.73,
-"line": 3
-},
-{
-"word": "led",
-"start": 9.73,
-"end": 10.0,
-"line": 3
-},
-{
-"word": "the",
-"start": 10.0,
-"end": 10.163,
-"line": 3
-},
-{
-"word": "Megaminds",
-"start": 10.163,
-"end": 10.865,
-"line": 3
-},
-{
-"word": "Soldiers",
-"start": 11.175,
-"end": 11.778,
-"line": 3
-},
-{
-"word": "with",
-"start": 11.778,
-"end": 12.018,
-"line": 3
-},
-{
-"word": "gigantic",
-"start": 12.018,
-"end": 12.741,
-"line": 3
-},
-{
-"word": "heads",
-"start": 12.741,
-"end": 13.102,
-"line": 3
-},
-{
-"word": "And",
-"start": 13.532,
-"end": 13.773,
-"line": 4
-},
-{
-"word": "Sonia",
-"start": 13.773,
-"end": 14.194,
-"line": 4
-},
-{
-"word": "led",
-"start": 14.194,
-"end": 14.494,
-"line": 4
-},
-{
-"word": "the",
-"start": 14.494,
-"end": 14.675,
-"line": 4
-},
-{
-"word": "Divas",
-"start": 14.675,
-"end": 15.156,
-"line": 4
-},
-{
-"word": "On",
-"start": 15.906,
-"end": 16.156,
-"line": 5
-},
-{
-"word": "ponies",
-"start": 16.156,
-"end": 16.656,
-"line": 5
-},
-{
-"word": "On",
-"start": 17.086,
-"end": 17.283,
-"line": 6
-},
-{
-"word": "Monday",
-"start": 17.283,
-"end": 17.677,
-"line": 6
-},
-{
-"word": "war",
-"start": 17.824,
-"end": 18.115,
-"line": 6
-},
-{
-"word": "was",
-"start": 18.115,
-"end": 18.349,
-"line": 6
-},
-{
-"word": "declared",
-"start": 18.349,
-"end": 18.873,
-"line": 6
-},
-{
-"word": "Jack",
-"start": 19.303,
-"end": 19.581,
-"line": 7
-},
-{
-"word": "discovered",
-"start": 19.581,
-"end": 20.045,
-"line": 7
-},
-{
-"word": "that",
-"start": 20.045,
-"end": 20.277,
-"line": 7
-},
-{
-"word": "when",
-"start": 20.277,
-"end": 20.509,
-"line": 7
-},
-{
-"word": "two",
-"start": 20.509,
-"end": 20.741,
-"line": 7
-},
-{
-"word": "Megaminds",
-"start": 20.741,
-"end": 21.344,
-"line": 7
-},
-{
-"word": "touched",
-"start": 21.344,
-"end": 21.669,
-"line": 7
-},
-{
-"word": "foreheads",
-"start": 21.669,
-"end": 22.087,
-"line": 7
-},
-{
-"word": "they",
-"start": 22.388,
-"end": 22.603,
-"line": 7
-},
-{
-"word": "merged",
-"start": 22.603,
-"end": 23.034,
-"line": 7
-},
-{
-"word": "He",
-"start": 23.784,
-"end": 23.978,
-"line": 8
-},
-{
-"word": "merged",
-"start": 23.978,
-"end": 24.368,
-"line": 8
-},
-{
-"word": "four",
-"start": 24.368,
-"end": 24.611,
-"line": 8
-},
-{
-"word": "hundred",
-"start": 24.611,
-"end": 25.049,
-"line": 8
-},
-{
-"word": "The",
-"start": 25.479,
-"end": 25.638,
-"line": 9
-},
-{
-"word": "giant",
-"start": 25.638,
-"end": 26.117,
-"line": 9
-},
-{
-"word": "head",
-"start": 26.117,
-"end": 26.383,
-"line": 9
-},
-{
-"word": "rolled",
-"start": 26.383,
-"end": 26.755,
-"line": 9
-},
-{
-"word": "through",
-"start": 26.755,
-"end": 27.074,
-"line": 9
-},
-{
-"word": "town",
-"start": 27.074,
-"end": 27.393,
-"line": 9
-},
-{
-"word": "with",
-"start": 27.393,
-"end": 27.605,
-"line": 9
-},
-{
-"word": "one",
-"start": 27.605,
-"end": 27.871,
-"line": 9
-},
-{
-"word": "thought",
-"start": 27.871,
-"end": 28.19,
-"line": 9
-},
-{
-"word": "I'm",
-"start": 28.94,
-"end": 29.176,
-"line": 10
-},
-{
-"word": "hungry",
-"start": 29.176,
-"end": 29.648,
-"line": 10
-},
-{
-"word": "Luca",
-"start": 30.078,
-"end": 30.501,
-"line": 11
-},
-{
-"word": "nationalized",
-"start": 30.501,
-"end": 31.346,
-"line": 11
-},
-{
-"word": "gravity",
-"start": 31.346,
-"end": 31.89,
-"line": 11
-},
-{
-"word": "Things",
-"start": 32.32,
-"end": 32.64,
-"line": 12
-},
-{
-"word": "could",
-"start": 32.64,
-"end": 32.907,
-"line": 12
-},
-{
-"word": "only",
-"start": 32.907,
-"end": 33.281,
-"line": 12
-},
-{
-"word": "fall",
-"start": 33.281,
-"end": 33.602,
-"line": 12
-},
-{
-"word": "if",
-"start": 33.602,
-"end": 33.762,
-"line": 12
-},
-{
-"word": "the",
-"start": 33.762,
-"end": 33.922,
-"line": 12
-},
-{
-"word": "committee",
-"start": 33.922,
-"end": 34.349,
-"line": 12
-},
-{
-"word": "voted",
-"start": 34.349,
-"end": 34.777,
-"line": 12
-},
-{
-"word": "The",
-"start": 35.207,
-"end": 35.387,
-"line": 13
-},
-{
-"word": "committee",
-"start": 35.387,
-"end": 35.87,
-"line": 13
-},
-{
-"word": "met",
-"start": 35.87,
-"end": 36.171,
-"line": 13
-},
-{
-"word": "on",
-"start": 36.171,
-"end": 36.412,
-"line": 13
-},
-{
-"word": "Thursdays",
-"start": 36.412,
-"end": 37.015,
-"line": 13
-},
-{
-"word": "It",
-"start": 37.765,
-"end": 37.936,
-"line": 14
-},
-{
-"word": "was",
-"start": 37.936,
-"end": 38.164,
-"line": 14
-},
-{
-"word": "Monday",
-"start": 38.164,
-"end": 38.619,
-"line": 14
-},
-{
-"word": "Everything",
-"start": 39.049,
-"end": 39.678,
-"line": 15
-},
-{
-"word": "froze",
-"start": 39.678,
-"end": 40.118,
-"line": 15
-},
-{
-"word": "in",
-"start": 40.118,
-"end": 40.37,
-"line": 15
-},
-{
-"word": "mid-air",
-"start": 40.37,
-"end": 40.873,
-"line": 15
-},
-{
-"word": "Cars",
-"start": 41.183,
-"end": 42.163,
-"line": 15
-},
-{
-"word": "pigeons",
-"start": 42.301,
-"end": 42.546,
-"line": 15
-},
-{
-"word": "the",
-"start": 42.546,
-"end": 42.627,
-"line": 15
-},
-{
-"word": "head",
-"start": 42.627,
-"end": 42.763,
-"line": 15
-},
-{
-"word": "But",
-"start": 43.193,
-"end": 43.432,
-"line": 16
-},
-{
-"word": "the",
-"start": 43.432,
-"end": 43.575,
-"line": 16
-},
-{
-"word": "smell",
-"start": 43.575,
-"end": 43.861,
-"line": 16
-},
-{
-"word": "couldn't",
-"start": 43.861,
-"end": 44.243,
-"line": 16
-},
-{
-"word": "fall",
-"start": 44.243,
-"end": 44.53,
-"line": 16
-},
-{
-"word": "either",
-"start": 44.53,
-"end": 44.816,
-"line": 16
-},
-{
-"word": "It",
-"start": 45.566,
-"end": 45.73,
-"line": 17
-},
-{
-"word": "stayed",
-"start": 45.73,
-"end": 46.114,
-"line": 17
-},
-{
-"word": "right",
-"start": 46.114,
-"end": 46.443,
-"line": 17
-},
-{
-"word": "on",
-"start": 46.443,
-"end": 46.662,
-"line": 17
-},
-{
-"word": "them",
-"start": 46.662,
-"end": 46.936,
-"line": 17
-},
-{
-"word": "Sonia's",
-"start": 47.366,
-"end": 47.755,
-"line": 18
-},
-{
-"word": "Divas",
-"start": 47.755,
-"end": 48.144,
-"line": 18
-},
-{
-"word": "rode",
-"start": 48.144,
-"end": 48.435,
-"line": 18
-},
-{
-"word": "their",
-"start": 48.435,
-"end": 48.63,
-"line": 18
-},
-{
-"word": "ponies",
-"start": 48.63,
-"end": 49.018,
-"line": 18
-},
-{
-"word": "up",
-"start": 49.018,
-"end": 49.213,
-"line": 18
-},
-{
-"word": "onto",
-"start": 49.213,
-"end": 49.505,
-"line": 18
-},
-{
-"word": "the",
-"start": 49.505,
-"end": 49.65,
-"line": 18
-},
-{
-"word": "head",
-"start": 49.65,
-"end": 49.893,
-"line": 18
-},
-{
-"word": "and",
-"start": 50.207,
-"end": 50.375,
-"line": 18
-},
-{
-"word": "opened",
-"start": 50.375,
-"end": 50.711,
-"line": 18
-},
-{
-"word": "a",
-"start": 50.711,
-"end": 50.879,
-"line": 18
-},
-{
-"word": "nightclub",
-"start": 50.879,
-"end": 51.3,
-"line": 18
-},
-{
-"word": "Even",
-"start": 51.73,
-"end": 52.036,
-"line": 19
-},
-{
-"word": "the",
-"start": 52.036,
-"end": 52.168,
-"line": 19
-},
-{
-"word": "Megaminds",
-"start": 52.168,
-"end": 52.737,
-"line": 19
-},
-{
-"word": "paid",
-"start": 52.737,
-"end": 53.0,
-"line": 19
-},
-{
-"word": "to",
-"start": 53.0,
-"end": 53.175,
-"line": 19
-},
-{
-"word": "get",
-"start": 53.175,
-"end": 53.394,
-"line": 19
-},
-{
-"word": "in",
-"start": 53.394,
-"end": 53.57,
-"line": 19
-},
-{
-"word": "Thursday",
-"start": 54.0,
-"end": 54.688,
-"line": 20
-},
-{
-"word": "The",
-"start": 54.998,
-"end": 55.185,
-"line": 20
-},
-{
-"word": "committee",
-"start": 55.185,
-"end": 55.684,
-"line": 20
-},
-{
-"word": "voted",
-"start": 55.684,
-"end": 56.183,
-"line": 20
-},
-{
-"word": "Unanimous",
-"start": 56.933,
-"end": 57.653,
-"line": 21
-},
-{
-"word": "The",
-"start": 58.083,
-"end": 58.231,
-"line": 22
-},
-{
-"word": "head",
-"start": 58.231,
-"end": 58.479,
-"line": 22
-},
-{
-"word": "fell",
-"start": 58.479,
-"end": 58.726,
-"line": 22
-},
-{
-"word": "right",
-"start": 58.851,
-"end": 59.166,
-"line": 22
-},
-{
-"word": "on",
-"start": 59.166,
-"end": 59.376,
-"line": 22
-},
-{
-"word": "Luca",
-"start": 59.376,
-"end": 59.744,
-"line": 22
-},
-{
-"word": "Luca",
-"start": 60.494,
-"end": 60.972,
-"line": 23
-},
-{
-"word": "was",
-"start": 60.972,
-"end": 61.245,
-"line": 23
-},
-{
-"word": "fine",
-"start": 61.245,
-"end": 61.655,
-"line": 23
-},
-{
-"word": "Flat",
-"start": 62.405,
-"end": 62.756,
-"line": 23
-},
-{
-"word": "but",
-"start": 62.756,
-"end": 63.048,
-"line": 23
-},
-{
-"word": "fine",
-"start": 63.048,
-"end": 63.399,
-"line": 23
-},
-{
-"word": "And",
-"start": 63.829,
-"end": 64.016,
-"line": 24
-},
-{
-"word": "for",
-"start": 64.016,
-"end": 64.203,
-"line": 24
-},
-{
-"word": "the",
-"start": 64.203,
-"end": 64.343,
-"line": 24
-},
-{
-"word": "first",
-"start": 64.343,
-"end": 64.67,
-"line": 24
-},
-{
-"word": "time",
-"start": 64.67,
-"end": 64.951,
-"line": 24
-},
-{
-"word": "ever",
-"start": 64.951,
-"end": 65.184,
-"line": 24
-},
-{
-"word": "he",
-"start": 65.934,
-"end": 66.185,
-"line": 25
-},
-{
-"word": "smelled",
-"start": 66.185,
-"end": 66.623,
-"line": 25
-},
-{
-"word": "of",
-"start": 66.623,
-"end": 66.811,
-"line": 25
-},
-{
-"word": "perfume",
-"start": 66.811,
-"end": 67.437,
-"line": 25
-}
+ {
+  "word": "Three",
+  "start": 0.26,
+  "end": 0.646,
+  "line": 0
+ },
+ {
+  "word": "armies",
+  "start": 0.646,
+  "end": 1.097,
+  "line": 0
+ },
+ {
+  "word": "One",
+  "start": 1.407,
+  "end": 1.75,
+  "line": 0
+ },
+ {
+  "word": "town",
+  "start": 1.75,
+  "end": 2.161,
+  "line": 0
+ },
+ {
+  "word": "Zero",
+  "start": 2.471,
+  "end": 2.927,
+  "line": 0
+ },
+ {
+  "word": "brain",
+  "start": 2.927,
+  "end": 3.325,
+  "line": 0
+ },
+ {
+  "word": "cells",
+  "start": 3.325,
+  "end": 3.667,
+  "line": 0
+ },
+ {
+  "word": "Luca",
+  "start": 4.097,
+  "end": 4.46,
+  "line": 1
+ },
+ {
+  "word": "Civalleri",
+  "start": 4.46,
+  "end": 5.289,
+  "line": 1
+ },
+ {
+  "word": "led",
+  "start": 5.289,
+  "end": 5.548,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 5.548,
+  "end": 5.703,
+  "line": 1
+ },
+ {
+  "word": "Communists",
+  "start": 5.703,
+  "end": 6.428,
+  "line": 1
+ },
+ {
+  "word": "And",
+  "start": 7.129,
+  "end": 7.355,
+  "line": 2
+ },
+ {
+  "word": "every",
+  "start": 7.355,
+  "end": 7.694,
+  "line": 2
+ },
+ {
+  "word": "soldier",
+  "start": 7.694,
+  "end": 8.202,
+  "line": 2
+ },
+ {
+  "word": "smelled",
+  "start": 8.202,
+  "end": 8.597,
+  "line": 2
+ },
+ {
+  "word": "Jack",
+  "start": 9.027,
+  "end": 9.352,
+  "line": 3
+ },
+ {
+  "word": "Desi",
+  "start": 9.352,
+  "end": 9.73,
+  "line": 3
+ },
+ {
+  "word": "led",
+  "start": 9.73,
+  "end": 10.0,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 10.0,
+  "end": 10.163,
+  "line": 3
+ },
+ {
+  "word": "Megaminds",
+  "start": 10.163,
+  "end": 10.865,
+  "line": 3
+ },
+ {
+  "word": "Soldiers",
+  "start": 11.175,
+  "end": 11.778,
+  "line": 3
+ },
+ {
+  "word": "with",
+  "start": 11.778,
+  "end": 12.018,
+  "line": 3
+ },
+ {
+  "word": "gigantic",
+  "start": 12.018,
+  "end": 12.741,
+  "line": 3
+ },
+ {
+  "word": "heads",
+  "start": 12.741,
+  "end": 13.102,
+  "line": 3
+ },
+ {
+  "word": "And",
+  "start": 13.532,
+  "end": 13.773,
+  "line": 4
+ },
+ {
+  "word": "Sonia",
+  "start": 13.773,
+  "end": 14.194,
+  "line": 4
+ },
+ {
+  "word": "led",
+  "start": 14.194,
+  "end": 14.494,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 14.494,
+  "end": 14.675,
+  "line": 4
+ },
+ {
+  "word": "Divas",
+  "start": 14.675,
+  "end": 15.156,
+  "line": 4
+ },
+ {
+  "word": "On",
+  "start": 15.906,
+  "end": 16.156,
+  "line": 5
+ },
+ {
+  "word": "ponies",
+  "start": 16.156,
+  "end": 16.656,
+  "line": 5
+ },
+ {
+  "word": "On",
+  "start": 17.086,
+  "end": 17.283,
+  "line": 6
+ },
+ {
+  "word": "Monday",
+  "start": 17.283,
+  "end": 17.677,
+  "line": 6
+ },
+ {
+  "word": "war",
+  "start": 17.824,
+  "end": 18.115,
+  "line": 6
+ },
+ {
+  "word": "was",
+  "start": 18.115,
+  "end": 18.349,
+  "line": 6
+ },
+ {
+  "word": "declared",
+  "start": 18.349,
+  "end": 18.873,
+  "line": 6
+ },
+ {
+  "word": "Jack",
+  "start": 19.303,
+  "end": 19.581,
+  "line": 7
+ },
+ {
+  "word": "discovered",
+  "start": 19.581,
+  "end": 20.045,
+  "line": 7
+ },
+ {
+  "word": "that",
+  "start": 20.045,
+  "end": 20.277,
+  "line": 7
+ },
+ {
+  "word": "when",
+  "start": 20.277,
+  "end": 20.509,
+  "line": 7
+ },
+ {
+  "word": "two",
+  "start": 20.509,
+  "end": 20.741,
+  "line": 7
+ },
+ {
+  "word": "Megaminds",
+  "start": 20.741,
+  "end": 21.344,
+  "line": 7
+ },
+ {
+  "word": "touched",
+  "start": 21.344,
+  "end": 21.669,
+  "line": 7
+ },
+ {
+  "word": "foreheads",
+  "start": 21.669,
+  "end": 22.087,
+  "line": 7
+ },
+ {
+  "word": "they",
+  "start": 22.388,
+  "end": 22.603,
+  "line": 7
+ },
+ {
+  "word": "merged",
+  "start": 22.603,
+  "end": 23.034,
+  "line": 7
+ },
+ {
+  "word": "He",
+  "start": 23.784,
+  "end": 23.978,
+  "line": 8
+ },
+ {
+  "word": "merged",
+  "start": 23.978,
+  "end": 24.368,
+  "line": 8
+ },
+ {
+  "word": "four",
+  "start": 24.368,
+  "end": 24.611,
+  "line": 8
+ },
+ {
+  "word": "hundred",
+  "start": 24.611,
+  "end": 25.049,
+  "line": 8
+ },
+ {
+  "word": "The",
+  "start": 25.479,
+  "end": 25.638,
+  "line": 9
+ },
+ {
+  "word": "giant",
+  "start": 25.638,
+  "end": 26.117,
+  "line": 9
+ },
+ {
+  "word": "head",
+  "start": 26.117,
+  "end": 26.383,
+  "line": 9
+ },
+ {
+  "word": "rolled",
+  "start": 26.383,
+  "end": 26.755,
+  "line": 9
+ },
+ {
+  "word": "through",
+  "start": 26.755,
+  "end": 27.074,
+  "line": 9
+ },
+ {
+  "word": "town",
+  "start": 27.074,
+  "end": 27.393,
+  "line": 9
+ },
+ {
+  "word": "with",
+  "start": 27.393,
+  "end": 27.605,
+  "line": 9
+ },
+ {
+  "word": "one",
+  "start": 27.605,
+  "end": 27.871,
+  "line": 9
+ },
+ {
+  "word": "thought",
+  "start": 27.871,
+  "end": 28.19,
+  "line": 9
+ },
+ {
+  "word": "I'm",
+  "start": 28.94,
+  "end": 29.176,
+  "line": 10
+ },
+ {
+  "word": "hungry",
+  "start": 29.176,
+  "end": 29.648,
+  "line": 10
+ },
+ {
+  "word": "Luca",
+  "start": 30.078,
+  "end": 30.501,
+  "line": 11
+ },
+ {
+  "word": "nationalized",
+  "start": 30.501,
+  "end": 31.346,
+  "line": 11
+ },
+ {
+  "word": "gravity",
+  "start": 31.346,
+  "end": 31.89,
+  "line": 11
+ },
+ {
+  "word": "Things",
+  "start": 32.32,
+  "end": 32.64,
+  "line": 12
+ },
+ {
+  "word": "could",
+  "start": 32.64,
+  "end": 32.907,
+  "line": 12
+ },
+ {
+  "word": "only",
+  "start": 32.907,
+  "end": 33.281,
+  "line": 12
+ },
+ {
+  "word": "fall",
+  "start": 33.281,
+  "end": 33.602,
+  "line": 12
+ },
+ {
+  "word": "if",
+  "start": 33.602,
+  "end": 33.762,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 33.762,
+  "end": 33.922,
+  "line": 12
+ },
+ {
+  "word": "committee",
+  "start": 33.922,
+  "end": 34.349,
+  "line": 12
+ },
+ {
+  "word": "voted",
+  "start": 34.349,
+  "end": 34.777,
+  "line": 12
+ },
+ {
+  "word": "The",
+  "start": 35.207,
+  "end": 35.387,
+  "line": 13
+ },
+ {
+  "word": "committee",
+  "start": 35.387,
+  "end": 35.87,
+  "line": 13
+ },
+ {
+  "word": "met",
+  "start": 35.87,
+  "end": 36.171,
+  "line": 13
+ },
+ {
+  "word": "on",
+  "start": 36.171,
+  "end": 36.412,
+  "line": 13
+ },
+ {
+  "word": "Thursdays",
+  "start": 36.412,
+  "end": 37.015,
+  "line": 13
+ },
+ {
+  "word": "It",
+  "start": 37.765,
+  "end": 37.936,
+  "line": 14
+ },
+ {
+  "word": "was",
+  "start": 37.936,
+  "end": 38.164,
+  "line": 14
+ },
+ {
+  "word": "Monday",
+  "start": 38.164,
+  "end": 38.619,
+  "line": 14
+ },
+ {
+  "word": "Everything",
+  "start": 39.049,
+  "end": 39.678,
+  "line": 15
+ },
+ {
+  "word": "froze",
+  "start": 39.678,
+  "end": 40.118,
+  "line": 15
+ },
+ {
+  "word": "in",
+  "start": 40.118,
+  "end": 40.37,
+  "line": 15
+ },
+ {
+  "word": "mid-air",
+  "start": 40.37,
+  "end": 40.873,
+  "line": 15
+ },
+ {
+  "word": "Cars",
+  "start": 41.183,
+  "end": 42.163,
+  "line": 15
+ },
+ {
+  "word": "pigeons",
+  "start": 42.301,
+  "end": 42.546,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 42.546,
+  "end": 42.627,
+  "line": 15
+ },
+ {
+  "word": "head",
+  "start": 42.627,
+  "end": 42.763,
+  "line": 15
+ },
+ {
+  "word": "But",
+  "start": 43.193,
+  "end": 43.432,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 43.432,
+  "end": 43.575,
+  "line": 16
+ },
+ {
+  "word": "smell",
+  "start": 43.575,
+  "end": 43.861,
+  "line": 16
+ },
+ {
+  "word": "couldn't",
+  "start": 43.861,
+  "end": 44.243,
+  "line": 16
+ },
+ {
+  "word": "fall",
+  "start": 44.243,
+  "end": 44.53,
+  "line": 16
+ },
+ {
+  "word": "either",
+  "start": 44.53,
+  "end": 44.816,
+  "line": 16
+ },
+ {
+  "word": "It",
+  "start": 45.566,
+  "end": 45.73,
+  "line": 17
+ },
+ {
+  "word": "stayed",
+  "start": 45.73,
+  "end": 46.114,
+  "line": 17
+ },
+ {
+  "word": "right",
+  "start": 46.114,
+  "end": 46.443,
+  "line": 17
+ },
+ {
+  "word": "on",
+  "start": 46.443,
+  "end": 46.662,
+  "line": 17
+ },
+ {
+  "word": "them",
+  "start": 46.662,
+  "end": 46.936,
+  "line": 17
+ },
+ {
+  "word": "Sonia's",
+  "start": 47.366,
+  "end": 47.755,
+  "line": 18
+ },
+ {
+  "word": "Divas",
+  "start": 47.755,
+  "end": 48.144,
+  "line": 18
+ },
+ {
+  "word": "rode",
+  "start": 48.144,
+  "end": 48.435,
+  "line": 18
+ },
+ {
+  "word": "their",
+  "start": 48.435,
+  "end": 48.63,
+  "line": 18
+ },
+ {
+  "word": "ponies",
+  "start": 48.63,
+  "end": 49.018,
+  "line": 18
+ },
+ {
+  "word": "up",
+  "start": 49.018,
+  "end": 49.213,
+  "line": 18
+ },
+ {
+  "word": "onto",
+  "start": 49.213,
+  "end": 49.505,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 49.505,
+  "end": 49.65,
+  "line": 18
+ },
+ {
+  "word": "head",
+  "start": 49.65,
+  "end": 49.893,
+  "line": 18
+ },
+ {
+  "word": "and",
+  "start": 50.207,
+  "end": 50.375,
+  "line": 18
+ },
+ {
+  "word": "opened",
+  "start": 50.375,
+  "end": 50.711,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 50.711,
+  "end": 50.879,
+  "line": 18
+ },
+ {
+  "word": "nightclub",
+  "start": 50.879,
+  "end": 51.3,
+  "line": 18
+ },
+ {
+  "word": "Even",
+  "start": 51.73,
+  "end": 52.036,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 52.036,
+  "end": 52.168,
+  "line": 19
+ },
+ {
+  "word": "Megaminds",
+  "start": 52.168,
+  "end": 52.737,
+  "line": 19
+ },
+ {
+  "word": "paid",
+  "start": 52.737,
+  "end": 53.0,
+  "line": 19
+ },
+ {
+  "word": "to",
+  "start": 53.0,
+  "end": 53.175,
+  "line": 19
+ },
+ {
+  "word": "get",
+  "start": 53.175,
+  "end": 53.394,
+  "line": 19
+ },
+ {
+  "word": "in",
+  "start": 53.394,
+  "end": 53.57,
+  "line": 19
+ },
+ {
+  "word": "Thursday",
+  "start": 54.0,
+  "end": 54.688,
+  "line": 20
+ },
+ {
+  "word": "The",
+  "start": 54.998,
+  "end": 55.185,
+  "line": 20
+ },
+ {
+  "word": "committee",
+  "start": 55.185,
+  "end": 55.684,
+  "line": 20
+ },
+ {
+  "word": "voted",
+  "start": 55.684,
+  "end": 56.183,
+  "line": 20
+ },
+ {
+  "word": "Unanimous",
+  "start": 56.933,
+  "end": 57.653,
+  "line": 21
+ },
+ {
+  "word": "The",
+  "start": 58.083,
+  "end": 58.231,
+  "line": 22
+ },
+ {
+  "word": "head",
+  "start": 58.231,
+  "end": 58.479,
+  "line": 22
+ },
+ {
+  "word": "fell",
+  "start": 58.479,
+  "end": 58.726,
+  "line": 22
+ },
+ {
+  "word": "right",
+  "start": 58.851,
+  "end": 59.166,
+  "line": 22
+ },
+ {
+  "word": "on",
+  "start": 59.166,
+  "end": 59.376,
+  "line": 22
+ },
+ {
+  "word": "Luca",
+  "start": 59.376,
+  "end": 59.744,
+  "line": 22
+ },
+ {
+  "word": "Luca",
+  "start": 60.494,
+  "end": 60.972,
+  "line": 23
+ },
+ {
+  "word": "was",
+  "start": 60.972,
+  "end": 61.245,
+  "line": 23
+ },
+ {
+  "word": "fine",
+  "start": 61.245,
+  "end": 61.655,
+  "line": 23
+ },
+ {
+  "word": "Flat",
+  "start": 62.405,
+  "end": 62.756,
+  "line": 23
+ },
+ {
+  "word": "but",
+  "start": 62.756,
+  "end": 63.048,
+  "line": 23
+ },
+ {
+  "word": "fine",
+  "start": 63.048,
+  "end": 63.399,
+  "line": 23
+ },
+ {
+  "word": "And",
+  "start": 63.829,
+  "end": 64.016,
+  "line": 24
+ },
+ {
+  "word": "for",
+  "start": 64.016,
+  "end": 64.203,
+  "line": 24
+ },
+ {
+  "word": "the",
+  "start": 64.203,
+  "end": 64.343,
+  "line": 24
+ },
+ {
+  "word": "first",
+  "start": 64.343,
+  "end": 64.67,
+  "line": 24
+ },
+ {
+  "word": "time",
+  "start": 64.67,
+  "end": 64.951,
+  "line": 24
+ },
+ {
+  "word": "ever",
+  "start": 64.951,
+  "end": 65.184,
+  "line": 24
+ },
+ {
+  "word": "he",
+  "start": 65.934,
+  "end": 66.185,
+  "line": 25
+ },
+ {
+  "word": "smelled",
+  "start": 66.185,
+  "end": 66.623,
+  "line": 25
+ },
+ {
+  "word": "of",
+  "start": 66.623,
+  "end": 66.811,
+  "line": 25
+ },
+ {
+  "word": "perfume",
+  "start": 66.811,
+  "end": 67.437,
+  "line": 25
+ }
 ]

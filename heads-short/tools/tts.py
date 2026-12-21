@@ -16,7 +16,7 @@ k = Kokoro(f"{mdir}/kokoro-v1.0.onnx", f"{mdir}/voices-v1.0.bin")
 tok = Tokenizer()
 txt = open(script).read().split("## Script")[1].split("##")[0].strip().splitlines()[1:]
 lines = [l.strip() for l in txt if l.strip()]
-SAY = {"1957": "nineteen fifty-seven", "1958": "nineteen fifty-eight", "2200": "twenty-two hundred", "Kaputnik": "Ka-pootnik", "Civalleri": "Chee-valleri"}
+SAY = {"1957": "nineteen fifty-seven", "1958": "nineteen fifty-eight", "2200": "twenty-two hundred", "Kaputnik": "Ka-pootnik", "Civalleri": "Cheeval-lehree"}
 SR = 24000
 GAP_SENT, GAP_LINE, BEAT = 0.28, 0.40, 0.72  # within a line / between lines / before a punchline
 
