@@ -1,13 +1,13 @@
-// Timeline of "The War of the Heads": shots timed to the narration words (voice/words.json, frames at 30 fps), the
-// story state and the camera grammar of the cartoon-3d-short skill: hard cuts on big jumps, smootherstep glides,
-// every hold creeps in, 7-frame flip kicks on impacts, small rolls.
-// World layout (metres, y up):
-//   TOWN (origin): the square. Town hall front at z = +20 (balcony), the street runs south from z = -22.
-//     The three armies face the camera from the south: Communists at +x (screen-left), Megaminds centre, Divas at -x.
-//   CH (x = +3000): the committee room (long table, chairs, the calendar on the back wall).
+// Timeline of "Princess Matilde: The Hundred Attempts": shots timed to the narration words (voice/words.json, frames
+// at 30 fps), the story state and the camera grammar of the cartoon-3d-short skill: hard cuts on big jumps,
+// smootherstep glides, every hold creeps in, 7-frame flip kicks on impacts, small rolls.
+// World layout (metres, y up; the camera mostly looks +z, so screen-right is world -x):
+//   the meadow (z < 13.4), the moat (z 14..18) with the drawbridge at x = 0, Matilde's pink castle behind it
+//   (curtain wall front at z = CW = 20, gate at x = 0, her tall tower at x = -8 with the balcony facing the meadow).
+//   WRONG (x = -3000): the grey wrong castle with its balcony.
 import { Light } from "./lights";
 export const FPS = 30;
-export const TOTAL = 2048;
+export const TOTAL = 1830;
 export const D0 = 0;
 export type V3 = [number, number, number];
 
@@ -16,52 +16,48 @@ export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 -
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 
 // ---------------- places ----------------
-export const HALL_Z = 20; // town hall front face
-export const BAL_Y = 5.2; // balcony floor
-/** Luca on the balcony */
-export const GIG: V3 = [0, BAL_Y, 19.0];
-/** kept for sets.ts (the plinth is not built in this short) */
-export const PLINTH: V3 = [0, 0, 5];
-export const PLINTH_H = 2.0;
-export const SHOP_X = -21.9;
-export const DOOR: V3 = [SHOP_X, 0, 1.2];
-export const CH: V3 = [3000, 0, 0];
-export const STU: V3 = [-3000, 0, 0];
-export const LINE_Z = 2.7;
-/** the three leaders in front of their armies */
-export const LUCA0: V3 = [6, 0, 1];
-export const JACK0: V3 = [0, 0, 0.6];
-export const SONIA0: V3 = [-6, 0, 1];
-/** the giant head's card scale (400-unit prop card x 0.00216 m x HS = 6.9 m) and its centre height above its ground point */
-export const HS = 8;
-export const HEAD_C = (385 - 200) * 0.00216 * HS;
-export const HEAD_R = 182 * 0.00216 * HS;
-/** the committee room calendar on the back wall */
-export const CAL: V3 = [CH[0] - 1.75, 1.45, CH[2] + 6.85];
+export const CW = 20;
+/** Matilde's tower (centre) and the spot where she stands on its balcony */
+export const TOWER: V3 = [-8, 0, 23];
+export const BAL: V3 = [-8, 9, 19.2];
+/** the gate door: hinge at the screen-right jamb, the door spans +x */
+export const DOOR_HINGE: V3 = [-1.8, 0, CW + 0.5];
+export const doorOpen = (f: number) => f < 1486 ? 0 : 1.75 * smooth((f - 1486) / 14);
+export const WRONG: V3 = [-3000, 0, 0];
+/** the wrong castle balcony floor point */
+export const WBAL: V3 = [WRONG[0], 5.2, WRONG[2] + 9.0];
+export const M0: V3 = [0, 0, 6];
+export const G0: V3 = [0.5, 0, 5];
+export const SER: V3 = [-6.6, 0, 11.6];
+export const CAT: V3 = [4, 0, 4];
+export const HOLE: V3 = [5.3, 0, 12.7];
+export const TABLE: V3 = [0, 0, 8];
+export const ARCH: V3 = [0, 0, 8.8];
+export const LECT: V3 = [2.9, 0, 7.0];
+/** the dragon peeking over the wall (shot 5) */
+export const DPEEK: V3 = [6, 3.6, 23.4];
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: Light; sunAz?: number; sunEl?: number; sun?: boolean };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 122, light: "day" }, // three armies, zero brain cells
-  { id: 2, a: 122, b: 268, light: "day" }, // Luca and the smelly Communists
-  { id: 3, a: 268, b: 404, light: "day" }, // Jack Desi and the Megaminds
-  { id: 4, a: 404, b: 510, light: "day" }, // Sonia ... on ponies
-  { id: 5, a: 510, b: 575, light: "day" }, // war declared
-  { id: 6, a: 575, b: 762, light: "day" }, // two foreheads merge; four hundred
-  { id: 7, a: 762, b: 898, light: "day" }, // the giant head rolls: I'm hungry
-  { id: 8, a: 898, b: 1052, light: "day" }, // Luca nationalizes gravity; the committee
-  { id: 9, a: 1052, b: 1168, light: "day", sunAz: 60, sunEl: 45 }, // Thursdays ... it was Monday
-  { id: 10, a: 1168, b: 1294, light: "day" }, // everything froze
-  { id: 11, a: 1294, b: 1417, light: "day" }, // the smell can't fall either
-  { id: 12, a: 1417, b: 1616, light: "night" }, // ponies up onto the head: the nightclub
-  { id: 13, a: 1616, b: 1738, light: "day", sunAz: 60, sunEl: 45 }, // Thursday: unanimous
-  { id: 14, a: 1738, b: 1812, light: "day" }, // the head falls on Luca
-  { id: 15, a: 1812, b: 1912, light: "day" }, // flat, but fine
-  { id: 16, a: 1912, b: TOTAL, light: "day" }, // he smelled of perfume
+  { id: 1, a: 0, b: 128, light: "day" }, // Matilde, the most beautiful
+  { id: 2, a: 128, b: 200, light: "day" }, // the magnificent castle
+  { id: 3, a: 200, b: 288, light: "day" }, // Sir Gigio, his heart
+  { id: 4, a: 288, b: 428, light: "day" }, // the plans: all terrible
+  { id: 5, a: 428, b: 560, light: "day" }, // attempt one: serenade; the dragon wakes
+  { id: 6, a: 560, b: 640, light: "day" }, // the noise complaint
+  { id: 7, a: 640, b: 842, light: "day" }, // attempt two: the white horse (a cow, painted, in the rain)
+  { id: 8, a: 842, b: 1009, light: "day" }, // attempt twelve: catapult; wrong castle
+  { id: 9, a: 1009, b: 1125, light: "day" }, // attempt forty: the poem; the dragon eats it
+  { id: 10, a: 1125, b: 1222, light: "day" }, // the review: two stars
+  { id: 11, a: 1222, b: 1368, light: "day" }, // attempt ninety-nine: the tunnel fills with moat
+  { id: 12, a: 1368, b: 1485, light: "day" }, // attempt one hundred: knocks
+  { id: 13, a: 1485, b: 1555, light: "day" }, // Matilde said yes
+  { id: 14, a: 1555, b: 1680, light: "day" }, // not to Gigio: the bet with the dragon
+  { id: 15, a: 1680, b: TOTAL, light: "day" }, // the wedding: the dragon's speech
 ];
-/** crossfades (frames) at place / time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 5: 8, 8: 8, 10: 8, 12: 10, 13: 10, 14: 8, 16: 12 };
-export const FLASH_AT = 122;
+export const XFADE: Record<number, number> = { 5: 8, 7: 8, 9: 8, 11: 8, 12: 10, 15: 12 };
+export const FLASH_AT = 128;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -74,13 +70,12 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 
 // ---------------- story state ----------------
 const T = (f: number) => f / FPS;
-/** the rolling giant head (shot 7): along -x across the square at z = 7, stops by 852 */
-export const rollX = (f: number) => 26 - 30 * easeOut((f - 762) / 92);
-/** the falling head (shot 14): hangs at 16 m, drops from 1754, lands at 1781 */
-export const fallY = (f: number) => f < 1754 ? 16 : Math.max(0, 16 * (1 - ((f - 1754) / 27) ** 2));
-/** the club: the head floats with its ground point at CLUB_Y; ponies climb the air up to its crown */
-export const CLUB: V3 = [0, 2.4, 9];
-export const CROWN_Y = CLUB[1] + (385 - 30) * 0.00216 * HS;
+/** the catapult arm 0 cocked .. 1 fired (fires on "catapulted") */
+export const catArm = (f: number) => smooth((f - 887) / 5);
+/** Gigio in flight across the sky (shot 8b): from screen-left high to past the tower, screen-right */
+export const flight = (f: number): V3 => { const u = clamp01((f - 900) / 62); return [9 - 24 * u, 7 + 7 * Math.sin(Math.PI * u) + 2 * u, 8 + 9 * u]; };
+/** the geyser height (shot 11b) */
+export const geyser = (f: number) => clamp01((f - 1326) / 14);
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -114,58 +109,56 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const at = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 
-const C = CH[0];
-const S1a = (f: number) => dolly([0.5, 4.6, -12], [0, 1.4, 5], pushK(f, 0, 0.0018), { fov: 50, roll: -0.02 });
-const S1b = (f: number) => dolly([0.2, 1.45, -6.6], [0, 1.25, 1.0], pushK(f, 72, 0.0022, 0.007, 20), { fov: 56, roll: 0.03 });
-const S2a = (f: number) => dolly([LUCA0[0] + 0.35, 1.45, -1.6], at(LUCA0, [0, 1.45, 0]), pushK(f, 122, 0.0022), { fov: 42, roll: -0.03 });
-const S2b = (f: number) => dolly([7.4, 1.7, -3.4], [7.2, 1.35, 5], pushK(f, 210, 0.0025, 0.007, 25), { fov: 50, roll: 0.03 });
-const S3a = (f: number) => dolly([JACK0[0] + 0.3, 1.35, -2.4], at(JACK0, [0, 1.35, 0]), pushK(f, 268, 0.0022), { fov: 44, roll: 0.03 });
-const S3b = (f: number) => dolly([0.4, 1.4, -3.6], [0, 1.1, 5], pushK(f, 332, 0.0025, 0.006, 25), { fov: 52, roll: -0.03 });
-const S4a = (f: number) => dolly([SONIA0[0] - 0.2, 1.45, -0.9], at(SONIA0, [0, 1.42, 0]), pushK(f, 404, 0.0025), { fov: 40, roll: -0.03 });
-const S4b = (f: number) => dolly([-6.5, 2.2, -7.5], [-6.5, 1.1, 4], pushK(f, 474, 0.002, 0.008, 20), { fov: 54, roll: 0.03 });
-const S5a = (f: number) => dolly([0, 3.6, -13], [0, 1.3, 4], pushK(f, 510, 0.0022, 0.006, 25), { fov: 52, roll: 0.02 });
-const S6a = (f: number) => dolly([0.1, 1.2, -2.6], [0, 1.05, 2], pushK(f, 575, 0.0018), { fov: 48, roll: 0.02 });
-const S6b = (f: number) => dolly([0.5, 2.4, -12], [0, 3.6, 6], pushK(f, 712, 0.002, 0.006, 25), { fov: 54, roll: -0.03 });
-const S7a = (f: number) => dolly([1, 1.6, -11], [rollX(Math.min(f, 852)) * 0.6, 3.4, 7], pushK(f, 762, 0.0016), { fov: 58, roll: 0.02 });
-const S7b = (f: number) => dolly([-2.6, 3.0, -6.5], [-3.6, 5.2, 7], pushK(f, 860, 0.0028, 0.006, 20), { fov: 56, roll: -0.03 });
-const S8a = (f: number) => dolly([0.8, 6.35, 16.2], at(GIG, [0, 1.35, 0]), pushK(f, 898, 0.0025, 0.007, 20), { fov: 40, roll: 0.03 });
-const S8b = (f: number) => dolly([C - 0.3, 1.8, -6.4], [C, 1.15, 1.5], pushK(f, 966, 0.0016), { fov: 52, roll: -0.02 });
-const S9a = (f: number) => dolly([C - 0.4, 1.7, 0.2], [CAL[0] + 0.3, 1.8, CAL[2]], pushK(f, 1052, 0.0018), { fov: 48, roll: 0.02 });
-const S9b = (f: number) => dolly([CAL[0] - 0.1, 2.05, CAL[2] - 2.3], [CAL[0], 2.0, CAL[2]], pushK(f, 1130, 0.003, 0.008, 20), { fov: 42, roll: -0.04 });
-const S10a = (f: number) => dolly([1.2, 1.3, -14], [0, 4.2, 8], pushK(f, 1168, 0.0018), { fov: 58, roll: -0.02 });
-const S10b = (f: number) => dolly([-2.5, 4.6, 2.5], [-4, 6.4, 14], pushK(f, 1272, 0.003, 0.006, 20), { fov: 46, roll: 0.03 });
-const S11a = (f: number) => dolly([7.4, 1.6, -3.0], [7.2, 1.6, 5], pushK(f, 1294, 0.002), { fov: 52, roll: 0.02 });
-const S12a = (f: number) => dolly([1, 5.5, -9], [0, 7.2, 9], pushK(f, 1417, 0.0018), { fov: 56, roll: -0.02 });
-const S12b = (f: number) => dolly([0.8, CROWN_Y + 1.4, CLUB[2] - 6], [0, CROWN_Y + 0.9, CLUB[2]], pushK(f, 1504, 0.0022), { fov: 50, roll: 0.03 });
-const S12c = (f: number) => dolly([1.6, 1.3, -1.4], [-0.6, 1.25, 5], pushK(f, 1550, 0.0022), { fov: 52, roll: -0.03 });
-const S13a = (f: number) => dolly([CAL[0] - 0.1, 2.05, CAL[2] - 2.4], [CAL[0], 2.0, CAL[2]], pushK(f, 1616, 0.0025), { fov: 42, roll: 0.03 });
-const S13b = (f: number) => dolly([C - 0.3, 1.9, -6.8], [C, 1.3, 1.0], pushK(f, 1646, 0.002, 0.007, 25), { fov: 60, roll: -0.02 });
-const S14a = (f: number) => dolly([0.4, 0.75, -3.2], [0, 2.6, 2], pushK(f, 1738, 0.002), { fov: 60, roll: 0.03 });
-const S15a = (f: number) => dolly([0.3, 0.9, -2.2], [0, 0.35, 2], pushK(f, 1812, 0.0022, 0.007, 20), { fov: 50, roll: -0.03 });
-const S16a = (f: number) => dolly([0.4, 2.0, -5.5], [0, 0.5, 2], pushK(f, 1912, 0.0018), { fov: 54, roll: 0.02 });
-const S16b = (f: number) => dolly([0.2, 0.85, -1.6], [0, 0.4, 2], pushK(f, 1978, 0.0025, 0.007, 25), { fov: 48, roll: -0.03 });
+
+const S1a = (f: number) => dolly([0.3, 1.55, 3.0], [0, 1.45, 6], pushK(f, 0, 0.0022), { fov: 42, roll: -0.03 });
+const S1b = (f: number) => dolly([0.12, 1.66, 4.75], [0, 1.6, 6], pushK(f, 63, 0.0025, 0.006, 20), { fov: 38, roll: 0.03 });
+const S2a = (f: number) => { const u = smooth((f - 128) / 72); return dolly([0.6, 1.2 + 2.2 * u, -15], [0, 7 + 2 * u, 20], pushK(f, 128, 0.0016, 0.005, 18), { fov: 54, roll: 0.02 - 0.03 * u }); };
+const S3a = (f: number) => dolly([0.9, 1.5, 2.0], [0.5, 1.42, 5], pushK(f, 200, 0.0022, 0.006, 20), { fov: 42, roll: 0.03 });
+const S4a = (f: number) => dolly([0.2, 1.35, 1.3], [0.1, 1.15, 5], pushK(f, 288, 0.002), { fov: 50, roll: -0.03 });
+const S4b = (f: number) => dolly([-0.35, 0.95, 3.4], [-0.3, 0.85, 4.85], pushK(f, 390, 0.003, 0.008, 18), { fov: 42, roll: 0.04 });
+const S5a = (f: number) => dolly([-4.2, 1.5, 3.2], [-7.4, 6.4, 17], pushK(f, 428, 0.0018), { fov: 54, roll: 0.03 });
+const S5b = (f: number) => dolly([5.2, 6.0, 13.5], [6, 7.6, 23.4], pushK(f, 508, 0.0025, 0.008, 20), { fov: 40, roll: -0.03 });
+const S6a = (f: number) => dolly([0.2, 1.8, -0.4], [0, 1.65, 6.6], pushK(f, 560, 0.0022, 0.006, 20), { fov: 50, roll: 0.02 });
+const S7a = (f: number) => dolly([-3.6, 1.7, 1.0], [-7, 5.0, 15], pushK(f, 640, 0.0018), { fov: 54, roll: -0.02 });
+const S7b = (f: number) => dolly([-6.4, 1.35, 7.0], [-7.0, 1.15, 11.4], pushK(f, 712, 0.0024, 0.007, 20), { fov: 50, roll: 0.03 });
+const S8a = (f: number) => dolly([3.0, 1.7, -2.4], [4.2, 1.9, 4], pushK(f, 842, 0.0018), { fov: 52, roll: 0.02 });
+const S8b = (f: number) => dolly([0.5, 5.0, -8], [-3, 9.5, 18], pushK(f, 900, 0.0016), { fov: 58, roll: -0.03 });
+const S8c = (f: number) => dolly([WRONG[0] + 0.5, 6.0, WRONG[2] + 4.6], [WRONG[0], 6.1, WRONG[2] + 9.0], pushK(f, 965, 0.0025, 0.008, 18), { fov: 46, roll: 0.04 });
+const S9a = (f: number) => dolly([0.7, 1.5, 3.0], [0.3, 1.4, 6], pushK(f, 1009, 0.0022), { fov: 42, roll: -0.03 });
+const S9b = (f: number) => dolly([-0.5, 1.8, 0.6], [0.9, 1.6, 6.6], pushK(f, 1075, 0.0022, 0.006, 18), { fov: 52, roll: 0.03 });
+const S10a = (f: number) => dolly([2.0, 2.0, 1.6], [2.2, 1.75, 7], pushK(f, 1125, 0.0022), { fov: 48, roll: -0.02 });
+const S10b = (f: number) => dolly([2.25, 0.98, 5.0], [2.2, 0.9, 7], pushK(f, 1186, 0.003, 0.008, 18), { fov: 40, roll: 0.04 });
+const S11a = (f: number) => dolly([3.9, 1.6, 8.6], [4.9, 0.95, 13], pushK(f, 1222, 0.0022), { fov: 50, roll: 0.02 });
+const S11b = (f: number) => dolly([3.4, 2.2, 4.6], [5.0, 3.6, 13], pushK(f, 1320, 0.0018, 0.006, 18), { fov: 58, roll: -0.03 });
+const S12a = (f: number) => dolly([0.9, 1.6, 7.6], [0, 1.9, 20], pushK(f, 1368, 0.0018), { fov: 46, roll: 0.02 });
+const S12b = (f: number) => dolly([4.4, 1.55, 17.0], [0, 1.6, 19.6], pushK(f, 1415, 0.0022, 0.006, 20), { fov: 44, roll: -0.03 });
+const S13a = (f: number) => dolly([1.9, 1.6, 14.6], [0.3, 1.55, 20.2], pushK(f, 1485, 0.0022, 0.006, 20), { fov: 42, roll: 0.03 });
+const S14a = (f: number) => dolly([1.25, 1.68, 16.9], [0.95, 1.62, 18.6], pushK(f, 1555, 0.0025, 0.008, 18), { fov: 40, roll: -0.04 });
+const S14b = (f: number) => dolly([0.1, 1.7, 3.4], [0, 1.3, 8.3], pushK(f, 1610, 0.0022, 0.006, 20), { fov: 48, roll: 0.03 });
+const S15a = (f: number) => dolly([0.1, 1.8, 0.4], [0, 1.9, 8.5], pushK(f, 1680, 0.0018), { fov: 52, roll: -0.02 });
+const S15b = (f: number) => dolly([2.4, 2.1, 3.4], [2.9, 1.95, 7.4], pushK(f, 1726, 0.0022, 0.006, 20), { fov: 46, roll: 0.03 });
 
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }, { f: 72, cut: true, s: S1b }],
-  2: [{ f: 122, s: S2a }, { f: 210, cut: true, s: S2b }],
-  3: [{ f: 268, s: S3a }, { f: 332, cut: true, s: S3b }],
-  4: [{ f: 404, s: S4a }, { f: 474, cut: true, s: S4b }],
-  5: [{ f: 510, s: S5a }],
-  6: [{ f: 575, s: S6a }, { f: 712, cut: true, s: S6b }],
-  7: [{ f: 762, s: S7a }, { f: 860, cut: true, s: S7b }],
-  8: [{ f: 898, s: S8a }, { f: 966, cut: true, s: S8b }],
-  9: [{ f: 1052, s: S9a }, { f: 1130, cut: true, s: S9b }],
-  10: [{ f: 1168, s: S10a }, { f: 1272, cut: true, s: S10b }],
-  11: [{ f: 1294, s: S11a }],
-  12: [{ f: 1417, s: S12a }, { f: 1504, cut: true, s: S12b }, { f: 1550, cut: true, s: S12c }],
-  13: [{ f: 1616, s: S13a }, { f: 1646, cut: true, s: S13b }],
-  14: [{ f: 1738, s: S14a }],
-  15: [{ f: 1812, s: S15a }],
-  16: [{ f: 1912, s: S16a }, { f: 1978, cut: true, s: S16b }],
+  1: [{ f: 0, s: S1a }, { f: 63, cut: true, s: S1b }],
+  2: [{ f: 128, s: S2a }],
+  3: [{ f: 200, s: S3a }],
+  4: [{ f: 288, s: S4a }, { f: 390, cut: true, s: S4b }],
+  5: [{ f: 428, s: S5a }, { f: 508, cut: true, s: S5b }],
+  6: [{ f: 560, s: S6a }],
+  7: [{ f: 640, s: S7a }, { f: 712, cut: true, s: S7b }],
+  8: [{ f: 842, s: S8a }, { f: 900, cut: true, s: S8b }, { f: 965, cut: true, s: S8c }],
+  9: [{ f: 1009, s: S9a }, { f: 1075, cut: true, s: S9b }],
+  10: [{ f: 1125, s: S10a }, { f: 1186, cut: true, s: S10b }],
+  11: [{ f: 1222, s: S11a }, { f: 1320, cut: true, s: S11b }],
+  12: [{ f: 1368, s: S12a }, { f: 1415, cut: true, s: S12b }],
+  13: [{ f: 1485, s: S13a }],
+  14: [{ f: 1555, s: S14a }, { f: 1610, cut: true, s: S14b }],
+  15: [{ f: 1680, s: S15a }, { f: 1726, cut: true, s: S15b }],
 };
 
-/** impact kicks [time s, gain]: the image offset flips sign every frame and decays over 7 f */
-const KICKS: [number, number][] = [[246, 0.4], [485, 0.5], [535, 0.5], [678, 0.4], [731, 0.6], [940, 0.4], [1145, 0.5], [1372, 0.5], [1708, 0.5], [1781, 1.0], [1872, 0.4], [1986, 0.3]].map(([f, g]) => [f / FPS, g] as [number, number]);
+/** impact kicks [frame, gain]: the image offset flips sign every frame and decays over 7 f */
+const KICKS: [number, number][] = [[182, 0.3], [260, 0.3], [403, 0.4], [531, 0.5], [611, 0.6], [731, 0.5], [889, 0.6], [966, 1.0], [1092, 0.6], [1190, 0.5],
+  [1328, 0.8], [1441, 0.3], [1452, 0.3], [1460, 0.35], [1527, 0.3], [1574, 0.4], [1637, 0.5], [1763, 0.3]].map(([f, g]) => [f / FPS, g] as [number, number]);
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -186,11 +179,10 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 0 }, { f: 72, cInf: 8 }, { f: 122, cInf: 13 }, { f: 210, cInf: 8 }, { f: 268, cInf: 13 }, { f: 332, cInf: 8 },
-  { f: 404, cInf: 13 }, { f: 474, cInf: 5 }, { f: 510, cInf: 3 }, { f: 575, cInf: 10 }, { f: 712, cInf: 2 }, { f: 762, cInf: 2 }, { f: 860, cInf: 6 },
-  { f: 898, cInf: 12 }, { f: 966, cInf: 6 }, { f: 1052, cInf: 6 }, { f: 1130, cInf: 12 }, { f: 1168, cInf: 0 }, { f: 1272, cInf: 6 },
-  { f: 1294, cInf: 8 }, { f: 1417, cInf: 0 }, { f: 1504, cInf: 6 }, { f: 1550, cInf: 8 }, { f: 1616, cInf: 12 }, { f: 1646, cInf: 6 },
-  { f: 1738, cInf: 4 }, { f: 1812, cInf: 10 }, { f: 1912, cInf: 5 }, { f: 1978, cInf: 12 },
+  { f: 0, cInf: 10 }, { f: 63, cInf: 14 }, { f: 128, cInf: 0 }, { f: 200, cInf: 12 }, { f: 288, cInf: 10 }, { f: 390, cInf: 12 },
+  { f: 428, cInf: 2 }, { f: 508, cInf: 6 }, { f: 560, cInf: 8 }, { f: 640, cInf: 2 }, { f: 712, cInf: 9 }, { f: 842, cInf: 6 }, { f: 900, cInf: 0 },
+  { f: 965, cInf: 8 }, { f: 1009, cInf: 12 }, { f: 1075, cInf: 8 }, { f: 1125, cInf: 9 }, { f: 1186, cInf: 12 }, { f: 1222, cInf: 8 }, { f: 1320, cInf: 4 },
+  { f: 1368, cInf: 3 }, { f: 1415, cInf: 8 }, { f: 1485, cInf: 8 }, { f: 1555, cInf: 14 }, { f: 1610, cInf: 8 }, { f: 1680, cInf: 5 }, { f: 1726, cInf: 10 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

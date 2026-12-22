@@ -9,7 +9,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, GEOS } from "./cast";
-import { FPS, SHOTS, camAt, ShotDef } from "./story";
+import { FPS, SHOTS, camAt, ShotDef, doorOpen } from "./story";
 import { buildSets, Sets } from "./sets";
 
 export type Kit = Record<string, never>;
@@ -131,6 +131,8 @@ export class World {
     const wm = new THREE.Mesh(wg, waterM);
     wm.receiveShadow = true;
     wm.position.y = -7.2; R.add(wm); this.water = wm;
+    // the castle moat: a strip of the same water between the stone kerbs
+    { const mg = new THREE.PlaneGeometry(120, 4.0); mg.rotateX(-Math.PI / 2); const moat = new THREE.Mesh(mg, waterM); moat.position.set(0, 0.06, 16); moat.receiveShadow = true; R.add(moat); }
 
   }
 
@@ -265,6 +267,7 @@ export class World {
     const S = this.S, night = SHOTS[id - 1].light === "night";
     S.hands.rotation.z = 0.4 + 0.0004 * f;
     S.beam.visible = false;
+    S.door.rotation.y = -doorOpen(f);
     for (const w of S.windows) w.color.setRGB(night ? 0.12 : 1.6, night ? 0.16 : 1.8, night ? 0.35 : 2.1);
     S.lampShade.color.setRGB(night ? 3.2 : 1.6, night ? 2.5 : 1.4, night ? 1.2 : 0.9);
   }

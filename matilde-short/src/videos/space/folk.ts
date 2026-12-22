@@ -231,4 +231,186 @@ export const fxPop = (p: Pen, u: number) => {
   for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; p.ell(200 + Math.cos(a) * r, 200 + Math.sin(a) * r, 46 * (1 - u * 0.5), 46 * (1 - u * 0.5), "#ffffff", 6); }
   p.g.globalAlpha = 1;
 };
+
+
+// ======================= Princess Matilde: The Hundred Attempts =======================
+/** Princess Matilde: long black hair, green eyes, tiara, light-blue gown */
+export const MATILDE: Outfit = { jacket: "#8fc6ea", pants: "#3b4a6a", boots: "#5a7aa8", hat: "hair", hair: "#17131b", style: "long", tiara: "#f2c443", eyes: "#2f9a5a",
+  dress: "#8fc6ea", lips: "#d65a7a", skin: "#f9dcc6", buttons: "#ffffff", belt: "#f2c443" };
+/** Sir Gigio: shiny armour, knight's helmet with a big red plume, a sword */
+export const GIGIO: Outfit = { jacket: "#b9c3cd", pants: "#8d969f", boots: "#5a6068", hat: "knight", plume: "#d6312c", skin: "#f7cfae", buttons: "#e8c45a", belt: "#7a4a2a", sword: true };
+/** a soaked, battered Gigio after ninety-nine attempts */
+export const GIGIO_HURT: Outfit = { ...GIGIO, bandage: true };
+/** a guard of the wrong castle: grey tunic, steel helmet */
+export const GUARD = (v = 0): Outfit => ({ jacket: ["#6f7480", "#64707a", "#7a7468"][v % 3], pants: "#3a3d47", boots: "#2a2420", hat: "knight", plume: ["#2f5f9a", "#3a7a4a", "#6a3a8a"][v % 3], skin: ["#f2c6a2", "#e8b890", "#f7d2b8"][v % 3], buttons: "#c9ccd2", moustache: v % 2 ? "#5a3b2a" : undefined });
+
+const DG = "#5fae4a", DGD = "#3f8a3a", DBELLY = "#f2dc8a";
+/** the dragon, front view, 400 x 400 prop card (ground 200, 385). eyes: open | sleep | squint | happy; mouth 0..1;
+ *  hold: what its little hands carry */
+export const fxDragon = (p: Pen, o: { eyes?: "open" | "sleep" | "squint" | "happy"; mouth?: number; glasses?: boolean; hold?: "none" | "form" | "review" | "cards" | "scroll" | "coins"; wing?: number; look?: number; chew?: number } = {}) => {
+  const m = o.mouth ?? 0, lk = (o.look ?? 0) * 10, wg = o.wing ?? 0;
+  // tail curling out to the right, wings behind
+  p.poly([[270, 350], [340, 352], [376, 322], [372, 290], [356, 300], [352, 326], [300, 330]], DG, 7);
+  for (let i = 0; i < 3; i++) p.poly([[350 - i * 22, 340 - i * 4], [360 - i * 22, 318 - i * 4], [338 - i * 22, 334 - i * 4]], "#f2b632", 4);
+  for (const sd of [-1, 1]) p.poly([[200 + sd * 70, 190], [200 + sd * (150 + 10 * wg), 120 - 30 * wg], [200 + sd * 168, 200 - 20 * wg], [200 + sd * 140, 190], [200 + sd * 150, 240], [200 + sd * 100, 232]], "#8fcf6a", 6);
+  // body: a chubby pear, light belly
+  p.ell(200, 278, 108, 108, DG, 8);
+  p.clip(Array.from({ length: 40 }, (_, i) => [200 + Math.cos(i / 40 * 6.283) * 106, 278 + Math.sin(i / 40 * 6.283) * 106] as P2), () => p.ell(232, 300, 110, 110, DGD, 0));
+  p.ell(200, 292, 64, 80, DBELLY, 5);
+  for (let i = 0; i < 4; i++) p.arc(200, 236 + i * 32, 52 - Math.abs(i - 1.5) * 6, 10, 20, 160, 3, "#d8bf6a");
+  // feet
+  for (const sd of [-1, 1]) { p.ell(200 + sd * 62, 376, 40, 16, DG, 6); for (let k = -1; k <= 1; k++) p.ell(200 + sd * 62 + k * 14, 386, 5, 4, "#f4f1ea", 2); }
+  // head
+  const hx = 200 + lk, hy = 120;
+  for (const sd of [-1, 1]) p.poly([[hx + sd * 40, hy - 46], [hx + sd * 62, hy - 96], [hx + sd * 58, hy - 40]], "#f2e6c0", 5); // horns
+  for (let i = 0; i < 3; i++) p.poly([[hx - 14 + i * 14, hy - 62], [hx - 7 + i * 14, hy - 80], [hx + i * 14, hy - 62]], "#f2b632", 4);
+  p.ell(hx, hy, 78, 66, DG, 8);
+  p.ell(hx, hy + 34, 64, 36, "#7cc25e", 6); // snout
+  for (const sd of [-1, 1]) p.ell(hx + sd * 22, hy + 26, 6, 4, "#241726", 0);
+  // eyes
+  for (const sd of [-1, 1]) {
+    const x = hx + sd * 34, y = hy - 16;
+    if (o.eyes === "sleep") p.arc(x, y - 2, 14, 8, 20, 160, 5);
+    else if (o.eyes === "happy") p.arc(x, y + 6, 14, 10, 200, 340, 5);
+    else if (o.eyes === "squint") { p.ell(x, y, 16, 9, "#ffffff", 4); p.ell(x + lk * 0.3, y + 1, 5, 6, "#241726", 0); p.stroke([[x - 18, y - 12 + sd * -2], [x + 18, y - 8 + sd * 2]], 6); }
+    else { p.ell(x, y, 17, 19, "#ffffff", 5); p.ell(x + lk * 0.4, y + 2, 7, 9, "#241726", 0); }
+  }
+  if (o.glasses) { for (const sd of [-1, 1]) p.ell(hx + sd * 34, hy - 16, 22, 18, null, 5); p.stroke([[hx - 12, hy - 18], [hx + 12, hy - 18]], 5); }
+  // mouth
+  if (m > 0.1) { p.ell(hx, hy + 50, 32 * (0.6 + 0.4 * m), 6 + 22 * m, "#5a1e28", 5); p.ell(hx, hy + 52 + 12 * m, 16 * m, 6 * m, "#e86e78", 0);
+    for (const sd of [-1, 1]) p.poly([[hx + sd * 18, hy + 46 - 4 * m], [hx + sd * 12, hy + 56], [hx + sd * 6, hy + 46 - 4 * m]], "#ffffff", 2); }
+  else if (o.chew) p.stroke([[hx - 26, hy + 48], [hx - 10, hy + 54 + 4 * Math.sin(o.chew * 6.283)], [hx + 10, hy + 50], [hx + 26, hy + 54]], 5);
+  else p.stroke([[hx - 28, hy + 50], [hx, hy + 54], [hx + 28, hy + 48]], 5);
+  // arms and what they hold
+  const hold = o.hold ?? "none";
+  const hand = (x: number, y: number) => p.ell(x, y, 14, 12, DG, 5);
+  if (hold === "none") { for (const sd of [-1, 1]) { p.stroke([[200 + sd * 70, 230], [200 + sd * 92, 280]], 18); p.stroke([[200 + sd * 70, 230], [200 + sd * 92, 280]], 10, DG); hand(200 + sd * 94, 284); } return; }
+  // a held card in front of the belly, held up by both hands
+  const card = (w: number, h: number, y: number, fill: string, inner: (x0: number, y0: number) => void) => {
+    const x0 = 200 - w / 2, y0 = y - h / 2;
+    p.poly([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], fill, 5); inner(x0, y0);
+    for (const sd of [-1, 1]) { p.stroke([[200 + sd * 70, 230], [200 + sd * (w / 2 + 4), y]], 18); p.stroke([[200 + sd * 70, 230], [200 + sd * (w / 2 + 4), y]], 10, DG); hand(200 + sd * (w / 2), y); }
+  };
+  const star = (x: number, y: number, r: number, fill: string | null) => { const pts: P2[] = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } p.poly(pts, fill, 3); };
+  if (hold === "form") card(120, 150, 262, "#fbfaf4", (x0, y0) => { p.poly([[x0 - 4, y0 - 6], [x0 + 124, y0 - 6], [x0 + 124, y0 + 10], [x0 - 4, y0 + 10]], "#8a5a30", 3); for (let i = 0; i < 6; i++) p.stroke([[x0 + 14, y0 + 30 + i * 18], [x0 + (i % 2 ? 80 : 104), y0 + 30 + i * 18]], 3, "#9aa0b0"); p.ell(x0 + 88, y0 + 124, 18, 14, null, 4); p.ell(x0 + 88, y0 + 124, 18, 14, "rgba(214,49,44,0.85)", 0); });
+  else if (hold === "review") card(180, 84, 262, "#fbfaf4", (x0, y0) => { for (let i = 0; i < 5; i++) star(x0 + 22 + i * 34, y0 + 42, 15, i < 2 ? "#f2c443" : "#e8e4da"); });
+  else if (hold === "cards") card(110, 72, 262, "#fbfaf4", (x0, y0) => { for (let i = 0; i < 3; i++) { const x = x0 + 12 + i * 30; p.poly([[x, y0 + 8], [x + 26, y0 + 8], [x + 26, y0 + 62], [x, y0 + 62]], "#ffffff", 3); p.ell(x + 13, y0 + 35, 6, 7, i % 2 ? "#d6312c" : "#241726", 0); } });
+  else if (hold === "scroll") card(150, 110, 258, "#f4e6c4", (x0, y0) => { for (let i = 0; i < 4; i++) p.stroke([[x0 + 16, y0 + 24 + i * 22], [x0 + (i % 2 ? 110 : 134), y0 + 24 + i * 22]], 3, "#a08a6a"); p.ell(x0, y0 + 55, 10, 58, "#e8d6b0", 4); p.ell(x0 + 150, y0 + 55, 10, 58, "#e8d6b0", 4); });
+  else if (hold === "coins") card(90, 70, 268, "#c9a24a", (x0, y0) => { for (let i = 0; i < 5; i++) p.ell(x0 + 14 + (i % 3) * 30, y0 - 6 - Math.floor(i / 3) * 14, 14, 10, "#f2c443", 3); p.stroke([[x0 + 20, y0 + 20], [x0 + 70, y0 + 20]], 3, "#8a6a2a"); });
+};
+/** a white-painted cow pretending to be a horse, side view facing right, 400 x 400 prop card. wash 0..1: the rain
+ *  washes the paint off and the black spots show; phase: idle tail; moo: mouth open */
+export const fxCow = (p: Pen, wash = 0, moo = 0, phase = 0) => {
+  const W = "#f7f5ef", spot = mix(W, "#241726", wash);
+  // legs
+  for (const [x, far] of [[120, true], [276, true], [140, false], [296, false]] as [number, boolean][]) { p.stroke([[x, 250], [x, 372]], 24); p.stroke([[x, 250], [x, 372]], 15, far ? "#e2e0d8" : W); p.ell(x, 376, 14, 9, "#3a2a2a", 4); }
+  // tail
+  p.stroke([[86, 200], [62 + 6 * Math.sin(phase * 6.283), 280]], 6); p.ell(62 + 6 * Math.sin(phase * 6.283), 290, 9, 14, "#3a2a2a", 3);
+  // body + spots
+  const body: P2[] = Array.from({ length: 48 }, (_, i) => { const a = i / 48 * 6.283; return [200 + Math.cos(a) * 128, 222 + Math.sin(a) * 66] as P2; });
+  p.poly(body, W, 9);
+  p.clip(body, () => { for (const [x, y, rx, ry] of [[150, 200, 34, 26], [236, 240, 30, 22], [276, 192, 22, 18], [110, 250, 22, 16]]) p.ell(x, y, rx, ry, spot, 0, 0, 360, 20);
+    // paint drips running down
+    if (wash > 0) for (let i = 0; i < 9; i++) { const x = 92 + i * 26, l = 20 + 50 * wash * (0.5 + 0.5 * Math.sin(i * 2.7)); p.stroke([[x, 160], [x, 160 + l]], 7, "rgba(255,255,255,0.9)"); p.ell(x, 160 + l, 5, 6, "#ffffff", 0); } });
+  p.poly(body, null, 9);
+  p.ell(206, 282, 22, 14, "#f2b6c2", 4); // udder
+  // saddle with a ribbon: it IS a horse, officially
+  p.poly([[170, 158], [250, 158], [260, 190], [160, 190]], "#a8323a", 5); p.ell(210, 172, 12, 12, "#f2c443", 3);
+  // head
+  p.poly([[300, 196], [330, 150], [360, 150], [352, 214]], W, 7);
+  p.ell(352, 160, 40, 32, W, 7); p.ell(336, 150, 14, 12, spot, 0);
+  p.ell(384, 176, 22, 18 + 8 * moo, "#f2b6c2", 6); p.ell(380, 172, 3, 3, "#241726", 0); p.ell(390, 172, 3, 3, "#241726", 0);
+  if (moo > 0.2) p.ell(386, 192, 10, 8 * moo, "#5a1e28", 3);
+  p.ell(348, 148, 6, 8, "#241726", 0);
+  p.poly([[330, 128], [322, 104], [342, 124]], "#f2e6c0", 4); p.poly([[358, 126], [366, 102], [370, 128]], "#f2e6c0", 4); // horns
+  p.ell(320, 138, 14, 7, W, 4, 0, 360, -30); // ear
+  // a white paper "horse" mane taped on
+  for (let i = 0; i < 4; i++) p.poly([[320 - i * 12, 130 + i * 14], [304 - i * 12, 120 + i * 14], [312 - i * 12, 140 + i * 14]], wash > 0.5 ? "#e8e4da" : "#f2d6a0", 3);
+};
+/** a wooden catapult, side view facing right, 400 x 400 prop card; arm 0 cocked .. 1 fired */
+export const fxCatapult = (p: Pen, arm = 0, loaded = false) => {
+  const wood = "#9a6a3a", dk = "#6a4424";
+  p.poly([[40, 320], [360, 320], [360, 350], [40, 350]], wood, 7);
+  for (const x of [90, 310]) { p.ell(x, 360, 30, 30, dk, 7); p.ell(x, 360, 10, 10, "#c9ccd2", 3); }
+  p.poly([[220, 320], [250, 170], [272, 170], [262, 320]], wood, 6); p.poly([[250, 170], [272, 170], [272, 186], [250, 186]], dk, 4);
+  const ang = -0.35 - 1.6 * arm, px = 262, py = 300, L = 240;
+  const tx = px - Math.cos(ang) * L, ty = py + Math.sin(ang) * L;
+  p.band([[px, py], [tx, ty]], wood, 16, 5, "round");
+  p.ell(tx, ty, 36, 18, dk, 6, 180, 360, -ang * 57.3);
+  void loaded;
+};
+/** a few music notes drifting up, 300 x 300, u 0..1 */
+export const fxNotes = (p: Pen, u: number) => {
+  for (let k = 0; k < 3; k++) { const v = (u + k / 3) % 1, x = 80 + k * 70 + 30 * Math.sin(v * 6 + k), y = 260 - 220 * v;
+    p.g.globalAlpha = Math.min(1, 3 * (1 - v));
+    p.ell(x, y, 16, 12, "#241726", 0, 0, 360, -20); p.stroke([[x + 14, y - 4], [x + 14, y - 56]], 5); p.stroke([[x + 14, y - 56], [x + 34, y - 44]], 6);
+  }
+  p.g.globalAlpha = 1;
+};
+/** angry squiggle lines for a noise complaint / a rude wake-up, 300 x 300 */
+export const fxAngry = (p: Pen) => { for (const [x, y, r] of [[80, 80, 0], [220, 70, 40], [150, 40, -20]]) { p.g.save(); p.g.translate(x, y); p.g.rotate(r / 57.3); p.stroke([[-30, 0], [-10, -14], [10, 0], [30, -14]], 8, "#d6312c"); p.g.restore(); } };
+/** rain streaks, soft, 400 x 600, seed varies the pattern */
+export const fxRain = (p: Pen, seed = 0) => {
+  p.g.globalAlpha = 0.55;
+  for (let i = 0; i < 60; i++) { const r = (k: number) => { const v = Math.sin((i + seed * 61) * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const x = r(1) * 400, y = r(2) * 600; p.stroke([[x, y], [x - 8, y + 40 + 30 * r(3)]], 3, "#dfe8f4"); }
+  p.g.globalAlpha = 1;
+};
+/** a grey rain cloud, 500 x 260 */
+export const fxCloud = (p: Pen) => { for (const [x, y, r] of [[120, 160, 80], [230, 110, 100], [350, 150, 85], [250, 180, 90]]) p.ell(x, y, r, r * 0.8, "#8f97a6", 7); p.clip([[0, 0], [500, 0], [500, 260], [0, 260]], () => p.ell(250, 250, 240, 60, "#7a8292", 0)); };
+/** a water geyser bursting out of a hole, 400 x 600 (ground at the bottom), u 0..1 grows */
+export const fxGeyser = (p: Pen, u: number, wob = 0) => {
+  const h = 560 * Math.min(1, u * 1.3), w = 70 + 40 * u;
+  p.poly([[200 - w * 0.5, 600], [200 - w * 0.3 + 6 * Math.sin(wob * 6), 600 - h], [200 + w * 0.3 + 6 * Math.sin(wob * 6 + 1), 600 - h], [200 + w * 0.5, 600]], "#6fb0e0", 7);
+  p.poly([[200 - w * 0.22, 600], [200 - w * 0.1, 600 - h * 0.95], [200 + w * 0.05, 600 - h * 0.95], [200 + w * 0.12, 600]], "#a8d6f4", 0);
+  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.35, r = 80 + 60 * u; p.ell(200 + Math.cos(a) * r * 0.9, 600 - h + 20 + Math.sin(a) * r * 0.5 + 40, 26, 22, "#8fc6ea", 5); }
+};
+/** a dirt pile with a shovel stuck in it and a hole, 400 x 400 prop card */
+export const fxDirt = (p: Pen, hole = true) => {
+  if (hole) p.ell(270, 372, 80, 22, "#2a1c16", 5);
+  p.ell(110, 360, 100, 60, "#8a5a36", 7, 180, 360); p.stroke([[12, 360], [208, 360]], 7);
+  for (let i = 0; i < 6; i++) p.ell(50 + i * 30, 330 + (i % 2) * 10, 8, 6, "#6a4424", 0);
+};
+/** the long plan scroll unrolled: doodles of the attempts (lute, horse, catapult, heart), no words, 300 x 600 */
+export const fxPlans = (p: Pen, unroll = 1) => {
+  const L = 80 + 500 * unroll;
+  p.poly([[40, 20], [260, 20], [260, L], [40, L]], "#f4e6c4", 6);
+  p.ell(150, 20, 118, 14, "#e8d6b0", 5); p.ell(150, L, 118, 14, "#e8d6b0", 5);
+  p.clip([[40, 30], [260, 30], [260, L - 10], [40, L - 10]], () => {
+    const ink = "#6a4a3a";
+    // 1 lute + notes
+    p.ell(100, 90, 24, 20, null, 4); p.stroke([[118, 78], [150, 50]], 4, ink); p.ell(190, 70, 8, 6, ink, 0); p.stroke([[197, 68], [197, 44]], 3, ink);
+    // 2 horse(?)
+    p.ell(130, 170, 50, 22, null, 4); for (const x of [96, 162]) p.stroke([[x, 188], [x, 214]], 4, ink); p.ell(188, 150, 18, 14, null, 4);
+    // 3 catapult arc
+    p.stroke([[70, 290], [150, 290]], 4, ink); p.stroke([[120, 290], [80, 250]], 4, ink); p.arc(160, 290, 70, 60, 200, 330, 3, ink); p.ell(226, 260, 8, 8, ink, 0);
+    // 4 heart
+    p.poly([[150, 400], [110, 360], [118, 336], [150, 350], [182, 336], [190, 360]], "#e2453c", 4);
+    // 5 dragon scribble crossed out
+    p.ell(150, 470, 40, 30, null, 4); p.stroke([[100, 440], [200, 500]], 5, "#d6312c"); p.stroke([[200, 440], [100, 500]], 5, "#d6312c");
+  });
+};
+/** a pink-and-gold flower arch for the wedding, 400 x 400 prop card */
+export const fxArch = (p: Pen) => {
+  p.arc(200, 380, 170, 330, 180, 360, 22, "#f4f1ea"); p.arc(200, 380, 170, 330, 180, 360, 12, "#e8d6b0");
+  for (let i = 0; i <= 18; i++) { const a = Math.PI + (i / 18) * Math.PI, x = 200 + Math.cos(a) * 170, y = 380 + Math.sin(a) * 330;
+    p.ell(x, y, 18, 16, ["#f27ab0", "#ffffff", "#f2b632", "#e2453c"][i % 4], 4); if (i % 2) p.ell(x + 14, y + 10, 10, 6, "#5aa83c", 3, 0, 360, 30); }
+};
+/** a lectern (for the dragon's speech), 400 x 400 prop card */
+export const fxLectern = (p: Pen) => { p.poly([[130, 200], [270, 200], [250, 385], [150, 385]], "#8a5a30", 7); p.poly([[110, 180], [290, 180], [300, 214], [100, 214]], "#6a4024", 7); p.ell(200, 290, 26, 26, "#f2c443", 4); };
+/** a small card table with playing cards and coins, 400 x 400 prop card */
+export const fxCardTable = (p: Pen) => {
+  p.ell(200, 236, 170, 36, "#3f6a4a", 7); p.poly([[180, 260], [220, 260], [214, 385], [186, 385]], "#6a4024", 6);
+  for (let i = 0; i < 4; i++) p.poly([[110 + i * 40, 226], [140 + i * 40, 222], [144 + i * 40, 238], [114 + i * 40, 242]], "#ffffff", 3);
+  for (let i = 0; i < 6; i++) p.ell(270 + (i % 3) * 16, 230 - Math.floor(i / 3) * 8, 12, 6, "#f2c443", 3);
+};
+/** a stack of hearts popping (love), 300 x 300, u 0..1 */
+export const fxHearts = (p: Pen, u: number) => {
+  for (let k = 0; k < 4; k++) { const v = (u + k / 4) % 1, x = 150 + 90 * Math.sin(k * 2.1 + v * 2), y = 270 - 230 * v, s = 22 + 14 * Math.sin(Math.PI * v);
+    p.g.globalAlpha = Math.min(1, 3 * (1 - v));
+    p.poly([[x, y + s], [x - s, y - s * 0.2], [x - s * 0.5, y - s * 0.8], [x, y - s * 0.4], [x + s * 0.5, y - s * 0.8], [x + s, y - s * 0.2]], "#ff5a8a", 5); }
+  p.g.globalAlpha = 1;
+};
+/** a little fish (stuck on Gigio's helmet after the moat), 200 x 120 */
+export const fxFish = (p: Pen, flap = 0) => { p.ell(90, 60, 60, 30, "#f2a43a", 6); p.poly([[150, 60], [190, 30 + 10 * flap], [190, 90 - 10 * flap]], "#e2803a", 5); p.ell(60, 52, 6, 6, "#241726", 0); };
 export { mix, mul, INK };
