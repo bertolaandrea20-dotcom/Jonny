@@ -320,7 +320,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 4: {
       const close = f >= 390;
-      stand2(out, cam, W.gig, G0, t, { expr: f >= 394 ? "laugh" : on(t, 338) ? "grin" : "smile", facing: -1, prop: "scroll", sign: 0 });
+      stand2(out, cam, W.gig, G0, t, { expr: f >= 394 ? "laugh" : on(t, 338) ? "grin" : "smile", facing: -1, prop: "scroll", sign: 3 });
       const un = close ? 1 : smooth((f - 300) / 60), h = 0.4 + 1.0 * un;
       out.fx.push({ key: `plans${q(un, 20)}`, cw: 300, ch: 600, draw: (pp) => fxPlans(pp, q(un, 20)), x: G0[0] - 0.75, y: 1.45 - h / 2, z: G0[2] - 0.2, w: 0.62, h: h * 1.05 });
       break;
@@ -348,13 +348,13 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 7: {
       const wide = f < 712, rainK = clamp01((f - 800) / 10), wash = clamp01((f - 812) / 26);
-      const gp: V3 = wide ? [-5.3, 0, 11.4] : [-5.9, 0, 11.2], cp: V3 = [-7.6, 0, 11.6];
+      const gp: V3 = wide ? [-5.3, 0, 11.4] : [-5.75, 0, 11.2], cp: V3 = [-7.7, 0, 11.6];
       stand2(out, cam, W.mat, BAL, t, { expr: f < 731 ? "neutral" : "stern", facing: 0 }, false);
       stand2(out, cam, W.gig, gp, t, { expr: f < 713 ? "grin" : on(t, 806) ? "pained" : "nervous", facing: -1, prop: f < 713 ? "point" : undefined });
       const moo = f >= 729 && f < 750 ? 1 : 0;
-      propAt(out, cam, `cow|${q(wash, 12)}|${moo}|${q((t * 0.5) % 1, 8)}`, (pp) => fxCow(pp, q(wash, 12), moo, q((t * 0.5) % 1, 8)), cp, 3.0);
+      propAt(out, cam, `cow|${q(wash, 12)}|${moo}|${q((t * 0.5) % 1, 8)}`, (pp) => fxCow(pp, q(wash, 12), moo, q((t * 0.5) % 1, 8)), cp, 3.0, true);
       blob(out, cp[0], 0, cp[2], 2.2);
-      if (moo) shout(out, t, at3(cp, [-1.2, 1.8, -0.3]), 0.8);
+      if (moo) shout(out, t, at3(cp, [1.5, 1.7, -0.3]), 0.8);
       if (rainK > 0) { out.fx.push({ key: "cloud", cw: 500, ch: 260, draw: fxCloud, x: -6.8, y: 3.6, z: 11.6, w: 3.4 * rainK, h: 1.8 * rainK }); rain(out, cam, t, rainK); }
       break;
     }
@@ -370,11 +370,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         stand2(out, cam, guest(2), [6.4, 0, 6.5], t, { expr: on(t, 889) ? "shock" : "neutral", facing: 1 });
       } else if (f < 965) {
         const p = flight(f);
-        out.places.push(person(cam, W.gig, p[0], p[1], p[2], { side: false, mirror: false }, { mode: "fall", expr: "shock", blink: 0, tilt: -25 + 20 * Math.sin(t * 6) }, {}, 1));
+        out.places.push(person(cam, W.gig, p[0], p[1], p[2], { side: false, mirror: false }, { mode: "fall", expr: "shock", blink: 0, tilt: -25 + 20 * Math.sin(t * 6) }, {}, 1.6));
         stand2(out, cam, W.mat, BAL, t, { expr: f >= 930 ? "shock" : "neutral", facing: 0 }, false);
       } else {
         const land = clamp01((f - 962) / 4);
-        for (let i = 0; i < 3; i++) stand2(out, cam, guard(i), at3(WBAL, [1.6 - i * 1.6 + (i === 1 ? 0.3 : 0), 0, 0.3 + (i % 2) * 0.4]), t, { expr: f >= 968 ? "shock" : "stern", facing: (i - 1) as -1 | 0 | 1 }, false);
+        for (let i = 0; i < 3; i++) stand2(out, cam, guard(i), at3(WBAL, [[1.0, -0.05, -0.95][i], 0, [0.3, 0.75, 0.3][i]]), t, { expr: f >= 968 ? "shock" : "stern", facing: (i - 1) as -1 | 0 | 1 }, false);
         out.places.push(person(cam, W.gig, WBAL[0] + 0.2, WBAL[1] + 2.4 * (1 - land), WBAL[2] - 0.35, { side: false, mirror: false }, { mode: land < 1 ? "fall" : "stand", expr: land < 1 ? "shock" : f >= 975 ? "nervous" : "dazed", blink: lidAt(t, 701) }, {}, 1));
         pop(out, t, 966, at3(WBAL, [0.2, 0.4, -0.6]), 1.6);
       }
@@ -383,11 +383,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 9: {
       const gp: V3 = [0.3, 0, 6];
       if (f < 1075) {
-        stand2(out, cam, W.gig, gp, t, { expr: on(t, 1041) ? "smile_closed" : "smile", facing: 0, prop: "scroll", sign: 3 });
+        stand2(out, cam, W.gig, gp, t, { expr: on(t, 1041) ? "smile_closed" : "smile", facing: 0, prop: "scroll", sign: 5 });
         hearts(out, t, at3(gp, [-0.5, 1.9, -0.2]), 0.6);
       } else {
         const ate = on(t, 1092), dx = 4.8 - 2.6 * smooth((f - 1076) / 12);
-        stand2(out, cam, W.gig, gp, t, { expr: ate ? "shock" : "smile_closed", facing: 0, prop: ate ? undefined : "scroll", sign: 3 });
+        stand2(out, cam, W.gig, gp, t, { expr: ate ? "shock" : "smile_closed", facing: 0, prop: ate ? undefined : "scroll", sign: 5 });
         dragon(out, cam, [dx, 0, 7.0], { eyes: ate ? "happy" : "open", mouth: f >= 1084 && f < 1092 ? 1 : 0, chew: ate ? (t * 2) % 1 : undefined, look: -0.6 });
         if (ate) pop(out, t, 1092, at3(gp, [0.4, 1.5, -0.3]), 0.7);
       }
@@ -433,9 +433,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 13: {
-      stand2(out, cam, W.mat, [0.25, 0.42, 21.0], t, { expr: on(t, 1527) ? "smile" : on(t, 1495) ? "neutral" : "neutral", facing: 0 }, true);
-      stand2(out, cam, W.hurt, [1.0, 0.42, 18.6], t, { expr: on(t, 1527) ? "laugh" : "nervous", facing: 1 });
-      if (on(t, 1527)) { hearts(out, t, [0.9, 2.3, 18.4], 0.8); pop(out, t, 1527, [0.6, 1.9, 19.6], 1.2); }
+      stand2(out, cam, W.mat, [-0.35, 0.42, 20.62], t, { expr: on(t, 1527) ? "smile" : on(t, 1495) ? "neutral" : "neutral", facing: 0 }, true);
+      stand2(out, cam, W.hurt, [1.25, 0.42, 18.5], t, { expr: on(t, 1527) ? "laugh" : "nervous", facing: -1 });
+      if (on(t, 1527)) { hearts(out, t, [1.2, 2.3, 18.3], 0.8); }
       break;
     }
     case 14: {
@@ -444,8 +444,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         if (!on(t, 1567)) hearts(out, t, [0.6, 2.2, 18.5], 0.5);
       } else {
         propAt(out, cam, "table", fxCardTable, TABLE, 2.6);
-        stand2(out, cam, W.mat, [1.35, 0, 8.4], t, { expr: on(t, 1637) ? "pained" : "stern", facing: -1 });
-        dragon(out, cam, [-1.55, 0, 8.8], { eyes: "happy", hold: on(t, 1631) ? "coins" : "cards", mouth: on(t, 1637) ? 0.8 : 0.3 }, 3.0);
+        stand2(out, cam, W.mat, [0.8, 0, 8.4], t, { expr: on(t, 1637) ? "pained" : "stern", facing: -1 });
+        dragon(out, cam, [-1.1, 0, 8.9], { eyes: "happy", hold: on(t, 1631) ? "coins" : "cards", mouth: on(t, 1637) ? 0.8 : 0.3 }, 3.0);
       }
       break;
     }

@@ -19,7 +19,7 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 export const CW = 20;
 /** Matilde's tower (centre) and the spot where she stands on its balcony */
 export const TOWER: V3 = [-8, 0, 23];
-export const BAL: V3 = [-8, 9, 19.2];
+export const BAL: V3 = [-8, 9, 18.55];
 /** the gate door: hinge at the screen-right jamb, the door spans +x */
 export const DOOR_HINGE: V3 = [-1.8, 0, CW + 0.5];
 export const doorOpen = (f: number) => f < 1486 ? 0 : 1.75 * smooth((f - 1486) / 14);
@@ -33,9 +33,9 @@ export const CAT: V3 = [4, 0, 4];
 export const HOLE: V3 = [5.3, 0, 12.7];
 export const TABLE: V3 = [0, 0, 8];
 export const ARCH: V3 = [0, 0, 8.8];
-export const LECT: V3 = [2.9, 0, 7.0];
+export const LECT: V3 = [2.0, 0, 7.4];
 /** the dragon peeking over the wall (shot 5) */
-export const DPEEK: V3 = [6, 3.6, 23.4];
+export const DPEEK: V3 = [11.5, 5.6, 23.0];
 
 // ---------------- shots ----------------
 export type ShotDef = { id: number; a: number; b: number; light: Light; sunAz?: number; sunEl?: number; sun?: boolean };
@@ -73,7 +73,7 @@ const T = (f: number) => f / FPS;
 /** the catapult arm 0 cocked .. 1 fired (fires on "catapulted") */
 export const catArm = (f: number) => smooth((f - 887) / 5);
 /** Gigio in flight across the sky (shot 8b): from screen-left high to past the tower, screen-right */
-export const flight = (f: number): V3 => { const u = clamp01((f - 900) / 62); return [9 - 24 * u, 7 + 7 * Math.sin(Math.PI * u) + 2 * u, 8 + 9 * u]; };
+export const flight = (f: number): V3 => { const u = clamp01((f - 900) / 62); return [6 - 16 * u, 5.0 + 4 * Math.sin(Math.PI * u) + 4 * u, -1 + 17 * u]; };
 /** the geyser height (shot 11b) */
 export const geyser = (f: number) => clamp01((f - 1326) / 14);
 
@@ -116,27 +116,27 @@ const S2a = (f: number) => { const u = smooth((f - 128) / 72); return dolly([0.6
 const S3a = (f: number) => dolly([0.9, 1.5, 2.0], [0.5, 1.42, 5], pushK(f, 200, 0.0022, 0.006, 20), { fov: 42, roll: 0.03 });
 const S4a = (f: number) => dolly([0.2, 1.35, 1.3], [0.1, 1.15, 5], pushK(f, 288, 0.002), { fov: 50, roll: -0.03 });
 const S4b = (f: number) => dolly([-0.35, 0.95, 3.4], [-0.3, 0.85, 4.85], pushK(f, 390, 0.003, 0.008, 18), { fov: 42, roll: 0.04 });
-const S5a = (f: number) => dolly([-4.2, 1.5, 3.2], [-7.4, 6.4, 17], pushK(f, 428, 0.0018), { fov: 54, roll: 0.03 });
-const S5b = (f: number) => dolly([5.2, 6.0, 13.5], [6, 7.6, 23.4], pushK(f, 508, 0.0025, 0.008, 20), { fov: 40, roll: -0.03 });
+const S5a = (f: number) => dolly([-5.0, 1.3, 4.4], [-7.4, 5.2, 17], pushK(f, 428, 0.0018), { fov: 62, roll: 0.03 });
+const S5b = (f: number) => dolly([10.4, 6.6, 13.0], [11.5, 7.8, 23], pushK(f, 508, 0.0025, 0.008, 20), { fov: 40, roll: -0.03 });
 const S6a = (f: number) => dolly([0.2, 1.8, -0.4], [0, 1.65, 6.6], pushK(f, 560, 0.0022, 0.006, 20), { fov: 50, roll: 0.02 });
 const S7a = (f: number) => dolly([-3.6, 1.7, 1.0], [-7, 5.0, 15], pushK(f, 640, 0.0018), { fov: 54, roll: -0.02 });
-const S7b = (f: number) => dolly([-6.4, 1.35, 7.0], [-7.0, 1.15, 11.4], pushK(f, 712, 0.0024, 0.007, 20), { fov: 50, roll: 0.03 });
+const S7b = (f: number) => dolly([-6.6, 1.5, 4.4], [-6.7, 1.3, 11.4], pushK(f, 712, 0.0024, 0.007, 20), { fov: 52, roll: 0.03 });
 const S8a = (f: number) => dolly([3.0, 1.7, -2.4], [4.2, 1.9, 4], pushK(f, 842, 0.0018), { fov: 52, roll: 0.02 });
-const S8b = (f: number) => dolly([0.5, 5.0, -8], [-3, 9.5, 18], pushK(f, 900, 0.0016), { fov: 58, roll: -0.03 });
-const S8c = (f: number) => dolly([WRONG[0] + 0.5, 6.0, WRONG[2] + 4.6], [WRONG[0], 6.1, WRONG[2] + 9.0], pushK(f, 965, 0.0025, 0.008, 18), { fov: 46, roll: 0.04 });
+const S8b = (f: number) => dolly([0.5, 4.6, -7], [-2, 8.0, 18], pushK(f, 900, 0.0016), { fov: 60, roll: -0.03 });
+const S8c = (f: number) => dolly([WRONG[0] + 0.4, 6.1, WRONG[2] + 3.6], [WRONG[0], 6.1, WRONG[2] + 9.0], pushK(f, 965, 0.0025, 0.008, 18), { fov: 50, roll: 0.04 });
 const S9a = (f: number) => dolly([0.7, 1.5, 3.0], [0.3, 1.4, 6], pushK(f, 1009, 0.0022), { fov: 42, roll: -0.03 });
 const S9b = (f: number) => dolly([-0.5, 1.8, 0.6], [0.9, 1.6, 6.6], pushK(f, 1075, 0.0022, 0.006, 18), { fov: 52, roll: 0.03 });
 const S10a = (f: number) => dolly([2.0, 2.0, 1.6], [2.2, 1.75, 7], pushK(f, 1125, 0.0022), { fov: 48, roll: -0.02 });
-const S10b = (f: number) => dolly([2.25, 0.98, 5.0], [2.2, 0.9, 7], pushK(f, 1186, 0.003, 0.008, 18), { fov: 40, roll: 0.04 });
+const S10b = (f: number) => dolly([2.25, 1.0, 4.3], [2.2, 0.92, 7], pushK(f, 1186, 0.003, 0.008, 18), { fov: 44, roll: 0.04 });
 const S11a = (f: number) => dolly([3.9, 1.6, 8.6], [4.9, 0.95, 13], pushK(f, 1222, 0.0022), { fov: 50, roll: 0.02 });
 const S11b = (f: number) => dolly([3.4, 2.2, 4.6], [5.0, 3.6, 13], pushK(f, 1320, 0.0018, 0.006, 18), { fov: 58, roll: -0.03 });
 const S12a = (f: number) => dolly([0.9, 1.6, 7.6], [0, 1.9, 20], pushK(f, 1368, 0.0018), { fov: 46, roll: 0.02 });
 const S12b = (f: number) => dolly([4.4, 1.55, 17.0], [0, 1.6, 19.6], pushK(f, 1415, 0.0022, 0.006, 20), { fov: 44, roll: -0.03 });
-const S13a = (f: number) => dolly([1.9, 1.6, 14.6], [0.3, 1.55, 20.2], pushK(f, 1485, 0.0022, 0.006, 20), { fov: 42, roll: 0.03 });
+const S13a = (f: number) => dolly([0.45, 1.6, 13.2], [0.45, 1.5, 20.0], pushK(f, 1485, 0.0022, 0.006, 20), { fov: 46, roll: 0.03 });
 const S14a = (f: number) => dolly([1.25, 1.68, 16.9], [0.95, 1.62, 18.6], pushK(f, 1555, 0.0025, 0.008, 18), { fov: 40, roll: -0.04 });
-const S14b = (f: number) => dolly([0.1, 1.7, 3.4], [0, 1.3, 8.3], pushK(f, 1610, 0.0022, 0.006, 20), { fov: 48, roll: 0.03 });
+const S14b = (f: number) => dolly([0.0, 1.8, 1.8], [-0.1, 1.3, 8.4], pushK(f, 1610, 0.0022, 0.006, 20), { fov: 52, roll: 0.03 });
 const S15a = (f: number) => dolly([0.1, 1.8, 0.4], [0, 1.9, 8.5], pushK(f, 1680, 0.0018), { fov: 52, roll: -0.02 });
-const S15b = (f: number) => dolly([2.4, 2.1, 3.4], [2.9, 1.95, 7.4], pushK(f, 1726, 0.0022, 0.006, 20), { fov: 46, roll: 0.03 });
+const S15b = (f: number) => dolly([1.5, 2.1, 3.8], [2.0, 1.95, 7.8], pushK(f, 1726, 0.0022, 0.006, 20), { fov: 46, roll: 0.03 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: 63, cut: true, s: S1b }],

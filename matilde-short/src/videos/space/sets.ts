@@ -115,7 +115,6 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   // ---- drawbridge ----
   const plank = mat("plank", { map: rep(beamHD(), 1, 1) });
   bx(b, plank, -1.7, 0.2, 13.6, 1.7, 0.42, CW);
-  for (const sx of [-1, 1]) { const ch = new THREE.CylinderGeometry(0.04, 0.04, 7.8, 6); ch.rotateX(-0.82); b.add(ch, mat("iron", { color: "#2e3238" }), M4(sx * 1.6, 3.1, 16.9)); }
   // ---- Matilde's castle ----
   const pink = mat("pinkStone", { map: rep(stoneHD("stonePink", ["#f6d6dc", "#efc8d0", "#f8e0e4", "#e9bfc8"], "#c99aa6"), 1, 1) });
   const ring = mat("whiteTrim", { color: "#f7f1ea" });
@@ -135,14 +134,15 @@ export const buildSets = (R: THREE.Object3D): Sets => {
   tower(b, R, TOWER[0], TOWER[2], 3, 16, pink, "#e85a9a", ring);
   tower(b, R, 8, CW + 2.5, 2.2, 13, pink, "#5a6ad2", ring);
   { const [bx0, by, bz] = BAL;
-    bx(b, ring, bx0 - 1.6, by - 0.3, bz - 1.0, bx0 + 1.6, by, TOWER[2] - 2.6);
-    for (let i = 0; i <= 10; i++) b.add(cyl(0.06, 0.06, 0.75, 8), ring, M4(bx0 - 1.5 + i * 0.3, by, bz - 0.9));
-    bx(b, ring, bx0 - 1.6, by + 0.75, bz - 1.02, bx0 + 1.6, by + 0.87, bz - 0.8);
-    for (const sx of [-1, 1]) bx(b, ring, bx0 + sx * 1.6 - 0.1, by + 0.75, bz - 1.02, bx0 + sx * 1.6 + 0.1, by + 0.87, TOWER[2] - 2.6);
-    for (let i = 0; i < 3; i++) { const c = new THREE.ConeGeometry(0.3, 0.5, 12); c.rotateX(Math.PI); c.translate(bx0 - 1 + i, by - 0.55, bz - 0.4); b.add(c, ring); }
+    const rz = bz - 0.32; // the rail runs just in front of her, so she shows from below
+    bx(b, ring, bx0 - 1.6, by - 0.3, rz - 0.1, bx0 + 1.6, by, TOWER[2] - 2.6);
+    for (let i = 0; i <= 10; i++) b.add(cyl(0.05, 0.05, 0.7, 8), ring, M4(bx0 - 1.5 + i * 0.3, by, rz));
+    bx(b, ring, bx0 - 1.6, by + 0.7, rz - 0.1, bx0 + 1.6, by + 0.8, rz + 0.1);
+    for (const sx of [-1, 1]) bx(b, ring, bx0 + sx * 1.6 - 0.1, by + 0.7, rz - 0.1, bx0 + sx * 1.6 + 0.1, by + 0.8, TOWER[2] - 2.6);
+    for (let i = 0; i < 3; i++) { const c = new THREE.ConeGeometry(0.3, 0.5, 12); c.rotateX(Math.PI); c.translate(bx0 - 1 + i, by - 0.55, rz + 0.5); b.add(c, ring); }
     // arched doorway behind her
     bx(b, mat("winArch", { color: "#3a3256" }), bx0 - 0.7, by, TOWER[2] - 3.05, bx0 + 0.7, by + 2.3, TOWER[2] - 2.95);
-    for (let i = 0; i < 6; i++) { const c = new THREE.SphereGeometry(0.16, 8, 6); b.add(c, mat("flower" + fcols[i % 5], { color: fcols[i % 5] }), M4(bx0 - 1.3 + i * 0.52, by + 0.92, bz - 0.92)); }
+    for (let i = 0; i < 6; i++) { const c = new THREE.SphereGeometry(0.16, 8, 6); b.add(c, mat("flower" + fcols[i % 5], { color: fcols[i % 5] }), M4(bx0 - 1.3 + i * 0.52, by + 0.86, rz)); }
   }
   // ---- pines, mountains ----
   for (let i = 0, k = 0; i < 900 && k < 160; i++) {

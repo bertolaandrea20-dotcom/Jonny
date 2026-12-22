@@ -367,6 +367,21 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     return;
   }
   if (o.hat === "hair" && o.style === "long") { // long hair falling behind the head to the shoulders
+    const L = o.hairLen ?? 1;
+    if (L > 1.2) { // very long: a halo behind the head plus two long locks falling over the shoulders (the chin stays clear)
+      const lb = blobPts(cx - (side ? 14 : 0) * (H.a / 50), hc + 0.06 * H.b, { ...H, a: H.a * 1.15, b: H.b * 1.06, asym: 0, egg: -0.05, seed: H.seed + 5 });
+      p.shadedFill(lb, o.hair!, mul(o.hair!, SH_FELT), light, H.a * 1.16);
+      p.inkRing(lb, ow * 0.85, thick);
+      const len = (L - 1) * 2.2 * H.b;
+      for (const sd of side ? [-1] : [-1, 1]) {
+        const x0 = cx + sd * (side ? 0.7 : 0.82) * H.a - (side ? 10 : 0) * (H.a / 50), y0 = hc - 0.1 * H.b;
+        const lock: P2[] = [[x0 - sd * 0.22 * H.a, y0], [x0 + sd * 0.34 * H.a, y0 - 0.1 * H.b], [x0 + sd * 0.42 * H.a, y0 + 0.6 * len], [x0 + sd * 0.3 * H.a, y0 + len],
+          [x0 + sd * 0.06 * H.a, y0 + len + 0.08 * H.b], [x0 - sd * 0.12 * H.a, y0 + 0.75 * len], [x0 - sd * 0.16 * H.a, y0 + 0.3 * len]];
+        p.shadedFill(lock, o.hair!, mul(o.hair!, SH_FELT), light, H.a);
+        p.poly(lock, null, ow * 0.85);
+      }
+      return;
+    }
     const lb = blobPts(cx - (side ? 14 : 0) * (H.a / 50), hc + 0.32 * H.b, { ...H, a: H.a * 1.16, b: H.b * 1.32, asym: 0, egg: -0.1, seed: H.seed + 5 });
     p.shadedFill(lb, o.hair!, mul(o.hair!, SH_FELT), light, H.a * 1.16);
     p.inkRing(lb, ow * 0.85, thick);
@@ -897,7 +912,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) p.poly([[cx2 - 19 * k + c * 10 * k, cy2 - 5 * k + r * 9 * k], [cx2 - 13 * k + c * 10 * k, cy2 - 5 * k + r * 9 * k], [cx2 - 13 * k + c * 10 * k, cy2 + r * 9 * k], [cx2 - 19 * k + c * 10 * k, cy2 + r * 9 * k]], r === 1 && c === 1 ? "#e2453c" : "#a8a294", 0);
     } else if (sign >= 3) { // a plain new law: lines of writing (no no-sign)
       for (let i = 0; i < 6; i++) p.stroke([[x0 + 16 * u, y0 + 22 * u + i * 16 * u], [x0 + w - (16 + (i % 3) * 14) * u, y0 + 22 * u + i * 16 * u]], 5 * u, "#8a7a5a");
-      p.ell(x0 + w - 24 * u, y0 + h - 18 * u, 12 * u, 12 * u, "#c8322b", 2 * u);
+      if (sign === 5) { const hx2 = x0 + w - 24 * u, hy2 = y0 + h - 20 * u, s = 11 * u; p.poly([[hx2, hy2 + s], [hx2 - s, hy2 - s * 0.2], [hx2 - s * 0.5, hy2 - s * 0.8], [hx2, hy2 - s * 0.4], [hx2 + s * 0.5, hy2 - s * 0.8], [hx2 + s, hy2 - s * 0.2]], "#e2453c", 2 * u); }
+      else p.ell(x0 + w - 24 * u, y0 + h - 18 * u, 12 * u, 12 * u, "#c8322b", 2 * u);
     } else { // a statue on a plinth
       p.poly([[cx2 - 16 * k, cy2 + 16 * k], [cx2 + 16 * k, cy2 + 16 * k], [cx2 + 16 * k, cy2 + 26 * k], [cx2 - 16 * k, cy2 + 26 * k]], PIC, 0);
       p.ell(cx2, cy2 - 22 * k, 8 * k, 8 * k, PIC, 0);

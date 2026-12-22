@@ -235,8 +235,8 @@ export const fxPop = (p: Pen, u: number) => {
 
 // ======================= Princess Matilde: The Hundred Attempts =======================
 /** Princess Matilde: long black hair, green eyes, tiara, light-blue gown */
-export const MATILDE: Outfit = { jacket: "#8fc6ea", pants: "#3b4a6a", boots: "#5a7aa8", hat: "hair", hair: "#17131b", style: "long", tiara: "#f2c443", eyes: "#2f9a5a",
-  dress: "#8fc6ea", lips: "#d65a7a", skin: "#f9dcc6", buttons: "#ffffff", belt: "#f2c443" };
+export const MATILDE: Outfit = { jacket: "#8fc6ea", pants: "#3b4a6a", boots: "#5a7aa8", hat: "hair", hair: "#17131b", style: "long", hairLen: 1.7, tiara: "#f2c443", eyes: "#2f9a5a",
+  dress: "#8fc6ea", skin: "#f9dcc6", buttons: "#ffffff", belt: "#f2c443" };
 /** Sir Gigio: shiny armour, knight's helmet with a big red plume, a sword */
 export const GIGIO: Outfit = { jacket: "#b9c3cd", pants: "#8d969f", boots: "#5a6068", hat: "knight", plume: "#d6312c", skin: "#f7cfae", buttons: "#e8c45a", belt: "#7a4a2a", sword: true };
 /** a soaked, battered Gigio after ninety-nine attempts */
