@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 45.25,
+  "bankroll": 55.04,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1495,7 +1495,7 @@
       "total_odds": 1.973,
       "prob": 0.4694,
       "tier": "proposta",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "E0|2026-12-19|Bournemouth|Coventry",
@@ -1514,7 +1514,8 @@
             1.0
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "1-1"
         },
         {
           "match_id": "SP1|2026-12-19|Sevilla|Santander",
@@ -1533,9 +1534,12 @@
             1.39
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "4-0"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-12-22T14:55:43Z"
     },
     {
       "id": "S0030",
@@ -1544,7 +1548,7 @@
       "total_odds": 2.085,
       "prob": 0.5031,
       "tier": "valore",
-      "status": "pending",
+      "status": "lost",
       "legs": [
         {
           "match_id": "N1|2026-12-20|Cambuur|Groningen",
@@ -1563,7 +1567,8 @@
             2.16
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "1-2"
         },
         {
           "match_id": "D1|2026-12-19|Elversberg|Hamburg",
@@ -1582,9 +1587,12 @@
             1.23
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "lost",
+          "score": "1-1"
         }
-      ]
+      ],
+      "payout": 0.0,
+      "settled_at": "2026-12-22T14:55:43Z"
     },
     {
       "id": "S0031",
@@ -1593,7 +1601,7 @@
       "total_odds": 1.958,
       "prob": 0.4641,
       "tier": "proposta",
-      "status": "pending",
+      "status": "won",
       "legs": [
         {
           "match_id": "E0|2026-12-20|Arsenal|Man United",
@@ -1612,7 +1620,8 @@
             0.82
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "3-2"
         },
         {
           "match_id": "I2|2026-12-20|Palermo|Virtus Entella",
@@ -1631,9 +1640,12 @@
             0.7
           ],
           "basis": "modello+mercato",
-          "status": "pending"
+          "status": "won",
+          "score": "5-0"
         }
-      ]
+      ],
+      "payout": 9.79,
+      "settled_at": "2026-12-22T14:55:43Z"
     }
   ],
   "history": [
@@ -1781,6 +1793,21 @@
       "t": "2026-12-15T03:30:00Z",
       "bankroll": 60.25,
       "event": "S0028 persa"
+    },
+    {
+      "t": "2026-12-22T14:55:43Z",
+      "bankroll": 55.25,
+      "event": "S0029 persa"
+    },
+    {
+      "t": "2026-12-22T14:55:43Z",
+      "bankroll": 50.25,
+      "event": "S0030 persa"
+    },
+    {
+      "t": "2026-12-22T14:55:43Z",
+      "bankroll": 55.04,
+      "event": "S0031 vinta"
     }
   ]
 }
