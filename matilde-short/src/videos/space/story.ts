@@ -118,10 +118,10 @@ const S4a = (f: number) => dolly([0.2, 1.35, 1.3], [0.1, 1.15, 5], pushK(f, 288,
 const S4b = (f: number) => dolly([-0.35, 0.95, 3.4], [-0.3, 0.85, 4.85], pushK(f, 390, 0.003, 0.008, 18), { fov: 42, roll: 0.04 });
 const S5a = (f: number) => dolly([-5.0, 1.3, 4.4], [-7.4, 5.2, 17], pushK(f, 428, 0.0018), { fov: 62, roll: 0.03 });
 const S5b = (f: number) => dolly([10.4, 6.6, 13.0], [11.5, 7.8, 23], pushK(f, 508, 0.0025, 0.008, 20), { fov: 40, roll: -0.03 });
-const S6a = (f: number) => dolly([0.2, 1.8, -0.4], [0, 1.65, 6.6], pushK(f, 560, 0.0022, 0.006, 20), { fov: 50, roll: 0.02 });
+const S6a = (f: number) => dolly([0.1, 1.8, -1.4], [-0.1, 1.65, 6.6], pushK(f, 560, 0.0022, 0.006, 20), { fov: 50, roll: 0.02 });
 const S7a = (f: number) => dolly([-3.6, 1.7, 1.0], [-7, 5.0, 15], pushK(f, 640, 0.0018), { fov: 54, roll: -0.02 });
 const S7b = (f: number) => dolly([-6.6, 1.5, 4.4], [-6.7, 1.3, 11.4], pushK(f, 712, 0.0024, 0.007, 20), { fov: 52, roll: 0.03 });
-const S8a = (f: number) => dolly([3.0, 1.7, -2.4], [4.2, 1.9, 4], pushK(f, 842, 0.0018), { fov: 52, roll: 0.02 });
+const S8a = (f: number) => dolly([3.6, 1.7, -3.2], [4.0, 1.9, 4], pushK(f, 842, 0.0018), { fov: 52, roll: 0.02 });
 const S8b = (f: number) => dolly([0.5, 4.6, -7], [-2, 8.0, 18], pushK(f, 900, 0.0016), { fov: 60, roll: -0.03 });
 const S8c = (f: number) => dolly([WRONG[0] + 0.4, 6.1, WRONG[2] + 3.6], [WRONG[0], 6.1, WRONG[2] + 9.0], pushK(f, 965, 0.0025, 0.008, 18), { fov: 50, roll: 0.04 });
 const S9a = (f: number) => dolly([0.7, 1.5, 3.0], [0.3, 1.4, 6], pushK(f, 1009, 0.0022), { fov: 42, roll: -0.03 });
@@ -131,7 +131,7 @@ const S10b = (f: number) => dolly([2.25, 1.0, 4.3], [2.2, 0.92, 7], pushK(f, 118
 const S11a = (f: number) => dolly([3.9, 1.6, 8.6], [4.9, 0.95, 13], pushK(f, 1222, 0.0022), { fov: 50, roll: 0.02 });
 const S11b = (f: number) => dolly([3.4, 2.2, 4.6], [5.0, 3.6, 13], pushK(f, 1320, 0.0018, 0.006, 18), { fov: 58, roll: -0.03 });
 const S12a = (f: number) => dolly([0.9, 1.6, 7.6], [0, 1.9, 20], pushK(f, 1368, 0.0018), { fov: 46, roll: 0.02 });
-const S12b = (f: number) => dolly([4.4, 1.55, 17.0], [0, 1.6, 19.6], pushK(f, 1415, 0.0022, 0.006, 20), { fov: 44, roll: -0.03 });
+const S12b = (f: number) => dolly([4.4, 1.55, 17.0], [0, 1.6, 20.1], pushK(f, 1415, 0.0022, 0.006, 20), { fov: 44, roll: -0.03 });
 const S13a = (f: number) => dolly([0.45, 1.6, 13.2], [0.45, 1.5, 20.0], pushK(f, 1485, 0.0022, 0.006, 20), { fov: 46, roll: 0.03 });
 const S14a = (f: number) => dolly([1.25, 1.68, 16.9], [0.95, 1.62, 18.6], pushK(f, 1555, 0.0025, 0.008, 18), { fov: 40, roll: -0.04 });
 const S14b = (f: number) => dolly([0.0, 1.8, 1.8], [-0.1, 1.3, 8.4], pushK(f, 1610, 0.0022, 0.006, 20), { fov: 52, roll: 0.03 });

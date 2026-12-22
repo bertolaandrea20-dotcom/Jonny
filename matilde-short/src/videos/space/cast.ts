@@ -340,7 +340,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 6: {
-      const gp: V3 = [1.15, 0, 6.2], dp: V3 = [-1.3, 0, 7.4];
+      const gp: V3 = [1.15, 0, 6.2], dp: V3 = [-1.0, 0, 7.4];
       stand2(out, cam, W.gig, gp, t, { expr: on(t, 584) ? "nervous" : "neutral", facing: -1, prop: "lute" });
       dragon(out, cam, dp, { eyes: "squint", glasses: true, hold: "form", mouth: f >= 566 && f < 630 ? 0.25 + 0.25 * Math.abs(Math.sin(t * 14)) : 0 });
       if (on(t, 611)) pop(out, t, 611, at3(dp, [0.15, 1.15, -0.4]), 0.8);
@@ -361,13 +361,13 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 8: {
       if (f < 900) {
         const a = catArm(f), sc = 3.6;
-        propAt(out, cam, `cat|${q(a, 10)}`, (pp) => fxCatapult(pp, q(a, 10)), CAT, sc, true);
-        // the cup position (mirrored card: canvas +x goes to world +x)
+        propAt(out, cam, `cat|${q(a, 10)}`, (pp) => fxCatapult(pp, q(a, 10)), CAT, sc);
+        // the cup position (canvas +x is screen-right, world -x): the arm throws the way he flies
         const ang = -0.35 - 1.6 * a, tx = 262 - Math.cos(ang) * 240, ty = 300 + Math.sin(ang) * 240;
-        const cup: V3 = [CAT[0] + (tx - 200) * SU2 * sc, (385 - ty) * SU2 * sc, CAT[2] - 0.1];
+        const cup: V3 = [CAT[0] - (tx - 200) * SU2 * sc, (385 - ty) * SU2 * sc, CAT[2] - 0.1];
         if (f < 889) out.places.push(person(cam, W.gig, cup[0], cup[1] - 0.15, cup[2], { side: false, mirror: false }, { mode: "sit", expr: on(t, 873) ? "grin" : "nervous", blink: lidAt(t, 701) }, {}, 1));
         else { const u = (f - 889) / 10; out.places.push(person(cam, W.gig, cup[0] - 3 * u, cup[1] + 4 * u, cup[2] + 2 * u, { side: false, mirror: false }, { mode: "fall", expr: "shock", blink: 0, tilt: -20 * u }, {}, 1)); }
-        stand2(out, cam, guest(2), [6.4, 0, 6.5], t, { expr: on(t, 889) ? "shock" : "neutral", facing: 1 });
+        stand2(out, cam, guest(2), [2.7, 0, 6.8], t, { expr: on(t, 889) ? "shock" : "neutral", facing: 1 });
       } else if (f < 965) {
         const p = flight(f);
         out.places.push(person(cam, W.gig, p[0], p[1], p[2], { side: false, mirror: false }, { mode: "fall", expr: "shock", blink: 0, tilt: -25 + 20 * Math.sin(t * 6) }, {}, 1.6));
@@ -426,15 +426,15 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       } else {
         const knocks = [1441, 1452, 1460], kk = knocks.reduce((a, k) => Math.max(a, 1 - Math.abs(f - k) / 4), 0);
         const so: SideOpts = { mode: "push", pose: clamp01(kk), expr: f >= 1441 ? "stern" : "dazed", blink: lidAt(t, 701) };
-        out.places.push(person(cam, W.hurt, 0.35, 0.42, 19.65, { side: true, mirror: false }, {}, so, 1));
-        blob(out, 0.35, 0.42, 19.65, 1);
+        out.places.push(person(cam, W.hurt, 0.35, 0.42, 19.9, { side: true, mirror: true }, {}, so, 1));
+        blob(out, 0.35, 0.42, 19.9, 1);
         for (const k of knocks) pop(out, t, k, [0.25, 1.6, 20.35], 0.45);
       }
       break;
     }
     case 13: {
       stand2(out, cam, W.mat, [-0.35, 0.42, 20.62], t, { expr: on(t, 1527) ? "smile" : on(t, 1495) ? "neutral" : "neutral", facing: 0 }, true);
-      stand2(out, cam, W.hurt, [1.25, 0.42, 18.5], t, { expr: on(t, 1527) ? "laugh" : "nervous", facing: -1 });
+      stand2(out, cam, W.hurt, [0.98, 0.42, 18.5], t, { expr: on(t, 1527) ? "laugh" : "nervous", facing: -1 });
       if (on(t, 1527)) { hearts(out, t, [1.2, 2.3, 18.3], 0.8); }
       break;
     }

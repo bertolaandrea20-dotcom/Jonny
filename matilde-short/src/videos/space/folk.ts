@@ -357,7 +357,7 @@ export const fxRain = (p: Pen, seed = 0) => {
   p.g.globalAlpha = 1;
 };
 /** a grey rain cloud, 500 x 260 */
-export const fxCloud = (p: Pen) => { for (const [x, y, r] of [[120, 160, 80], [230, 110, 100], [350, 150, 85], [250, 180, 90]]) p.ell(x, y, r, r * 0.8, "#8f97a6", 7); p.clip([[0, 0], [500, 0], [500, 260], [0, 260]], () => p.ell(250, 250, 240, 60, "#7a8292", 0)); };
+export const fxCloud = (p: Pen) => { for (const [x, y, r] of [[120, 160, 80], [230, 110, 100], [350, 150, 85], [250, 180, 90]]) p.ell(x, y, r, r * 0.8, "#8f97a6", 7); for (const [x, y, r] of [[120, 160, 72], [230, 116, 92], [350, 152, 77], [250, 180, 84]]) p.ell(x, y, r, r * 0.8, "#8f97a6", 0); };
 /** a water geyser bursting out of a hole, 400 x 600 (ground at the bottom), u 0..1 grows */
 export const fxGeyser = (p: Pen, u: number, wob = 0) => {
   const h = 560 * Math.min(1, u * 1.3), w = 70 + 40 * u;
