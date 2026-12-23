@@ -1400,3 +1400,7 @@ Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 === 2026-12-22T20:09:35Z
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 2026-12-22 16:00:00+00:00: valore del bot 179.52 € (capitale iniziale 200.00 €)
+=== 2026-12-23T00:09:36Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+COMPRA 0.40766212 LTC/EUR per 16.20 € (sopra la media 50g)
+2026-12-22 20:00:00+00:00: valore del bot 179.47 € (capitale iniziale 200.00 €)
