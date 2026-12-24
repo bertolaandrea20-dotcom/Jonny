@@ -1424,3 +1424,6 @@ COMPRA 0.39272916 LTC/EUR per 15.68 € (sopra la media 50g)
 === 2026-12-24T00:09:37Z
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 2026-12-23 20:00:00+00:00: valore del bot 178.83 € (capitale iniziale 200.00 €)
+=== 2026-12-24T04:09:47Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+2026-12-24 00:00:00+00:00: valore del bot 178.77 € (capitale iniziale 200.00 €)
