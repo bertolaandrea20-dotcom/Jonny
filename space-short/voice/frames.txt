@@ -1,0 +1,16 @@
+L0 In@8 1957@19 America@40 launched@48 its@58 first@63 satellite@70 in@81 front@85 of@92 the@96 TV@101 cameras@105 The@126 rocket@131 flew@138 four@143 feet@148
+L1 Two@165 months@170 earlier@178 the@191 Soviets@196 had@205 put@210 the@216 first@221 satellite@228 ever@239 into@245 orbit@251 a@258 beeping@262 metal@271 ball@278 called@284 Sputnik@292
+L2 Radio@313 fans@321 could@327 hear@335 it@341 beep@346 as@352 it@357 flew@361 over@368 America@374
+L3 A@396 month@399 later@406 the@417 Soviets@422 launched@429 another@438 one@446 This@463 one@468 had@473 a@477 dog@480 in@484 it@488
+L4 So@503 the@507 Navy@512 hurried@517 out@525 its@529 own@534 rocket@538 Vanguard@549 carrying@568 a@576 satellite@579 the@588 size@593 of@598 a@602 grapefruit@604
+L5 On@627 December@631 sixth@642 the@653 engine@658 lit@666 the@675 rocket@679 rose@686 four@692 feet@697
+L6 and@706 sank@711 back@717 onto@723 the@729 pad@735 in@740 a@744 giant@747 fireball@754
+L7 Luckily@776 the@794 little@799 satellite@806 was@815 thrown@819 clear@826 It@845 landed@848 in@856 the@860 bushes@864 still@876 beeping@884
+L8 Unluckily@906 the@926 newspapers@931 named@942 it@948 Flopnik@952 Kaputnik@964 and@976 Oopsnik@982
+L9 And@1005 at@1009 the@1013 United@1018 Nations@1026 Soviet@1038 diplomats@1047 asked@1059 if@1067 America@1071 wanted@1082 their@1090 aid@1098 program@1104 for@1114 backward@1120 nations@1131
+L10 Here's@1153 how@1160 an@1166 orbit@1170 works@1177 Throw@1196 a@1204 ball@1208 and@1219 it@1225 falls@1229 Throw@1250 it@1256 harder@1261 and@1272 it@1277 lands@1281 farther@1287 away@1295
+L11 Throw@1313 it@1320 five@1324 miles@1330 every@1336 second@1343 and@1354 the@1359 ground@1364 curves@1371 away@1378 as@1383 fast@1387 as@1392 you@1396 fall@1401 You@1419 never@1424 land@1432
+L12 Unless@1451 the@1458 air@1463 slows@1468 you@1474 down@1479 Sputnik@1497 flew@1507 low@1513 through@1523 the@1529 top@1533 of@1537 the@1540 air@1543 and@1551 after@1555 three@1560 months@1565 it@1571 burned@1574 up@1580
+L13 In@1596 March@1603 1958@1615 Vanguard@1629 finally@1637 got@1645 its@1649 grapefruit@1654 up@1664 much@1672 higher@1678 where@1690 there's@1697 almost@1704 no@1711 air@1715
+L14 Khrushchev@1732 laughed@1742 and@1751 called@1755 it@1763 the@1767 grapefruit@1771 satellite@1782
+L15 Sputnik@1804 is@1814 long@1818 gone@1825 The@1844 grapefruit@1847 is@1856 still@1859 up@1864 there@1867 the@1876 oldest@1881 human-made@1889 object@1900 in@1908 orbit@1913 and@1924 it@1930 should@1935 stay@1944 up@1951 until@1956 around@1964 the@1974 year@1980 2200@1987
