@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 55.04,
+  "bankroll": 50.04,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1646,6 +1646,55 @@
       ],
       "payout": 9.79,
       "settled_at": "2026-12-22T14:55:43Z"
+    },
+    {
+      "id": "S0032",
+      "created_at": "2026-12-25T14:41:00Z",
+      "stake": 5.0,
+      "total_odds": 2.133,
+      "prob": 0.422,
+      "tier": "proposta",
+      "status": "pending",
+      "legs": [
+        {
+          "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
+          "league": "B1",
+          "kickoff": "2026-12-26T12:30:00Z",
+          "home": "Club Brugge",
+          "away": "Charleroi",
+          "pick": "O25",
+          "market": "OU25",
+          "odds": 1.35,
+          "prob": 0.6863,
+          "model_prob": 0.6844,
+          "market_prob": 0.6882,
+          "xg": [
+            2.44,
+            1.09
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        },
+        {
+          "match_id": "E0|2026-12-26|Ipswich|Brentford",
+          "league": "E0",
+          "kickoff": "2026-12-26T15:00:00Z",
+          "home": "Ipswich",
+          "away": "Brentford",
+          "pick": "O25",
+          "market": "OU25",
+          "odds": 1.58,
+          "prob": 0.6149,
+          "model_prob": 0.6402,
+          "market_prob": 0.5896,
+          "xg": [
+            1.1,
+            2.2
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        }
+      ]
     }
   ],
   "history": [
