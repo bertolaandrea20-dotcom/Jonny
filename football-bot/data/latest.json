@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-25T14:41:00Z",
-  "decision": "Giocata S0032 proposta del giorno (regole larghe): 2 eventi @ 2.133 (prob. stimata 42%).",
+  "run_at": "2026-12-25T20:30:42Z",
+  "decision": "Limite di 1 schedina/e al giorno già raggiunto.",
   "sources": {
     "football-data.co.uk": "ok (29 partite nei prossimi giorni)",
     "the-odds-api UCL": "ODDS_API_KEY mancante",
@@ -13,43 +13,43 @@
       "date": "2026-12-26",
       "matches": 13,
       "tier": "proposta",
-      "total_odds": 2.133,
-      "prob": 0.422,
+      "total_odds": 2.25,
+      "prob": 0.362,
       "legs": [
         {
-          "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-          "league": "B1",
-          "kickoff": "2026-12-26T12:30:00Z",
-          "home": "Club Brugge",
-          "away": "Charleroi",
+          "match_id": "E0|2026-12-26|Newcastle|Man City",
+          "league": "E0",
+          "kickoff": "2026-12-26T20:00:00Z",
+          "home": "Newcastle",
+          "away": "Man City",
           "pick": "O25",
           "market": "OU25",
-          "odds": 1.35,
-          "prob": 0.6863,
-          "model_prob": 0.6844,
-          "market_prob": 0.6882,
+          "odds": 1.51,
+          "prob": 0.6072,
+          "model_prob": 0.5928,
+          "market_prob": 0.6216,
           "xg": [
-            2.44,
-            1.09
+            1.41,
+            1.66
           ],
           "basis": "modello+mercato",
           "eligible": false
         },
         {
-          "match_id": "E0|2026-12-26|Ipswich|Brentford",
-          "league": "E0",
-          "kickoff": "2026-12-26T15:00:00Z",
-          "home": "Ipswich",
-          "away": "Brentford",
-          "pick": "O25",
-          "market": "OU25",
-          "odds": 1.58,
-          "prob": 0.6149,
-          "model_prob": 0.6402,
-          "market_prob": 0.5896,
+          "match_id": "B1|2026-12-26|Standard|St. Gilloise",
+          "league": "B1",
+          "kickoff": "2026-12-26T19:45:00Z",
+          "home": "Standard",
+          "away": "St. Gilloise",
+          "pick": "2",
+          "market": "1X2",
+          "odds": 1.49,
+          "prob": 0.5962,
+          "model_prob": 0.5726,
+          "market_prob": 0.6198,
           "xg": [
-            1.1,
-            2.2
+            0.79,
+            1.66
           ],
           "basis": "modello+mercato",
           "eligible": false
@@ -133,7 +133,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.68,
-      "prob": 0.6018,
+      "prob": 0.6017,
       "model_prob": 0.6515,
       "market_prob": 0.552,
       "xg": [
@@ -229,7 +229,7 @@
       "market": "OU25",
       "odds": 1.58,
       "prob": 0.6149,
-      "model_prob": 0.6402,
+      "model_prob": 0.6401,
       "market_prob": 0.5896,
       "xg": [
         1.1,
@@ -442,7 +442,7 @@
       "market_prob": 0.5517,
       "xg": [
         1.34,
-        0.94
+        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -537,7 +537,7 @@
       "market_prob": 0.552,
       "xg": [
         1.01,
-        1.52
+        1.51
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -685,7 +685,7 @@
       "market": "OU25",
       "odds": 1.55,
       "prob": 0.5181,
-      "model_prob": 0.4326,
+      "model_prob": 0.4327,
       "market_prob": 0.6036,
       "xg": [
         1.32,
@@ -931,7 +931,7 @@
       "pick": "2",
       "market": "1X2",
       "odds": 1.88,
-      "prob": 0.4943,
+      "prob": 0.4942,
       "model_prob": 0.4895,
       "market_prob": 0.499,
       "xg": [
@@ -1027,7 +1027,7 @@
       "market": "OU25",
       "odds": 2.36,
       "prob": 0.4819,
-      "model_prob": 0.5674,
+      "model_prob": 0.5673,
       "market_prob": 0.3964,
       "xg": [
         1.32,
@@ -1050,7 +1050,7 @@
       "market_prob": 0.5077,
       "xg": [
         1.34,
-        0.94
+        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1084,7 +1084,7 @@
       "market": "1X2",
       "odds": 1.84,
       "prob": 0.4676,
-      "model_prob": 0.4255,
+      "model_prob": 0.4254,
       "market_prob": 0.5098,
       "xg": [
         1.41,
@@ -1164,7 +1164,7 @@
       "market_prob": 0.4368,
       "xg": [
         1.01,
-        1.52
+        1.51
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1259,7 +1259,7 @@
       "market_prob": 0.448,
       "xg": [
         1.01,
-        1.52
+        1.51
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1373,7 +1373,7 @@
       "market_prob": 0.4483,
       "xg": [
         1.34,
-        0.94
+        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1464,7 +1464,7 @@
       "market": "1X2",
       "odds": 2.63,
       "prob": 0.4146,
-      "model_prob": 0.4788,
+      "model_prob": 0.4787,
       "market_prob": 0.3504,
       "xg": [
         1.15,
@@ -1520,7 +1520,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.07,
-      "prob": 0.3982,
+      "prob": 0.3983,
       "model_prob": 0.3485,
       "market_prob": 0.448,
       "xg": [
@@ -1616,7 +1616,7 @@
       "market": "OU25",
       "odds": 2.27,
       "prob": 0.3851,
-      "model_prob": 0.3598,
+      "model_prob": 0.3599,
       "market_prob": 0.4104,
       "xg": [
         1.1,
@@ -1786,7 +1786,7 @@
       "pick": "1",
       "market": "1X2",
       "odds": 2.81,
-      "prob": 0.34,
+      "prob": 0.3401,
       "model_prob": 0.352,
       "market_prob": 0.3281,
       "xg": [
@@ -1843,8 +1843,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 2.39,
-      "prob": 0.3219,
-      "model_prob": 0.2583,
+      "prob": 0.322,
+      "model_prob": 0.2584,
       "market_prob": 0.3856,
       "xg": [
         1.15,
@@ -1920,7 +1920,7 @@
       "market": "1X2",
       "odds": 3.38,
       "prob": 0.3094,
-      "model_prob": 0.3418,
+      "model_prob": 0.3417,
       "market_prob": 0.2771,
       "xg": [
         1.53,
@@ -2057,7 +2057,7 @@
       "market_prob": 0.2738,
       "xg": [
         1.34,
-        0.94
+        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2114,7 +2114,7 @@
       "market_prob": 0.2903,
       "xg": [
         1.01,
-        1.52
+        1.51
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2281,7 +2281,7 @@
       "market": "1X2",
       "odds": 3.65,
       "prob": 0.2671,
-      "model_prob": 0.2812,
+      "model_prob": 0.2813,
       "market_prob": 0.2529,
       "xg": [
         1.78,
@@ -2376,11 +2376,11 @@
       "market": "1X2",
       "odds": 3.36,
       "prob": 0.2572,
-      "model_prob": 0.2414,
+      "model_prob": 0.2415,
       "market_prob": 0.273,
       "xg": [
         1.01,
-        1.52
+        1.51
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2513,7 +2513,7 @@
       "market_prob": 0.2184,
       "xg": [
         1.34,
-        0.94
+        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2585,7 +2585,7 @@
       "market": "1X2",
       "odds": 3.88,
       "prob": 0.2316,
-      "model_prob": 0.2213,
+      "model_prob": 0.2214,
       "market_prob": 0.2418,
       "xg": [
         0.88,
@@ -2603,7 +2603,7 @@
       "pick": "1",
       "market": "1X2",
       "odds": 4.62,
-      "prob": 0.2248,
+      "prob": 0.2249,
       "model_prob": 0.2463,
       "market_prob": 0.2034,
       "xg": [
@@ -2699,7 +2699,7 @@
       "market": "1X2",
       "odds": 4.02,
       "prob": 0.2078,
-      "model_prob": 0.1874,
+      "model_prob": 0.1875,
       "market_prob": 0.2282,
       "xg": [
         2.19,
