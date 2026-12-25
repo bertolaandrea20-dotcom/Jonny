@@ -1440,3 +1440,7 @@ Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 VENDE 0.39272916 LTC/EUR per 15.39 € (sotto la media 50g)
 2026-12-24 16:00:00+00:00: valore del bot 178.62 € (capitale iniziale 200.00 €)
+=== 2026-12-25T00:09:47Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+COMPRA 0.38468562 LTC/EUR per 15.31 € (sopra la media 50g)
+2026-12-24 20:00:00+00:00: valore del bot 178.57 € (capitale iniziale 200.00 €)
