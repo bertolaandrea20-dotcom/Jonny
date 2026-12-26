@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-25T20:30:42Z",
-  "decision": "Limite di 1 schedina/e al giorno già raggiunto.",
+  "run_at": "2026-12-26T14:05:40Z",
+  "decision": "Giocata S0033 proposta del giorno (regole larghe): 2 eventi @ 2.115 (prob. stimata 43%).",
   "sources": {
-    "football-data.co.uk": "ok (29 partite nei prossimi giorni)",
+    "football-data.co.uk": "ok (22 partite nei prossimi giorni)",
     "the-odds-api UCL": "ODDS_API_KEY mancante",
     "the-odds-api UEL": "ODDS_API_KEY mancante",
     "the-odds-api UECL": "ODDS_API_KEY mancante",
@@ -11,7 +11,7 @@
   "proposals": [
     {
       "date": "2026-12-26",
-      "matches": 13,
+      "matches": 6,
       "tier": "proposta",
       "total_odds": 2.25,
       "prob": 0.362,
@@ -44,8 +44,8 @@
           "pick": "2",
           "market": "1X2",
           "odds": 1.49,
-          "prob": 0.5962,
-          "model_prob": 0.5726,
+          "prob": 0.5961,
+          "model_prob": 0.5725,
           "market_prob": 0.6198,
           "xg": [
             0.79,
@@ -61,7 +61,7 @@
       "matches": 16,
       "tier": "proposta",
       "total_odds": 2.115,
-      "prob": 0.4274,
+      "prob": 0.4273,
       "legs": [
         {
           "match_id": "E0|2026-12-27|Coventry|Chelsea",
@@ -72,8 +72,8 @@
           "pick": "O25",
           "market": "OU25",
           "odds": 1.5,
-          "prob": 0.6592,
-          "model_prob": 0.6952,
+          "prob": 0.6591,
+          "model_prob": 0.6951,
           "market_prob": 0.6231,
           "xg": [
             1.43,
@@ -91,12 +91,12 @@
           "pick": "2",
           "market": "1X2",
           "odds": 1.41,
-          "prob": 0.6484,
-          "model_prob": 0.6332,
+          "prob": 0.6483,
+          "model_prob": 0.6331,
           "market_prob": 0.6636,
           "xg": [
             0.93,
-            2.09
+            2.08
           ],
           "basis": "modello+mercato",
           "eligible": false
@@ -114,8 +114,8 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.62,
-      "prob": 0.6177,
-      "model_prob": 0.6639,
+      "prob": 0.6176,
+      "model_prob": 0.6638,
       "market_prob": 0.5714,
       "xg": [
         1.1,
@@ -134,7 +134,7 @@
       "market": "OU25",
       "odds": 1.68,
       "prob": 0.6017,
-      "model_prob": 0.6515,
+      "model_prob": 0.6514,
       "market_prob": 0.552,
       "xg": [
         2.19,
@@ -142,44 +142,6 @@
       ],
       "basis": "modello+mercato",
       "eligible": true
-    },
-    {
-      "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-      "league": "B1",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Club Brugge",
-      "away": "Charleroi",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.35,
-      "prob": 0.6863,
-      "model_prob": 0.6844,
-      "market_prob": 0.6882,
-      "xg": [
-        2.44,
-        1.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-      "league": "B1",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Club Brugge",
-      "away": "Charleroi",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.37,
-      "prob": 0.6696,
-      "model_prob": 0.6657,
-      "market_prob": 0.6735,
-      "xg": [
-        2.44,
-        1.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
     },
     {
       "match_id": "E0|2026-12-27|Coventry|Chelsea",
@@ -190,8 +152,8 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.5,
-      "prob": 0.6592,
-      "model_prob": 0.6952,
+      "prob": 0.6591,
+      "model_prob": 0.6951,
       "market_prob": 0.6231,
       "xg": [
         1.43,
@@ -209,31 +171,12 @@
       "pick": "2",
       "market": "1X2",
       "odds": 1.41,
-      "prob": 0.6484,
-      "model_prob": 0.6332,
+      "prob": 0.6483,
+      "model_prob": 0.6331,
       "market_prob": 0.6636,
       "xg": [
         0.93,
-        2.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Ipswich|Brentford",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.58,
-      "prob": 0.6149,
-      "model_prob": 0.6401,
-      "market_prob": 0.5896,
-      "xg": [
-        1.1,
-        2.2
+        2.08
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -248,7 +191,7 @@
       "market": "OU25",
       "odds": 1.51,
       "prob": 0.6106,
-      "model_prob": 0.6045,
+      "model_prob": 0.6044,
       "market_prob": 0.6168,
       "xg": [
         1.78,
@@ -305,7 +248,7 @@
       "market": "1X2",
       "odds": 1.35,
       "prob": 0.6024,
-      "model_prob": 0.5209,
+      "model_prob": 0.5208,
       "market_prob": 0.6839,
       "xg": [
         1.74,
@@ -323,8 +266,8 @@
       "pick": "2",
       "market": "1X2",
       "odds": 1.49,
-      "prob": 0.5962,
-      "model_prob": 0.5726,
+      "prob": 0.5961,
+      "model_prob": 0.5725,
       "market_prob": 0.6198,
       "xg": [
         0.79,
@@ -347,7 +290,7 @@
       "market_prob": 0.6015,
       "xg": [
         0.93,
-        2.09
+        2.08
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -372,25 +315,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Ipswich|Brentford",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 1.68,
-      "prob": 0.5883,
-      "model_prob": 0.6172,
-      "market_prob": 0.5594,
-      "xg": [
-        1.1,
-        2.2
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Mechelen|Waregem",
       "league": "B1",
       "kickoff": "2026-12-27T18:15:00Z",
@@ -400,7 +324,7 @@
       "market": "OU25",
       "odds": 1.71,
       "prob": 0.5844,
-      "model_prob": 0.626,
+      "model_prob": 0.6259,
       "market_prob": 0.5428,
       "xg": [
         1.56,
@@ -419,30 +343,11 @@
       "market": "OU25",
       "odds": 1.52,
       "prob": 0.582,
-      "model_prob": 0.5507,
+      "model_prob": 0.5508,
       "market_prob": 0.6132,
       "xg": [
         1.53,
         1.36
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Everton|Sunderland",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.69,
-      "prob": 0.5761,
-      "model_prob": 0.6005,
-      "market_prob": 0.5517,
-      "xg": [
-        1.34,
-        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -476,7 +381,7 @@
       "market": "1X2",
       "odds": 1.77,
       "prob": 0.5583,
-      "model_prob": 0.5983,
+      "model_prob": 0.5982,
       "market_prob": 0.5183,
       "xg": [
         2.19,
@@ -494,8 +399,8 @@
       "pick": "2",
       "market": "1X2",
       "odds": 1.63,
-      "prob": 0.555,
-      "model_prob": 0.5335,
+      "prob": 0.5549,
+      "model_prob": 0.5333,
       "market_prob": 0.5765,
       "xg": [
         1.43,
@@ -543,25 +448,6 @@
       "eligible": false
     },
     {
-      "match_id": "B1|2026-12-26|Kortrijk|Cercle Brugge",
-      "league": "B1",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Kortrijk",
-      "away": "Cercle Brugge",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.66,
-      "prob": 0.5448,
-      "model_prob": 0.5299,
-      "market_prob": 0.5597,
-      "xg": [
-        1.15,
-        1.64
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Arezzo|Vicenza",
       "league": "I2",
       "kickoff": "2026-12-27T14:00:00Z",
@@ -570,11 +456,11 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.64,
-      "prob": 0.543,
-      "model_prob": 0.5221,
+      "prob": 0.5429,
+      "model_prob": 0.522,
       "market_prob": 0.5638,
       "xg": [
-        1.48,
+        1.49,
         1.1
       ],
       "basis": "modello+mercato",
@@ -609,7 +495,7 @@
       "market": "OU25",
       "odds": 1.61,
       "prob": 0.535,
-      "model_prob": 0.4936,
+      "model_prob": 0.4937,
       "market_prob": 0.5763,
       "xg": [
         1.73,
@@ -628,30 +514,11 @@
       "market": "OU25",
       "odds": 1.75,
       "prob": 0.5339,
-      "model_prob": 0.5381,
+      "model_prob": 0.5382,
       "market_prob": 0.5296,
       "xg": [
         1.47,
         1.37
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Fulham|Brighton",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Fulham",
-      "away": "Brighton",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.99,
-      "prob": 0.5311,
-      "model_prob": 0.5929,
-      "market_prob": 0.4693,
-      "xg": [
-        0.88,
-        1.43
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -684,7 +551,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.55,
-      "prob": 0.5181,
+      "prob": 0.5182,
       "model_prob": 0.4327,
       "market_prob": 0.6036,
       "xg": [
@@ -742,49 +609,11 @@
       "market": "OU25",
       "odds": 1.75,
       "prob": 0.5107,
-      "model_prob": 0.4893,
+      "model_prob": 0.4894,
       "market_prob": 0.5321,
       "xg": [
         1.61,
         1.02
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Aston Villa|Leeds",
-      "league": "E0",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.91,
-      "prob": 0.5042,
-      "model_prob": 0.5204,
-      "market_prob": 0.4879,
-      "xg": [
-        1.4,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Tottenham|Bournemouth",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.06,
-      "prob": 0.5018,
-      "model_prob": 0.55,
-      "market_prob": 0.4536,
-      "xg": [
-        1.25,
-        1.23
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -885,63 +714,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Tottenham|Bournemouth",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.71,
-      "prob": 0.4982,
-      "model_prob": 0.45,
-      "market_prob": 0.5464,
-      "xg": [
-        1.25,
-        1.23
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Aston Villa|Leeds",
-      "league": "E0",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.82,
-      "prob": 0.4958,
-      "model_prob": 0.4796,
-      "market_prob": 0.5121,
-      "xg": [
-        1.4,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Fulham|Brighton",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Fulham",
-      "away": "Brighton",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 1.88,
-      "prob": 0.4942,
-      "model_prob": 0.4895,
-      "market_prob": 0.499,
-      "xg": [
-        0.88,
-        1.43
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Gent|Antwerp",
       "league": "B1",
       "kickoff": "2026-12-27T17:30:00Z",
@@ -951,7 +723,7 @@
       "market": "OU25",
       "odds": 1.99,
       "prob": 0.4893,
-      "model_prob": 0.5107,
+      "model_prob": 0.5106,
       "market_prob": 0.4679,
       "xg": [
         1.61,
@@ -970,7 +742,7 @@
       "market": "1X2",
       "odds": 1.82,
       "prob": 0.4889,
-      "model_prob": 0.4706,
+      "model_prob": 0.4705,
       "market_prob": 0.5073,
       "xg": [
         1.78,
@@ -1026,50 +798,12 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.36,
-      "prob": 0.4819,
+      "prob": 0.4818,
       "model_prob": 0.5673,
       "market_prob": 0.3964,
       "xg": [
         1.32,
         1.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Everton|Sunderland",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.85,
-      "prob": 0.4776,
-      "model_prob": 0.4475,
-      "market_prob": 0.5077,
-      "xg": [
-        1.34,
-        0.95
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Fulham|Brighton",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Fulham",
-      "away": "Brighton",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.76,
-      "prob": 0.4689,
-      "model_prob": 0.4071,
-      "market_prob": 0.5307,
-      "xg": [
-        0.88,
-        1.43
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1103,7 +837,7 @@
       "market": "OU25",
       "odds": 1.97,
       "prob": 0.4661,
-      "model_prob": 0.4619,
+      "model_prob": 0.4618,
       "market_prob": 0.4704,
       "xg": [
         1.47,
@@ -1122,7 +856,7 @@
       "market": "OU25",
       "odds": 2.19,
       "prob": 0.465,
-      "model_prob": 0.5064,
+      "model_prob": 0.5063,
       "market_prob": 0.4237,
       "xg": [
         1.73,
@@ -1160,11 +894,30 @@
       "market": "1X2",
       "odds": 2.1,
       "prob": 0.4587,
-      "model_prob": 0.4807,
+      "model_prob": 0.4806,
       "market_prob": 0.4368,
       "xg": [
         1.01,
         1.51
+      ],
+      "basis": "modello+mercato",
+      "eligible": false
+    },
+    {
+      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
+      "league": "I2",
+      "kickoff": "2026-12-27T14:00:00Z",
+      "home": "Arezzo",
+      "away": "Vicenza",
+      "pick": "O25",
+      "market": "OU25",
+      "odds": 2.12,
+      "prob": 0.4571,
+      "model_prob": 0.478,
+      "market_prob": 0.4362,
+      "xg": [
+        1.49,
+        1.1
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1189,25 +942,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.12,
-      "prob": 0.457,
-      "model_prob": 0.4779,
-      "market_prob": 0.4362,
-      "xg": [
-        1.48,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Cremonese|Ascoli",
       "league": "I2",
       "kickoff": "2026-12-27T14:00:00Z",
@@ -1217,30 +951,11 @@
       "market": "1X2",
       "odds": 2.01,
       "prob": 0.457,
-      "model_prob": 0.4576,
+      "model_prob": 0.4575,
       "market_prob": 0.4565,
       "xg": [
         1.59,
         1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Kortrijk|Cercle Brugge",
-      "league": "B1",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Kortrijk",
-      "away": "Cercle Brugge",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.11,
-      "prob": 0.4552,
-      "model_prob": 0.4701,
-      "market_prob": 0.4403,
-      "xg": [
-        1.15,
-        1.64
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1315,7 +1030,7 @@
       "model_prob": 0.4504,
       "market_prob": 0.4238,
       "xg": [
-        1.48,
+        1.49,
         1.1
       ],
       "basis": "modello+mercato",
@@ -1360,25 +1075,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Everton|Sunderland",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.08,
-      "prob": 0.4239,
-      "model_prob": 0.3995,
-      "market_prob": 0.4483,
-      "xg": [
-        1.34,
-        0.95
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Modena|Palermo",
       "league": "I2",
       "kickoff": "2026-12-27T11:30:00Z",
@@ -1398,25 +1094,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Aston Villa|Leeds",
-      "league": "E0",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.16,
-      "prob": 0.4211,
-      "model_prob": 0.4076,
-      "market_prob": 0.4346,
-      "xg": [
-        1.4,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-26|Oud-Heverlee Leuven|Westerlo",
       "league": "B1",
       "kickoff": "2026-12-26T17:15:00Z",
@@ -1426,7 +1103,7 @@
       "market": "OU25",
       "odds": 2.41,
       "prob": 0.418,
-      "model_prob": 0.4493,
+      "model_prob": 0.4492,
       "market_prob": 0.3868,
       "xg": [
         1.53,
@@ -1445,30 +1122,11 @@
       "market": "OU25",
       "odds": 2.03,
       "prob": 0.4156,
-      "model_prob": 0.374,
+      "model_prob": 0.3741,
       "market_prob": 0.4572,
       "xg": [
         1.56,
         1.67
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Kortrijk|Cercle Brugge",
-      "league": "B1",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Kortrijk",
-      "away": "Cercle Brugge",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.63,
-      "prob": 0.4146,
-      "model_prob": 0.4787,
-      "market_prob": 0.3504,
-      "xg": [
-        1.15,
-        1.64
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1487,7 +1145,7 @@
       "market_prob": 0.3985,
       "xg": [
         0.93,
-        2.09
+        2.08
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1502,7 +1160,7 @@
       "market": "1X2",
       "odds": 2.31,
       "prob": 0.3989,
-      "model_prob": 0.3988,
+      "model_prob": 0.3987,
       "market_prob": 0.3991,
       "xg": [
         1.56,
@@ -1521,7 +1179,7 @@
       "market": "OU25",
       "odds": 2.07,
       "prob": 0.3983,
-      "model_prob": 0.3485,
+      "model_prob": 0.3486,
       "market_prob": 0.448,
       "xg": [
         2.19,
@@ -1569,25 +1227,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Tottenham|Bournemouth",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.22,
-      "prob": 0.3897,
-      "model_prob": 0.3574,
-      "market_prob": 0.4221,
-      "xg": [
-        1.25,
-        1.23
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
       "league": "B1",
       "kickoff": "2026-12-27T12:30:00Z",
@@ -1597,30 +1236,11 @@
       "market": "OU25",
       "odds": 2.43,
       "prob": 0.3894,
-      "model_prob": 0.3955,
+      "model_prob": 0.3956,
       "market_prob": 0.3832,
       "xg": [
         1.78,
         1.34
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Ipswich|Brentford",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.27,
-      "prob": 0.3851,
-      "model_prob": 0.3599,
-      "market_prob": 0.4104,
-      "xg": [
-        1.1,
-        2.2
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1653,8 +1273,8 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 2.16,
-      "prob": 0.3823,
-      "model_prob": 0.3361,
+      "prob": 0.3824,
+      "model_prob": 0.3362,
       "market_prob": 0.4286,
       "xg": [
         1.1,
@@ -1710,7 +1330,7 @@
       "pick": "2",
       "market": "1X2",
       "odds": 2.46,
-      "prob": 0.3596,
+      "prob": 0.3595,
       "model_prob": 0.3472,
       "market_prob": 0.3719,
       "xg": [
@@ -1749,7 +1369,7 @@
       "market": "1X2",
       "odds": 2.78,
       "prob": 0.3438,
-      "model_prob": 0.3585,
+      "model_prob": 0.3586,
       "market_prob": 0.3291,
       "xg": [
         1.23,
@@ -1767,8 +1387,8 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.48,
-      "prob": 0.3408,
-      "model_prob": 0.3048,
+      "prob": 0.3409,
+      "model_prob": 0.3049,
       "market_prob": 0.3769,
       "xg": [
         1.43,
@@ -1806,49 +1426,11 @@
       "market": "1X2",
       "odds": 3.14,
       "prob": 0.3393,
-      "model_prob": 0.3872,
+      "model_prob": 0.3873,
       "market_prob": 0.2913,
       "xg": [
         1.39,
         1.27
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Tottenham|Bournemouth",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.02,
-      "prob": 0.3303,
-      "model_prob": 0.3504,
-      "market_prob": 0.3102,
-      "xg": [
-        1.25,
-        1.23
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Kortrijk|Cercle Brugge",
-      "league": "B1",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Kortrijk",
-      "away": "Cercle Brugge",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.39,
-      "prob": 0.322,
-      "model_prob": 0.2584,
-      "market_prob": 0.3856,
-      "xg": [
-        1.15,
-        1.64
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1892,25 +1474,6 @@
       "eligible": false
     },
     {
-      "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-      "league": "B1",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Club Brugge",
-      "away": "Charleroi",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.98,
-      "prob": 0.3137,
-      "model_prob": 0.3156,
-      "market_prob": 0.3118,
-      "xg": [
-        2.44,
-        1.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "E0|2026-12-27|Man United|Nott'm Forest",
       "league": "E0",
       "kickoff": "2026-12-27T16:30:00Z",
@@ -1930,25 +1493,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Aston Villa|Leeds",
-      "league": "E0",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.2,
-      "prob": 0.3015,
-      "model_prob": 0.3097,
-      "market_prob": 0.2933,
-      "xg": [
-        1.4,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-26|Oud-Heverlee Leuven|Westerlo",
       "league": "B1",
       "kickoff": "2026-12-26T17:15:00Z",
@@ -1958,7 +1502,7 @@
       "market": "1X2",
       "odds": 3.43,
       "prob": 0.2984,
-      "model_prob": 0.3279,
+      "model_prob": 0.3278,
       "market_prob": 0.269,
       "xg": [
         1.53,
@@ -2037,27 +1581,8 @@
       "model_prob": 0.2787,
       "market_prob": 0.2953,
       "xg": [
-        1.48,
+        1.49,
         1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Everton|Sunderland",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.43,
-      "prob": 0.2862,
-      "model_prob": 0.2985,
-      "market_prob": 0.2738,
-      "xg": [
-        1.34,
-        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2071,8 +1596,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 3.72,
-      "prob": 0.2857,
-      "model_prob": 0.3193,
+      "prob": 0.2858,
+      "model_prob": 0.3194,
       "market_prob": 0.2521,
       "xg": [
         1.41,
@@ -2120,25 +1645,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Tottenham|Bournemouth",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.5,
-      "prob": 0.2799,
-      "model_prob": 0.2922,
-      "market_prob": 0.2677,
-      "xg": [
-        1.25,
-        1.23
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Cremonese|Ascoli",
       "league": "I2",
       "kickoff": "2026-12-27T14:00:00Z",
@@ -2152,25 +1658,6 @@
       "market_prob": 0.2798,
       "xg": [
         1.59,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Aston Villa|Leeds",
-      "league": "E0",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.45,
-      "prob": 0.2774,
-      "model_prob": 0.2827,
-      "market_prob": 0.2721,
-      "xg": [
-        1.4,
         1.19
       ],
       "basis": "modello+mercato",
@@ -2208,27 +1695,8 @@
       "model_prob": 0.271,
       "market_prob": 0.2808,
       "xg": [
-        1.48,
+        1.49,
         1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Fulham|Brighton",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Fulham",
-      "away": "Brighton",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.62,
-      "prob": 0.2742,
-      "model_prob": 0.2892,
-      "market_prob": 0.2592,
-      "xg": [
-        0.88,
-        1.43
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2310,25 +1778,6 @@
       "eligible": false
     },
     {
-      "match_id": "B1|2026-12-26|Kortrijk|Cercle Brugge",
-      "league": "B1",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Kortrijk",
-      "away": "Cercle Brugge",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.49,
-      "prob": 0.2635,
-      "model_prob": 0.2629,
-      "market_prob": 0.264,
-      "xg": [
-        1.15,
-        1.64
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Mechelen|Waregem",
       "league": "B1",
       "kickoff": "2026-12-27T18:15:00Z",
@@ -2375,7 +1824,7 @@
       "pick": "1",
       "market": "1X2",
       "odds": 3.36,
-      "prob": 0.2572,
+      "prob": 0.2573,
       "model_prob": 0.2415,
       "market_prob": 0.273,
       "xg": [
@@ -2489,31 +1938,12 @@
       "pick": "X",
       "market": "1X2",
       "odds": 4.26,
-      "prob": 0.2384,
+      "prob": 0.2385,
       "model_prob": 0.2601,
       "market_prob": 0.2168,
       "xg": [
         0.79,
         1.66
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Everton|Sunderland",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 4.3,
-      "prob": 0.2362,
-      "model_prob": 0.254,
-      "market_prob": 0.2184,
-      "xg": [
-        1.34,
-        0.95
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2527,7 +1957,7 @@
       "pick": "X",
       "market": "1X2",
       "odds": 4.25,
-      "prob": 0.2351,
+      "prob": 0.2352,
       "model_prob": 0.2548,
       "market_prob": 0.2155,
       "xg": [
@@ -2576,25 +2006,6 @@
       "eligible": false
     },
     {
-      "match_id": "E0|2026-12-26|Fulham|Brighton",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Fulham",
-      "away": "Brighton",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 3.88,
-      "prob": 0.2316,
-      "model_prob": 0.2214,
-      "market_prob": 0.2418,
-      "xg": [
-        0.88,
-        1.43
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "E0|2026-12-27|Coventry|Chelsea",
       "league": "E0",
       "kickoff": "2026-12-27T14:00:00Z",
@@ -2604,30 +2015,11 @@
       "market": "1X2",
       "odds": 4.62,
       "prob": 0.2249,
-      "model_prob": 0.2463,
+      "model_prob": 0.2464,
       "market_prob": 0.2034,
       "xg": [
         1.43,
         2.15
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Ipswich|Brentford",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 4.08,
-      "prob": 0.2207,
-      "model_prob": 0.2111,
-      "market_prob": 0.2303,
-      "xg": [
-        1.1,
-        2.2
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2642,7 +2034,7 @@
       "market": "1X2",
       "odds": 4.27,
       "prob": 0.2202,
-      "model_prob": 0.2202,
+      "model_prob": 0.2203,
       "market_prob": 0.2201,
       "xg": [
         1.43,
@@ -2698,7 +2090,7 @@
       "pick": "2",
       "market": "1X2",
       "odds": 4.02,
-      "prob": 0.2078,
+      "prob": 0.2079,
       "model_prob": 0.1875,
       "market_prob": 0.2282,
       "xg": [
@@ -2722,45 +2114,7 @@
       "market_prob": 0.1966,
       "xg": [
         0.93,
-        2.09
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-26|Ipswich|Brentford",
-      "league": "E0",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 4.47,
-      "prob": 0.191,
-      "model_prob": 0.1717,
-      "market_prob": 0.2102,
-      "xg": [
-        1.1,
-        2.2
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-      "league": "B1",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Club Brugge",
-      "away": "Charleroi",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 5.11,
-      "prob": 0.1849,
-      "model_prob": 0.1892,
-      "market_prob": 0.1806,
-      "xg": [
-        2.44,
-        1.09
+        2.08
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2793,7 +2147,7 @@
       "pick": "2",
       "market": "1X2",
       "odds": 5.67,
-      "prob": 0.1757,
+      "prob": 0.1758,
       "model_prob": 0.19,
       "market_prob": 0.1615,
       "xg": [
@@ -2813,30 +2167,11 @@
       "market": "1X2",
       "odds": 5.65,
       "prob": 0.1654,
-      "model_prob": 0.1673,
+      "model_prob": 0.1674,
       "market_prob": 0.1634,
       "xg": [
         0.79,
         1.66
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-26|Club Brugge|Charleroi",
-      "league": "B1",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "home": "Club Brugge",
-      "away": "Charleroi",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 6.32,
-      "prob": 0.1455,
-      "model_prob": 0.1451,
-      "market_prob": 0.146,
-      "xg": [
-        2.44,
-        1.09
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -2850,23 +2185,23 @@
       "pick": "1",
       "market": "1X2",
       "odds": 6.69,
-      "prob": 0.145,
-      "model_prob": 0.1502,
+      "prob": 0.1451,
+      "model_prob": 0.1503,
       "market_prob": 0.1399,
       "xg": [
         0.93,
-        2.09
+        2.08
       ],
       "basis": "modello+mercato",
       "eligible": false
     }
   ],
-  "n_candidates": 145,
+  "n_candidates": 110,
   "n_eligible": 2,
   "stats": {
     "slips_settled": 31,
     "slips_won": 16,
-    "slips_pending": 1,
+    "slips_pending": 2,
     "win_rate": 0.5161290322580645,
     "legs_won": 46,
     "legs_settled": 61,
@@ -2876,7 +2211,7 @@
       "kind": "won",
       "length": 1
     },
-    "lives": 10
+    "lives": 9
   },
   "equity": 55.04
 }
