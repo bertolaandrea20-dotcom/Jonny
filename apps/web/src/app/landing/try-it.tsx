@@ -43,7 +43,7 @@ export function TryIt() {
     free: 'Solo adesso arrivano al professionista. Se qualcosa non andava, restavano fermi.',
   }[state];
   return (
-    <section id="prova" className={clsx('transition-colors duration-500 px-5 lg:px-8 py-20 lg:py-32', state === 'swipe' ? 'bg-primary-200' : state === 'locked' ? 'bg-primary-500' : 'bg-yes text-white')}>
+    <section id="prova" className={clsx('transition-colors duration-500 px-5 lg:px-8 py-20 lg:py-32', state === 'swipe' ? 'bg-butter' : state === 'locked' ? 'bg-safe' : 'bg-yes text-white')}>
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7" aria-live="polite">
           <h2 className="text-[clamp(2.6rem,8.4vw,7.75rem)] font-extrabold leading-[0.92] tracking-[-0.05em]">{title}</h2>

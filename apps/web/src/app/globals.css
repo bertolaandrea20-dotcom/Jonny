@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Un arancio, un inchiostro, un grigio, il verde solo per "sì" e "sbloccato". Niente sfumature né ombre. */
+/* Arancio = marchio, azzurro (safe) = soldi bloccati, verde (yes) = "sì" e soldi sbloccati, giallo burro = accento. */
 @layer base {
   body { @apply bg-ground text-ink font-sans antialiased; }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }

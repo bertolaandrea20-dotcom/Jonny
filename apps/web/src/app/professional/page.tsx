@@ -92,7 +92,7 @@ function Professional() {
   };
 
   if (step === 'fatto') return (
-    <div className="min-h-[100dvh] bg-primary-500 flex flex-col">
+    <div className="min-h-[100dvh] bg-safe flex flex-col">
       <div className="page !pb-8 pt-16 w-full flex-1 flex flex-col">
         <Lock size={88} strokeWidth={2.4} className="enter" aria-hidden />
         <h1 className="enter text-[clamp(3rem,15vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] mt-6" style={{ animationDelay: '80ms' }}>{euro(total)} bloccati</h1>
@@ -126,7 +126,7 @@ function Professional() {
         {[[chosen?.service.name, `con ${name}`], [cap(dayName(day)), `${time}, ${hours(duration)}`]].map(([a, b]) => <div key={a} className="flex justify-between gap-4"><dt className="font-bold">{a}</dt><dd className="text-right">{b}</dd></div>)}
         <div className="flex justify-between items-baseline pt-3"><dt className="font-bold">Totale</dt><dd className="text-3xl font-extrabold tracking-tight">{euro(total)}</dd></div>
       </dl>
-      <div className="bg-primary-500 rounded-3xl p-5 mt-3">
+      <div className="bg-safe rounded-3xl p-5 mt-3">
         <h2 className="text-xl font-extrabold flex gap-2 items-center"><Lock size={22} strokeWidth={2.6} aria-hidden />Cosa succede ai soldi</h2>
         <ul className="mt-3 space-y-2">
           {['Paghi ora e restano bloccati.', `${name} li riceve solo quando confermi che il lavoro è finito.`, `Se ${name} rifiuta, tornano a te.`].map((t) => <li key={t} className="flex gap-2"><Check size={20} strokeWidth={3} className="flex-shrink-0 mt-0.5" aria-hidden />{t}</li>)}

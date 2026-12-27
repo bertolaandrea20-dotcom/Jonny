@@ -73,7 +73,7 @@ export function MoneyTrack({ status, payment, pro }: { status: string; payment?:
   const Icon = back || free ? LockOpen : Lock;
   const label = back ? (pro ? 'restituiti al cliente' : 'tornati a te') : free ? (pro ? 'sbloccati per te' : 'al professionista') : 'bloccati';
   return (
-    <div className={clsx('rounded-2xl p-4', free ? 'bg-yes text-white' : back ? 'bg-ground' : 'bg-primary-500 text-ink')}>
+    <div className={clsx('rounded-2xl p-4', free ? 'bg-yes text-white' : back ? 'bg-ground' : 'bg-safe text-ink')}>
       <p className="flex items-center gap-2 text-xl font-extrabold tracking-tight"><Icon size={22} strokeWidth={2.6} aria-hidden />{euro(payment.amount)} {label}</p>
       {!back && (
         <ol className="grid grid-cols-4 gap-1 mt-3">

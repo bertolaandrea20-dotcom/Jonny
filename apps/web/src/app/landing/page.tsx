@@ -128,9 +128,10 @@ export default function LandingPage() {
           <span className="flex gap-7 font-bold"><a href="#prova" className="hidden md:inline hover:underline underline-offset-4 decoration-2">Prova</a><a href="#servizi" className="hidden md:inline hover:underline underline-offset-4 decoration-2">Servizi</a><a href="#professionisti" className="hover:underline underline-offset-4 decoration-2">Professionisti</a></span>
         </nav>
         <div className={clsx(wrap, 'relative lg:h-[max(560px,calc(100svh-5rem))] lg:flex lg:flex-col lg:justify-between lg:pb-10')}>
-          <h1 className="text-[23.5vw] lg:text-[min(16.5vw,37svh)] font-extrabold leading-[0.82] tracking-[-0.065em] pt-4 lg:pt-6 relative">Ci<br />pensa&nbsp;U.</h1>
+          <h1 className="text-[16.2vw] lg:text-[min(14.4vw,34svh)] font-extrabold leading-[0.82] tracking-[-0.065em] pt-4 lg:pt-6 relative">Consideralo<br />fatto.</h1>
           <div className="mt-8 lg:mt-0 max-w-[560px] relative z-10">
-            <p className="text-xl lg:text-2xl leading-[1.2] font-bold tracking-[-0.02em]">Pulizie, ripetizioni, pet sitting e babysitter. Scegli con uno swipe. Presto a Milano.</p>
+            <p className="text-2xl lg:text-3xl leading-[1.15] font-extrabold tracking-[-0.03em]">I soldi si sbloccano solo a lavoro finito.</p>
+            <p className="text-lg lg:text-xl leading-snug mt-3">Pulizie, ripetizioni, pet sitting e babysitter. Scegli con uno swipe. Presto a Milano.</p>
             <a href="#lista" className="btn-primary text-lg mt-6 w-full sm:w-auto !px-9 !min-h-[60px]">Avvisami al lancio</a>
           </div>
           <div className="mt-9 h-[420px] lg:h-auto lg:mt-0 lg:absolute lg:right-8 lg:bottom-0 lg:translate-y-16 lg:w-[min(24vw,360px)] z-10 lg:rotate-[5deg]"><Loop id="mamma" label="Un telefono riceve il messaggio: sorpresa, sono sul treno, tra 2 ore sono da te" className="w-full h-full lg:h-auto lg:aspect-[3/4.6] rounded-t-[36px] lg:rounded-[36px] shutter" /></div>
@@ -187,7 +188,7 @@ export default function LandingPage() {
       </section>
 
       <section>
-        <div className="bg-primary-200"><div className={clsx(wrap, 'pt-24 lg:pt-48 pb-8 lg:pb-12')}><h2 className={big}>Domande giuste</h2></div></div>
+        <div className="bg-butter"><div className={clsx(wrap, 'pt-24 lg:pt-48 pb-8 lg:pb-12')}><h2 className={big}>Domande giuste</h2></div></div>
         {FAQS.map(([q, a], i) => (
           <div key={q} className={i % 2 ? 'bg-ground' : 'bg-white'}><div className={clsx(wrap, 'grid lg:grid-cols-12 gap-3 lg:gap-5 py-9 lg:py-14')}><h3 className="lg:col-span-5 text-2xl lg:text-3xl font-extrabold leading-tight">{q}</h3><p className="lg:col-span-6 lg:col-start-7 text-[17px] lg:text-xl leading-relaxed">{a}</p></div></div>
         ))}

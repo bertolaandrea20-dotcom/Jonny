@@ -55,7 +55,7 @@ export default function HomePage() {
         ))}
       </ul>
 
-      <p className="bg-primary-500 rounded-3xl p-5 mt-3"><strong className="block text-xl font-extrabold tracking-tight">Paghi prima, ma i soldi restano bloccati.</strong><span className="block mt-1">Li sblocchi tu, quando il lavoro è finito.</span></p>
+      <p className="bg-safe rounded-3xl p-5 mt-3"><strong className="block text-xl font-extrabold tracking-tight">Paghi prima, ma i soldi restano bloccati.</strong><span className="block mt-1">Li sblocchi tu, quando il lavoro è finito.</span></p>
 
       {!user && <p className="mt-6 text-center">Offri un servizio? <Link href="/register?r=pro" className="link">Iscriviti come professionista</Link></p>}
     </div>

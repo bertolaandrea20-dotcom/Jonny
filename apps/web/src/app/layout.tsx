@@ -8,7 +8,7 @@ import { BottomNav } from '@/components/bottom-nav';
 const inter = localFont({ src: '../fonts/inter.woff2', weight: '100 900', variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Service to U · Ci pensa U',
+  title: 'Service to U · Consideralo fatto',
   description: 'Pulizie, ripetizioni, pet sitting e babysitter a Milano. Scegli con uno swipe.',
 };
 

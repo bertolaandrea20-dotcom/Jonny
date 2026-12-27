@@ -58,7 +58,7 @@ function Work() {
     <>
       <section className="grid grid-cols-2 gap-3">
         <div className="bg-yes text-white rounded-3xl p-5"><b className="block text-4xl font-extrabold tracking-tight">{euro(earned.totalEarned)}</b>sbloccati per te</div>
-        <div className="bg-primary-500 rounded-3xl p-5"><b className="block text-4xl font-extrabold tracking-tight">{euro(earned.pendingEarnings)}</b>ancora bloccati</div>
+        <div className="bg-safe rounded-3xl p-5"><b className="block text-4xl font-extrabold tracking-tight">{euro(earned.pendingEarnings)}</b>ancora bloccati</div>
         <p className="col-span-2 text-soft px-1">Versione di prova: importi simulati, già tolta la commissione del {earned.platformFeeRate}.</p>
       </section>
       <div className="sticky top-2 z-10 empty:hidden">{msg && <p role="status" className="bg-yes text-white font-bold rounded-2xl px-4 py-3">{msg}</p>}<ErrorBox>{error}</ErrorBox></div>
