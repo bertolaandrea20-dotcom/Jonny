@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-26T19:23:28Z",
-  "decision": "Limite di 1 schedina/e al giorno già raggiunto.",
+  "run_at": "2026-12-27T14:27:01Z",
+  "decision": "Nessuna combinazione da 2-3 eventi arriva a quota ~2 con le regole: oggi non si gioca.",
   "sources": {
-    "football-data.co.uk": "ok (16 partite nei prossimi giorni)",
+    "football-data.co.uk": "ok (6 partite nei prossimi giorni)",
     "the-odds-api UCL": "ODDS_API_KEY mancante",
     "the-odds-api UEL": "ODDS_API_KEY mancante",
     "the-odds-api UECL": "ODDS_API_KEY mancante",
@@ -11,110 +11,11 @@
   "proposals": [
     {
       "date": "2026-12-27",
-      "matches": 16,
-      "tier": "proposta",
-      "total_odds": 2.22,
-      "prob": 0.3597,
-      "legs": [
-        {
-          "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-          "league": "B1",
-          "kickoff": "2026-12-27T12:30:00Z",
-          "home": "Anderlecht",
-          "away": "St Truiden",
-          "pick": "O25",
-          "market": "OU25",
-          "odds": 1.51,
-          "prob": 0.6106,
-          "model_prob": 0.6044,
-          "market_prob": 0.6168,
-          "xg": [
-            1.78,
-            1.34
-          ],
-          "basis": "modello+mercato",
-          "eligible": false
-        },
-        {
-          "match_id": "I2|2026-12-27|Mantova|Padova",
-          "league": "I2",
-          "kickoff": "2026-12-27T14:00:00Z",
-          "home": "Mantova",
-          "away": "Padova",
-          "pick": "1",
-          "market": "1X2",
-          "odds": 1.47,
-          "prob": 0.5891,
-          "model_prob": 0.5552,
-          "market_prob": 0.623,
-          "xg": [
-            1.73,
-            0.92
-          ],
-          "basis": "modello+mercato",
-          "eligible": false
-        }
-      ]
+      "matches": 6,
+      "tier": null
     }
   ],
   "candidates": [
-    {
-      "match_id": "I2|2026-12-27|Sudtirol|Carrarese",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Sudtirol",
-      "away": "Carrarese",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.62,
-      "prob": 0.6176,
-      "model_prob": 0.6638,
-      "market_prob": 0.5714,
-      "xg": [
-        1.1,
-        0.94
-      ],
-      "basis": "modello+mercato",
-      "eligible": true
-    },
-    {
-      "match_id": "I2|2026-12-27|Catanzaro|Empoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.68,
-      "prob": 0.6017,
-      "model_prob": 0.6514,
-      "market_prob": 0.552,
-      "xg": [
-        2.19,
-        1.17
-      ],
-      "basis": "modello+mercato",
-      "eligible": true
-    },
-    {
-      "match_id": "E0|2026-12-27|Coventry|Chelsea",
-      "league": "E0",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Coventry",
-      "away": "Chelsea",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.5,
-      "prob": 0.6591,
-      "model_prob": 0.6951,
-      "market_prob": 0.6231,
-      "xg": [
-        1.43,
-        2.15
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
     {
       "match_id": "E0|2026-12-27|Crystal Palace|Arsenal",
       "league": "E0",
@@ -125,68 +26,11 @@
       "market": "1X2",
       "odds": 1.41,
       "prob": 0.6483,
-      "model_prob": 0.6331,
+      "model_prob": 0.6329,
       "market_prob": 0.6636,
       "xg": [
         0.93,
         2.08
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-      "league": "B1",
-      "kickoff": "2026-12-27T12:30:00Z",
-      "home": "Anderlecht",
-      "away": "St Truiden",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.51,
-      "prob": 0.6106,
-      "model_prob": 0.6044,
-      "market_prob": 0.6168,
-      "xg": [
-        1.78,
-        1.34
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Genk|Lommel SK",
-      "league": "B1",
-      "kickoff": "2026-12-27T15:00:00Z",
-      "home": "Genk",
-      "away": "Lommel SK",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.37,
-      "prob": 0.6053,
-      "model_prob": 0.5337,
-      "market_prob": 0.6769,
-      "xg": [
-        1.74,
-        1.07
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Genk|Lommel SK",
-      "league": "B1",
-      "kickoff": "2026-12-27T15:00:00Z",
-      "home": "Genk",
-      "away": "Lommel SK",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.35,
-      "prob": 0.6024,
-      "model_prob": 0.5208,
-      "market_prob": 0.6839,
-      "xg": [
-        1.74,
-        1.07
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -200,31 +44,12 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.55,
-      "prob": 0.5905,
-      "model_prob": 0.5794,
+      "prob": 0.5904,
+      "model_prob": 0.5793,
       "market_prob": 0.6015,
       "xg": [
         0.93,
         2.08
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Mantova|Padova",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Mantova",
-      "away": "Padova",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.47,
-      "prob": 0.5891,
-      "model_prob": 0.5552,
-      "market_prob": 0.623,
-      "xg": [
-        1.73,
-        0.92
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -238,7 +63,7 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 1.71,
-      "prob": 0.5844,
+      "prob": 0.5843,
       "model_prob": 0.6259,
       "market_prob": 0.5428,
       "xg": [
@@ -268,44 +93,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Catanzaro|Empoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.77,
-      "prob": 0.5583,
-      "model_prob": 0.5982,
-      "market_prob": 0.5183,
-      "xg": [
-        2.19,
-        1.17
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-27|Coventry|Chelsea",
-      "league": "E0",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Coventry",
-      "away": "Chelsea",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 1.63,
-      "prob": 0.5549,
-      "model_prob": 0.5333,
-      "market_prob": 0.5765,
-      "xg": [
-        1.43,
-        2.15
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Sampdoria|Verona",
       "league": "I2",
       "kickoff": "2026-12-27T18:30:00Z",
@@ -314,88 +101,12 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 1.71,
-      "prob": 0.5497,
-      "model_prob": 0.5578,
+      "prob": 0.5496,
+      "model_prob": 0.5577,
       "market_prob": 0.5416,
       "xg": [
         1.23,
         1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Virtus Entella|Benevento",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.68,
-      "prob": 0.5453,
-      "model_prob": 0.5385,
-      "market_prob": 0.552,
-      "xg": [
-        1.01,
-        1.51
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.64,
-      "prob": 0.5429,
-      "model_prob": 0.522,
-      "market_prob": 0.5638,
-      "xg": [
-        1.49,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Cremonese|Ascoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.67,
-      "prob": 0.5405,
-      "model_prob": 0.5262,
-      "market_prob": 0.5547,
-      "xg": [
-        1.59,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Mantova|Padova",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Mantova",
-      "away": "Padova",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.61,
-      "prob": 0.535,
-      "model_prob": 0.4937,
-      "market_prob": 0.5763,
-      "xg": [
-        1.73,
-        0.92
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -409,8 +120,8 @@
       "pick": "1",
       "market": "1X2",
       "odds": 1.68,
-      "prob": 0.5264,
-      "model_prob": 0.503,
+      "prob": 0.5263,
+      "model_prob": 0.5029,
       "market_prob": 0.5498,
       "xg": [
         1.61,
@@ -458,44 +169,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Modena|Palermo",
-      "league": "I2",
-      "kickoff": "2026-12-27T11:30:00Z",
-      "home": "Modena",
-      "away": "Palermo",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 1.93,
-      "prob": 0.5011,
-      "model_prob": 0.5211,
-      "market_prob": 0.4812,
-      "xg": [
-        1.43,
-        1.16
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Modena|Palermo",
-      "league": "I2",
-      "kickoff": "2026-12-27T11:30:00Z",
-      "home": "Modena",
-      "away": "Palermo",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 1.79,
-      "prob": 0.4989,
-      "model_prob": 0.4789,
-      "market_prob": 0.5188,
-      "xg": [
-        1.43,
-        1.16
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Gent|Antwerp",
       "league": "B1",
       "kickoff": "2026-12-27T17:30:00Z",
@@ -510,25 +183,6 @@
       "xg": [
         1.61,
         1.02
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-      "league": "B1",
-      "kickoff": "2026-12-27T12:30:00Z",
-      "home": "Anderlecht",
-      "away": "St Truiden",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 1.82,
-      "prob": 0.4889,
-      "model_prob": 0.4705,
-      "market_prob": 0.5073,
-      "xg": [
-        1.78,
-        1.34
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -553,120 +207,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Mantova|Padova",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Mantova",
-      "away": "Padova",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.19,
-      "prob": 0.465,
-      "model_prob": 0.5063,
-      "market_prob": 0.4237,
-      "xg": [
-        1.73,
-        0.92
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Cremonese|Ascoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.08,
-      "prob": 0.4595,
-      "model_prob": 0.4738,
-      "market_prob": 0.4453,
-      "xg": [
-        1.59,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Virtus Entella|Benevento",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.1,
-      "prob": 0.4587,
-      "model_prob": 0.4806,
-      "market_prob": 0.4368,
-      "xg": [
-        1.01,
-        1.51
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.12,
-      "prob": 0.4571,
-      "model_prob": 0.478,
-      "market_prob": 0.4362,
-      "xg": [
-        1.49,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Cremonese|Ascoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.01,
-      "prob": 0.457,
-      "model_prob": 0.4575,
-      "market_prob": 0.4565,
-      "xg": [
-        1.59,
-        1.19
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Virtus Entella|Benevento",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.07,
-      "prob": 0.4547,
-      "model_prob": 0.4615,
-      "market_prob": 0.448,
-      "xg": [
-        1.01,
-        1.51
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Sampdoria|Verona",
       "league": "I2",
       "kickoff": "2026-12-27T18:30:00Z",
@@ -675,31 +215,12 @@
       "pick": "O25",
       "market": "OU25",
       "odds": 2.02,
-      "prob": 0.4503,
-      "model_prob": 0.4422,
+      "prob": 0.4504,
+      "model_prob": 0.4423,
       "market_prob": 0.4584,
       "xg": [
         1.23,
         1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.16,
-      "prob": 0.4371,
-      "model_prob": 0.4504,
-      "market_prob": 0.4238,
-      "xg": [
-        1.49,
-        1.1
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -714,7 +235,7 @@
       "market": "1X2",
       "odds": 2.0,
       "prob": 0.4315,
-      "model_prob": 0.3947,
+      "model_prob": 0.3948,
       "market_prob": 0.4683,
       "xg": [
         1.53,
@@ -743,25 +264,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Modena|Palermo",
-      "league": "I2",
-      "kickoff": "2026-12-27T11:30:00Z",
-      "home": "Modena",
-      "away": "Palermo",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.17,
-      "prob": 0.4236,
-      "model_prob": 0.4243,
-      "market_prob": 0.4229,
-      "xg": [
-        1.43,
-        1.16
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Mechelen|Waregem",
       "league": "B1",
       "kickoff": "2026-12-27T18:15:00Z",
@@ -770,7 +272,7 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.03,
-      "prob": 0.4156,
+      "prob": 0.4157,
       "model_prob": 0.3741,
       "market_prob": 0.4572,
       "xg": [
@@ -789,8 +291,8 @@
       "pick": "U25",
       "market": "OU25",
       "odds": 2.34,
-      "prob": 0.4095,
-      "model_prob": 0.4206,
+      "prob": 0.4096,
+      "model_prob": 0.4207,
       "market_prob": 0.3985,
       "xg": [
         0.93,
@@ -819,63 +321,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Catanzaro|Empoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.07,
-      "prob": 0.3983,
-      "model_prob": 0.3486,
-      "market_prob": 0.448,
-      "xg": [
-        2.19,
-        1.17
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Genk|Lommel SK",
-      "league": "B1",
-      "kickoff": "2026-12-27T15:00:00Z",
-      "home": "Genk",
-      "away": "Lommel SK",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.87,
-      "prob": 0.3947,
-      "model_prob": 0.4663,
-      "market_prob": 0.3231,
-      "xg": [
-        1.74,
-        1.07
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-      "league": "B1",
-      "kickoff": "2026-12-27T12:30:00Z",
-      "home": "Anderlecht",
-      "away": "St Truiden",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.43,
-      "prob": 0.3894,
-      "model_prob": 0.3956,
-      "market_prob": 0.3832,
-      "xg": [
-        1.78,
-        1.34
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Cesena|Pisa",
       "league": "I2",
       "kickoff": "2026-12-27T16:15:00Z",
@@ -885,30 +330,11 @@
       "market": "1X2",
       "odds": 2.1,
       "prob": 0.3844,
-      "model_prob": 0.3333,
+      "model_prob": 0.3332,
       "market_prob": 0.4356,
       "xg": [
         1.39,
         1.27
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Sudtirol|Carrarese",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Sudtirol",
-      "away": "Carrarese",
-      "pick": "O25",
-      "market": "OU25",
-      "odds": 2.16,
-      "prob": 0.3824,
-      "model_prob": 0.3362,
-      "market_prob": 0.4286,
-      "xg": [
-        1.1,
-        0.94
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -933,25 +359,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Sudtirol|Carrarese",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Sudtirol",
-      "away": "Carrarese",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 2.73,
-      "prob": 0.3577,
-      "model_prob": 0.3799,
-      "market_prob": 0.3354,
-      "xg": [
-        1.1,
-        0.94
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "I2|2026-12-27|Sampdoria|Verona",
       "league": "I2",
       "kickoff": "2026-12-27T18:30:00Z",
@@ -966,25 +373,6 @@
       "xg": [
         1.23,
         1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-27|Coventry|Chelsea",
-      "league": "E0",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Coventry",
-      "away": "Chelsea",
-      "pick": "U25",
-      "market": "OU25",
-      "odds": 2.48,
-      "prob": 0.3409,
-      "model_prob": 0.3049,
-      "market_prob": 0.3769,
-      "xg": [
-        1.43,
-        2.15
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1028,44 +416,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Sudtirol|Carrarese",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Sudtirol",
-      "away": "Carrarese",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 2.87,
-      "prob": 0.3217,
-      "model_prob": 0.3243,
-      "market_prob": 0.3191,
-      "xg": [
-        1.1,
-        0.94
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Sudtirol|Carrarese",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Sudtirol",
-      "away": "Carrarese",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 2.65,
-      "prob": 0.3207,
-      "model_prob": 0.2958,
-      "market_prob": 0.3455,
-      "xg": [
-        1.1,
-        0.94
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "E0|2026-12-27|Man United|Nott'm Forest",
       "league": "E0",
       "kickoff": "2026-12-27T16:30:00Z",
@@ -1094,106 +444,11 @@
       "market": "1X2",
       "odds": 3.06,
       "prob": 0.2966,
-      "model_prob": 0.2943,
+      "model_prob": 0.2942,
       "market_prob": 0.299,
       "xg": [
         1.23,
         1.21
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Modena|Palermo",
-      "league": "I2",
-      "kickoff": "2026-12-27T11:30:00Z",
-      "home": "Modena",
-      "away": "Palermo",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.19,
-      "prob": 0.291,
-      "model_prob": 0.2943,
-      "market_prob": 0.2877,
-      "xg": [
-        1.43,
-        1.16
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.1,
-      "prob": 0.287,
-      "model_prob": 0.2787,
-      "market_prob": 0.2953,
-      "xg": [
-        1.49,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Modena|Palermo",
-      "league": "I2",
-      "kickoff": "2026-12-27T11:30:00Z",
-      "home": "Modena",
-      "away": "Palermo",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.17,
-      "prob": 0.2854,
-      "model_prob": 0.2814,
-      "market_prob": 0.2895,
-      "xg": [
-        1.43,
-        1.16
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Virtus Entella|Benevento",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.16,
-      "prob": 0.2841,
-      "model_prob": 0.2779,
-      "market_prob": 0.2903,
-      "xg": [
-        1.01,
-        1.51
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Cremonese|Ascoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.28,
-      "prob": 0.2778,
-      "model_prob": 0.2757,
-      "market_prob": 0.2798,
-      "xg": [
-        1.59,
-        1.19
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1213,63 +468,6 @@
       "xg": [
         1.39,
         1.27
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Arezzo|Vicenza",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.26,
-      "prob": 0.2759,
-      "model_prob": 0.271,
-      "market_prob": 0.2808,
-      "xg": [
-        1.49,
-        1.1
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-      "league": "B1",
-      "kickoff": "2026-12-27T12:30:00Z",
-      "home": "Anderlecht",
-      "away": "St Truiden",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 3.65,
-      "prob": 0.2671,
-      "model_prob": 0.2813,
-      "market_prob": 0.2529,
-      "xg": [
-        1.78,
-        1.34
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Cremonese|Ascoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.48,
-      "prob": 0.2652,
-      "model_prob": 0.2667,
-      "market_prob": 0.2637,
-      "xg": [
-        1.59,
-        1.19
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1313,25 +511,6 @@
       "eligible": false
     },
     {
-      "match_id": "I2|2026-12-27|Virtus Entella|Benevento",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 3.36,
-      "prob": 0.2573,
-      "model_prob": 0.2416,
-      "market_prob": 0.273,
-      "xg": [
-        1.01,
-        1.51
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Gent|Antwerp",
       "league": "B1",
       "kickoff": "2026-12-27T17:30:00Z",
@@ -1351,120 +530,6 @@
       "eligible": false
     },
     {
-      "match_id": "B1|2026-12-27|Anderlecht|St Truiden",
-      "league": "B1",
-      "kickoff": "2026-12-27T12:30:00Z",
-      "home": "Anderlecht",
-      "away": "St Truiden",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.85,
-      "prob": 0.244,
-      "model_prob": 0.2482,
-      "market_prob": 0.2398,
-      "xg": [
-        1.78,
-        1.34
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Mantova|Padova",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Mantova",
-      "away": "Padova",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 4.25,
-      "prob": 0.2352,
-      "model_prob": 0.2548,
-      "market_prob": 0.2155,
-      "xg": [
-        1.73,
-        0.92
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Catanzaro|Empoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 3.62,
-      "prob": 0.2339,
-      "model_prob": 0.2143,
-      "market_prob": 0.2534,
-      "xg": [
-        2.19,
-        1.17
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-27|Coventry|Chelsea",
-      "league": "E0",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Coventry",
-      "away": "Chelsea",
-      "pick": "1",
-      "market": "1X2",
-      "odds": 4.62,
-      "prob": 0.2249,
-      "model_prob": 0.2464,
-      "market_prob": 0.2034,
-      "xg": [
-        1.43,
-        2.15
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "E0|2026-12-27|Coventry|Chelsea",
-      "league": "E0",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Coventry",
-      "away": "Chelsea",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 4.27,
-      "prob": 0.2202,
-      "model_prob": 0.2203,
-      "market_prob": 0.2201,
-      "xg": [
-        1.43,
-        2.15
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Genk|Lommel SK",
-      "league": "B1",
-      "kickoff": "2026-12-27T15:00:00Z",
-      "home": "Genk",
-      "away": "Lommel SK",
-      "pick": "X",
-      "market": "1X2",
-      "odds": 5.11,
-      "prob": 0.2176,
-      "model_prob": 0.2546,
-      "market_prob": 0.1807,
-      "xg": [
-        1.74,
-        1.07
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
       "match_id": "B1|2026-12-27|Gent|Antwerp",
       "league": "B1",
       "kickoff": "2026-12-27T17:30:00Z",
@@ -1474,30 +539,11 @@
       "market": "1X2",
       "odds": 4.5,
       "prob": 0.2174,
-      "model_prob": 0.2295,
+      "model_prob": 0.2296,
       "market_prob": 0.2052,
       "xg": [
         1.61,
         1.02
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Catanzaro|Empoli",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 4.02,
-      "prob": 0.2079,
-      "model_prob": 0.1875,
-      "market_prob": 0.2282,
-      "xg": [
-        2.19,
-        1.17
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1512,49 +558,11 @@
       "market": "1X2",
       "odds": 4.76,
       "prob": 0.2066,
-      "model_prob": 0.2166,
+      "model_prob": 0.2167,
       "market_prob": 0.1966,
       "xg": [
         0.93,
         2.08
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "B1|2026-12-27|Genk|Lommel SK",
-      "league": "B1",
-      "kickoff": "2026-12-27T15:00:00Z",
-      "home": "Genk",
-      "away": "Lommel SK",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 6.82,
-      "prob": 0.18,
-      "model_prob": 0.2246,
-      "market_prob": 0.1354,
-      "xg": [
-        1.74,
-        1.07
-      ],
-      "basis": "modello+mercato",
-      "eligible": false
-    },
-    {
-      "match_id": "I2|2026-12-27|Mantova|Padova",
-      "league": "I2",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "home": "Mantova",
-      "away": "Padova",
-      "pick": "2",
-      "market": "1X2",
-      "odds": 5.67,
-      "prob": 0.1758,
-      "model_prob": 0.19,
-      "market_prob": 0.1615,
-      "xg": [
-        1.73,
-        0.92
       ],
       "basis": "modello+mercato",
       "eligible": false
@@ -1569,7 +577,7 @@
       "market": "1X2",
       "odds": 6.69,
       "prob": 0.1451,
-      "model_prob": 0.1503,
+      "model_prob": 0.1504,
       "market_prob": 0.1399,
       "xg": [
         0.93,
@@ -1579,8 +587,8 @@
       "eligible": false
     }
   ],
-  "n_candidates": 80,
-  "n_eligible": 2,
+  "n_candidates": 30,
+  "n_eligible": 0,
   "stats": {
     "slips_settled": 31,
     "slips_won": 16,
