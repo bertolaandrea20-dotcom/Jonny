@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { ACTIVE_STATUSES, bookableDates, freeSlots } from '../bookings/booking-rules';
 import { SearchProfessionalsDto } from './dto/search.dto';
 
 export interface RankedProfessional {
@@ -19,6 +20,8 @@ export interface RankedProfessional {
   distance: number;
   averageRating: number | null;
   reviewCount: number;
+  /** Primo giorno con almeno un'ora libera (ora di Roma). */
+  nextFree: string;
   score: number;
 }
 
@@ -26,7 +29,7 @@ export interface RankedProfessional {
 export class MatchingService {
   constructor(private prisma: PrismaService) {}
 
-  async searchProfessionals(userId: string, dto: SearchProfessionalsDto): Promise<RankedProfessional[]> {
+  async searchProfessionals(dto: SearchProfessionalsDto): Promise<RankedProfessional[]> {
     const maxDistance = dto.maxDistance || 20;
 
     // Step 1: Find professionals offering this service
@@ -34,7 +37,7 @@ export class MatchingService {
       where: {
         ...(dto.serviceId ? { serviceId: dto.serviceId } : {}),
         ...(dto.category ? { service: { category: dto.category } } : {}),
-        professional: { user: { isActive: true, id: { not: userId } }, availability: { some: {} } },
+        professional: { user: { isActive: true }, availability: { some: {} } },
       },
       include: {
         service: true,
@@ -53,6 +56,10 @@ export class MatchingService {
             },
             availability: true,
             reviewsReceived: { select: { rating: true } },
+            bookings: {
+              where: { status: { in: ACTIVE_STATUSES }, scheduledAt: { gte: new Date(Date.now() - 86_400_000) } },
+              select: { scheduledAt: true, duration: true },
+            },
           },
         },
       },
@@ -60,6 +67,7 @@ export class MatchingService {
 
     // Step 2: Filter by distance and availability
     const results: RankedProfessional[] = [];
+    const dates = bookableDates();
 
     for (const ps of proServices) {
       const pro = ps.professional;
@@ -92,6 +100,10 @@ export class MatchingService {
         if (!available) continue;
       }
 
+      // Chi non ha posto nei prossimi giorni non è prenotabile
+      const nextFree = dates.find((d) => freeSlots(pro.availability, pro.bookings, d, 60).length > 0);
+      if (!nextFree) continue;
+
       // Calculate average rating
       const ratings = pro.reviewsReceived.map((r) => r.rating);
       const avgRating = ratings.length > 0
@@ -118,6 +130,7 @@ export class MatchingService {
         distance: Math.round(distance * 10) / 10,
         averageRating: avgRating ? Math.round(avgRating * 10) / 10 : null,
         reviewCount: ratings.length,
+        nextFree,
         score,
       });
     }

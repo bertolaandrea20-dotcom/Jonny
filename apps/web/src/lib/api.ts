@@ -112,8 +112,8 @@ class ApiClient {
     return this.request<any>(`/professionals/${id}/public`);
   }
 
-  async getSlots(id: string, date: string, duration: number) {
-    return this.request<string[]>(`/professionals/${id}/slots?date=${date}&duration=${duration}`);
+  async getCalendar(id: string, duration: number) {
+    return this.request<{ date: string; slots: string[] }[]>(`/professionals/${id}/calendar?duration=${duration}`);
   }
 
   async getMyProfessionalProfile() {

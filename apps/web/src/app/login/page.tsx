@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ErrorBox } from '@/components/ui';
 import { useAuth } from '@/lib/auth-context';
+import { safeNext } from '@/lib/zones';
 
-export default function LoginPage() {
+function Login() {
   const router = useRouter();
+  const next = useSearchParams().get('next');
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,7 +22,7 @@ export default function LoginPage() {
     setError('');
     try {
       await login(email, password);
-      router.replace('/');
+      router.replace(safeNext(next) ?? '/');
     } catch (err: any) {
       setError(err.message);
       setBusy(false);
@@ -28,23 +30,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <div className="gradient-hero pt-16 pb-20 rounded-b-[3rem] text-center text-white">
-        <h1 className="text-4xl font-extrabold tracking-tight">Service to U</h1>
-        <p className="text-white/90 mt-1 font-medium">Ci pensa U.</p>
-      </div>
-      <form onSubmit={submit} className="card-elevated max-w-sm mx-5 sm:mx-auto -mt-10 p-6 space-y-4 relative">
-        <h2 className="text-xl font-bold">Entra</h2>
-        <label className="block text-sm font-medium text-gray-700">Email
-          <input className="input-field mt-1.5" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label className="block text-sm font-medium text-gray-700">Password
-          <input className="input-field mt-1.5" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
+    <div className="page pt-8">
+      <Link href="/" className="font-extrabold text-xl tracking-tight">Service to U</Link>
+      <h1 className="text-5xl font-extrabold leading-none mt-10">Bentornato</h1>
+      <form onSubmit={submit} className="panel space-y-5 mt-6">
+        <label className="block font-bold">Email<input className="input-field mt-2 font-normal" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label className="block font-bold">Password<input className="input-field mt-2 font-normal" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         <ErrorBox>{error}</ErrorBox>
         <button className="btn-primary w-full" disabled={busy}>{busy ? 'Un attimo…' : 'Entra'}</button>
       </form>
-      <p className="text-center text-sm text-gray-600 mt-6">Non hai un account? <Link href="/register" className="text-primary-600 font-semibold">Registrati</Link></p>
+      <p className="text-center mt-6">Prima volta qui? <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="link">Crea un account</Link></p>
     </div>
   );
+}
+
+export default function LoginPage() {
+  return <Suspense><Login /></Suspense>;
 }

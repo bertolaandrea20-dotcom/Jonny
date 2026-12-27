@@ -1,76 +1,77 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Search, Star, TrendingUp, Euro, Users, Clock,
-  CheckCircle2, ChevronDown, ChevronUp, ArrowRight, Sparkles,
-  Calendar,
-} from 'lucide-react';
+import { clsx } from 'clsx';
+import { Pause, Play, X } from 'lucide-react';
+import { Reveal } from '@/components/reveal';
+import { TryIt } from './try-it';
 
 // Indirizzo della Web App di Google Apps Script che scrive nel foglio "Iscritti".
 // Istruzioni e codice: apps/web/WAITLIST.md
 // Finché è vuoto il modulo mostra un errore: nessuno deve credere di essersi iscritto se non è vero.
 const GOOGLE_SCRIPT_URL = '';
+const A = '/Jonny';
 
-const SERVICES = ['Pulizie', 'Ripetizioni', 'Pet sitting', 'Babysitting', 'Cura della persona', 'Altro'];
+const SERVICES = ['Pulizie', 'Ripetizioni', 'Pet sitting', 'Babysitter', 'Cura della persona', 'Altro'];
 
-const FEATURES_CLIENT = [
-  { icon: Search, title: 'Scegli', desc: 'Scorri i profili con uno swipe o guarda la lista' },
-  { icon: Calendar, title: 'Prenota', desc: 'Giorno e ora li decidi tu, a casa tua' },
-  { icon: Euro, title: 'Prezzi chiari', desc: 'Vedi quanto costa prima di prenotare' },
-  { icon: Star, title: 'Recensioni', desc: 'Scegli in base a chi ha già provato' },
+const STORIES = [
+  { id: 'capo', title: 'Call alle 9, cane in salotto' },
+  { id: 'esame', title: 'L’esame è venerdì' },
+  { id: 'cena', title: 'Cena per due, più due bambini' },
+  { id: 'condominio', title: 'Chiedere al gruppo condominio' },
 ];
 
-const FEATURES_PRO = [
-  { icon: Users, title: 'Clienti', desc: 'Ricevi richieste dalla tua zona' },
-  { icon: Clock, title: 'I tuoi orari', desc: 'Lavori solo quando sei disponibile' },
-  { icon: Euro, title: 'I tuoi prezzi', desc: 'Le tariffe le decidi tu' },
-  { icon: TrendingUp, title: 'Il tuo profilo', desc: 'Foto, lavori fatti e recensioni in un posto solo' },
-];
-
-const STEPS = [
-  { num: '01', title: 'Registrati', desc: 'Nome, email e servizio che ti interessa. Trenta secondi.', icon: '✍️' },
-  { num: '02', title: 'Ti avvisiamo', desc: 'Appena siamo live a Milano ricevi una email.', icon: '📬' },
-  { num: '03', title: 'Entri per primo', desc: 'Chi è in lista prova Service to U prima degli altri.', icon: '🚪' },
+const CATALOG = [
+  { name: 'Pulizie', img: 'pulizie', items: ['Pulizia casa', 'Pulizia a fondo', 'Stiro'] },
+  { name: 'Ripetizioni', img: 'ripetizioni', items: ['Matematica', 'Inglese', 'Scienze'] },
+  { name: 'Pet sitting', img: 'pet', items: ['Passeggiata col cane', 'Pet sitting a casa'] },
+  { name: 'Babysitter', img: 'babysitter', items: ['Babysitter', 'Doposcuola'] },
 ];
 
 const FAQS = [
-  { q: 'Service to U è già attivo?', a: 'Non ancora. Lo stiamo costruendo e vogliamo capire quali servizi servono di più.' },
-  { q: 'Registrarsi costa qualcosa?', a: 'No. La registrazione è gratuita e non ti impegna a nulla. Prezzi e commissioni saranno comunicati prima del lancio.' },
-  { q: 'In quale città partite?', a: 'Vogliamo partire da Milano. Se vivi altrove registrati lo stesso: ci aiuti a scegliere la prossima città.' },
-  { q: 'Cosa fate con i miei dati?', a: 'Li usiamo per avvisarti del lancio e capire quali servizi interessano. Puoi chiedere la cancellazione quando vuoi.' },
+  ['È già attivo?', 'Non ancora. Lo stiamo costruendo e partiamo da Milano. Se ti registri ti scriviamo il giorno in cui apriamo.'],
+  ['Quanto costa?', 'Registrarsi è gratis. Il prezzo di ogni lavoro lo decide il professionista e lo vedi prima di prenotare. La commissione sarà comunicata prima del lancio.'],
+  ['E se il lavoro va male?', 'Non sblocchi i soldi e segnali il problema. Restano fermi finché non si risolve.'],
+  ['Vivo fuori Milano', 'Registrati lo stesso e scrivi la tua città: ci aiuti a scegliere la prossima.'],
+  ['Cosa fate con i miei dati?', 'Ti avvisiamo del lancio e contiamo quali servizi servono di più. Li cancelliamo quando vuoi.'],
 ];
 
-const CATEGORIES = [
-  { icon: '🧹', name: 'Pulizie' },
-  { icon: '📚', name: 'Ripetizioni' },
-  { icon: '💆', name: 'Benessere' },
-  { icon: '👶', name: 'Babysitting' },
-  { icon: '🐾', name: 'Pet Sitting' },
-  { icon: '💇', name: 'Parrucchiere' },
-];
+/** Video muto in ciclo, con il bottone per fermarlo. */
+function Loop({ id, label, className }: { id: string; label: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.play().catch(() => {}); }, []);
+  return (
+    <div className={clsx('relative overflow-hidden bg-ink', className)}>
+      <video ref={ref} src={`${A}/video/${id}.mp4`} poster={`${A}/img/v-${id}.jpg`} muted loop playsInline preload="metadata" aria-label={label} onPlay={() => setOn(true)} onPause={() => setOn(false)} className="w-full h-full object-cover object-top" />
+      <button onClick={() => (on ? ref.current?.pause() : ref.current?.play())} aria-label={on ? 'Ferma il video' : 'Avvia il video'} className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-white text-ink grid place-items-center active:scale-90 transition-transform">{on ? <Pause size={18} className="fill-ink" /> : <Play size={18} className="fill-ink ml-0.5" />}</button>
+    </div>
+  );
+}
 
-export default function LandingPage() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [role, setRole] = useState('CLIENT');
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [service, setService] = useState('');
-  const [zone, setZone] = useState('');
+function Player({ id, onClose }: { id: string; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { ref.current?.showModal(); }, []);
+  return (
+    <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label="Video" className="m-auto bg-transparent backdrop:bg-ink/90 max-w-none max-h-none">
+      <video src={`${A}/video/${id}.mp4`} poster={`${A}/img/v-${id}.jpg`} controls autoPlay playsInline className="h-[min(86dvh,160vw)] aspect-[9/16] rounded-3xl" />
+      <button onClick={onClose} aria-label="Chiudi il video" className="absolute top-3 right-3 w-12 h-12 rounded-full bg-white text-ink grid place-items-center"><X /></button>
+    </dialog>
+  );
+}
+
+function Waitlist({ role, setRole }: { role: string; setRole: (r: string) => void }) {
+  const [f, setF] = useState({ name: '', email: '', service: '', zone: '' });
   const [consent, setConsent] = useState(false);
+  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
   const [error, setError] = useState('');
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !name || !service || !consent) return;
-
-    setSubmitting(true);
+    setState('sending');
     setError('');
-
     try {
       if (!GOOGLE_SCRIPT_URL) throw new Error('waitlist not configured');
       const params = new URLSearchParams(window.location.search);
@@ -78,369 +79,132 @@ export default function LandingPage() {
       const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          name, email, role, service, zone,
-          source: params.get('utm_source') || 'diretto',
-          video: params.get('utm_content') || '',
-        }),
+        body: JSON.stringify({ ...f, role, source: params.get('utm_source') || 'diretto', video: params.get('utm_content') || '' }),
       });
-      const data = await res.json();
-      if (data.result !== 'ok') throw new Error('not saved');
-      setSubmitted(true);
+      if ((await res.json()).result !== 'ok') throw new Error('not saved');
+      setState('done');
     } catch {
-      setError('Registrazione non riuscita. Riprova tra poco.');
-    } finally {
-      setSubmitting(false);
+      setError('Non siamo riusciti a salvarti in lista. Riprova tra qualche minuto.');
+      setState('idle');
     }
   };
 
-  const scrollToForm = () => {
-    document.getElementById('waitlist-form')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  if (state === 'done') return (
+    <div className="bg-white text-ink rounded-3xl p-8 enter" role="status">
+      <h3 className="text-4xl font-extrabold">Ci sei, {f.name.split(' ')[0]}</h3>
+      <p className="text-lg mt-3">Ti scriviamo a {f.email} il giorno in cui apriamo. Nient’altro.</p>
+    </div>
+  );
+  return (
+    <form onSubmit={submit} className="bg-white text-ink rounded-3xl p-6 space-y-5">
+      <div className="grid grid-cols-2 gap-1 bg-ground rounded-2xl p-1" role="group" aria-label="Chi sei">
+        {[['CLIENT', 'Cerco aiuto'], ['PROFESSIONAL', 'Offro un servizio']].map(([k, l]) => <button type="button" key={k} aria-pressed={role === k} onClick={() => setRole(k)} className="chip !px-1">{l}</button>)}
+      </div>
+      <label className="block font-bold">Nome<input className="input-field mt-2 font-normal" autoComplete="given-name" required value={f.name} onChange={set('name')} /></label>
+      <label className="block font-bold">Email<input className="input-field mt-2 font-normal" type="email" autoComplete="email" required value={f.email} onChange={set('email')} /></label>
+      <label className="block font-bold">{role === 'CLIENT' ? 'Cosa ti serve di più?' : 'Cosa offri?'}
+        <select className="input-field mt-2 font-normal" required value={f.service} onChange={set('service')}><option value="" disabled>Scegli un servizio</option>{SERVICES.map((x) => <option key={x}>{x}</option>)}</select>
+      </label>
+      <label className="block font-bold">Quartiere o città <span className="font-normal text-soft">Facoltativo</span><input className="input-field mt-2 font-normal" value={f.zone} onChange={set('zone')} /></label>
+      <label className="flex gap-3 items-start"><input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="w-6 h-6 accent-ink flex-shrink-0" /><span>Avvisatemi del lancio via email. Ho letto l’<Link href="/privacy" className="link">informativa privacy</Link>.</span></label>
+      {error && <p role="alert" className="bg-primary-100 text-primary-900 font-semibold px-4 py-3 rounded-2xl">{error}</p>}
+      <button className="btn-primary w-full" disabled={state === 'sending'}>{state === 'sending' ? 'Un attimo…' : 'Avvisami al lancio'}</button>
+    </form>
+  );
+}
+
+const wrap = 'max-w-[1320px] mx-auto px-5 lg:px-8';
+const big = 'text-[clamp(2.75rem,8.4vw,7.75rem)] font-extrabold leading-[0.92] tracking-[-0.05em]';
+
+export default function LandingPage() {
+  const [role, setRole] = useState('CLIENT');
+  const [story, setStory] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* ─── HERO ─── */}
-      <section className="relative overflow-hidden">
-        <div className="bg-gradient-to-br from-primary-500 via-primary-400 to-orange-400 px-5 pt-14 pb-20 rounded-b-[3rem]">
-          {/* Floating decorative elements */}
-          <div className="absolute top-8 right-8 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-          <div className="absolute bottom-12 left-4 w-24 h-24 bg-white/10 rounded-full blur-xl" />
-
-          <div className="max-w-lg mx-auto relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center"
-            >
-              <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full mb-6">
-                <Sparkles size={14} className="text-white" />
-                <span className="text-white/90 text-xs font-semibold">Presto a Milano</span>
-              </div>
-
-              <h1 className="text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Service to U
-              </h1>
-              <p className="text-lg text-white/90 mt-3 font-medium leading-relaxed">
-                Hai un problema in casa?<br />Fai swipe, arriva chi lo risolve.
-              </p>
-              <p className="text-sm text-white/70 mt-2 max-w-xs mx-auto">
-                Pulizie, ripetizioni, pet sitting, babysitting. Registrati e ti avvisiamo appena siamo live.
-              </p>
-
-              <div className="flex gap-3 justify-center mt-8">
-                <button
-                  onClick={scrollToForm}
-                  className="bg-white text-primary-600 font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-primary-800/20 active:scale-[0.97] transition-transform text-sm flex items-center gap-2"
-                >
-                  Avvisami al lancio
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            </motion.div>
+    <div className="bg-white text-ink overflow-x-clip">
+      <header className="bg-primary-500 relative">
+        <nav className={clsx(wrap, 'flex items-center justify-between h-20')} aria-label="Principale">
+          <span className="text-xl font-extrabold tracking-tight">Service to U</span>
+          <span className="flex gap-7 font-bold"><a href="#prova" className="hidden md:inline hover:underline underline-offset-4 decoration-2">Prova</a><a href="#servizi" className="hidden md:inline hover:underline underline-offset-4 decoration-2">Servizi</a><a href="#professionisti" className="hover:underline underline-offset-4 decoration-2">Professionisti</a></span>
+        </nav>
+        <div className={clsx(wrap, 'relative lg:h-[max(560px,calc(100svh-5rem))] lg:flex lg:flex-col lg:justify-between lg:pb-10')}>
+          <h1 className="text-[23.5vw] lg:text-[min(16.5vw,37svh)] font-extrabold leading-[0.82] tracking-[-0.065em] pt-4 lg:pt-6 relative">Ci<br />pensa&nbsp;U.</h1>
+          <div className="mt-8 lg:mt-0 max-w-[560px] relative z-10">
+            <p className="text-xl lg:text-2xl leading-[1.2] font-bold tracking-[-0.02em]">Pulizie, ripetizioni, pet sitting e babysitter. Scegli con uno swipe. Presto a Milano.</p>
+            <a href="#lista" className="btn-primary text-lg mt-6 w-full sm:w-auto !px-9 !min-h-[60px]">Avvisami al lancio</a>
           </div>
+          <div className="mt-9 h-[420px] lg:h-auto lg:mt-0 lg:absolute lg:right-8 lg:bottom-0 lg:translate-y-16 lg:w-[min(24vw,360px)] z-10 lg:rotate-[5deg]"><Loop id="mamma" label="Un telefono riceve il messaggio: sorpresa, sono sul treno, tra 2 ore sono da te" className="w-full h-full lg:h-auto lg:aspect-[3/4.6] rounded-t-[36px] lg:rounded-[36px] shutter" /></div>
+        </div>
+      </header>
+
+      <TryIt />
+
+      <section className="bg-ink text-white py-20 lg:py-32">
+        <div className={wrap}>
+          <Reveal><h2 className={big}>Ti suona familiare?</h2></Reveal>
+          <Reveal delay={80}><p className="text-lg lg:text-2xl mt-5 max-w-[36ch]">Quattro messaggi inventati, mezzo minuto l’uno. Meglio con l’audio.</p></Reveal>
+          <ul className="grid grid-cols-2 lg:grid-cols-12 gap-3 lg:gap-5 mt-10 lg:mt-16 items-end">
+            {STORIES.map((s, i) => (
+              <li key={s.id} className={['lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2'][i]}>
+                <Reveal delay={i * 80}>
+                  <button onClick={() => setStory(s.id)} className="group block w-full text-left">
+                    <span className="block relative overflow-hidden rounded-3xl aspect-[3/4.4]"><img src={`${A}/img/v-${s.id}.jpg`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /><span className="absolute bottom-3 left-3 w-12 h-12 rounded-full bg-white text-ink grid place-items-center group-active:scale-90 transition-transform"><Play size={20} className="fill-ink ml-0.5" aria-hidden /></span></span>
+                    <span className="block font-extrabold tracking-tight text-lg lg:text-2xl leading-tight mt-3 min-h-[2.5em]">{s.title}</span>
+                  </button>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ─── CATEGORIES ─── */}
-      <section className="px-5 -mt-8 relative z-20">
-        <div className="max-w-lg mx-auto">
-          <div className="bg-white rounded-3xl shadow-lg shadow-gray-200/60 border border-gray-100/50 p-5">
-            <div className="grid grid-cols-3 gap-3">
-              {CATEGORIES.map((cat) => (
-                <div key={cat.name} className="text-center">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-50 to-orange-50 flex items-center justify-center mx-auto mb-1.5">
-                    <span className="text-xl">{cat.icon}</span>
-                  </div>
-                  <p className="text-xs font-medium text-gray-600">{cat.name}</p>
+      <section id="servizi" className="bg-ground py-20 lg:py-32">
+        <div className={wrap}>
+          <Reveal><h2 className={big}>Cosa puoi chiedere</h2></Reveal>
+          <div className="grid lg:grid-cols-12 gap-3 lg:gap-5 mt-10 lg:mt-16">
+            {CATALOG.map((c, i) => (
+              <Reveal key={c.name} delay={i % 2 * 80} className={['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'][i]}>
+                <div className="bg-white rounded-3xl overflow-hidden grid grid-cols-[42%_1fr] h-full min-h-[210px] lg:min-h-[340px]">
+                  <img src={`${A}/img/${c.img}.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  <div className="p-5 lg:p-8 flex flex-col justify-between gap-6"><h3 className="text-2xl lg:text-5xl font-extrabold leading-none">{c.name}</h3><ul className="text-[17px] lg:text-xl space-y-1">{c.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FEATURES: CLIENT ─── */}
-      <section className="px-5 mt-12">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-xs font-bold text-primary-500 uppercase tracking-widest mb-2">Per i clienti</p>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Trova chi ti serve, subito</h2>
-          </motion.div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {FEATURES_CLIENT.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm"
-              >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-100 to-orange-100 flex items-center justify-center mb-3">
-                  <f.icon size={18} className="text-primary-600" />
-                </div>
-                <h3 className="font-bold text-sm text-gray-900">{f.title}</h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">{f.desc}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
+          <Reveal><p className="text-lg lg:text-2xl font-bold mt-8 max-w-[44ch]">Il prezzo orario lo decide chi lavora. Tu lo vedi prima di prenotare.</p></Reveal>
         </div>
       </section>
 
-      {/* ─── FEATURES: PRO ─── */}
-      <section className="px-5 mt-12">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-xs font-bold text-accent-500 uppercase tracking-widest mb-2">Per i professionisti</p>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Fai crescere la tua attività</h2>
-          </motion.div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {FEATURES_PRO.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm"
-              >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center mb-3">
-                  <f.icon size={18} className="text-amber-600" />
-                </div>
-                <h3 className="font-bold text-sm text-gray-900">{f.title}</h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">{f.desc}</p>
-              </motion.div>
-            ))}
+      <section id="professionisti" className="bg-primary-500">
+        <div className={clsx(wrap, 'grid lg:grid-cols-12 gap-8 items-end pt-20 lg:pt-28')}>
+          <div className="lg:col-span-7 lg:pb-28">
+            <Reveal><h2 className={big}>Lavori tu? Decidi tu</h2></Reveal>
+            <Reveal delay={80}><ul className="text-xl lg:text-3xl font-bold tracking-tight mt-8 space-y-3"><li>I prezzi li fai tu.</li><li>Gli orari anche.</li><li>I soldi sono già bloccati prima che tu esca di casa.</li></ul></Reveal>
+            <Reveal delay={160}><a href="#lista" onClick={() => setRole('PROFESSIONAL')} className="btn-primary text-lg mt-9 w-full sm:w-auto !px-9 !min-h-[60px]">Iscrivimi come professionista</a></Reveal>
           </div>
+          <Loop id="professionisti" label="L’app dal lato del professionista: prezzi, orari e richieste" className="lg:col-span-4 lg:col-start-9 h-[440px] lg:h-[640px] rounded-t-[36px]" />
         </div>
       </section>
 
-      {/* ─── COME FUNZIONA ─── */}
-      <section className="px-5 mt-12">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">Come funziona</h2>
-          </motion.div>
+      <section>
+        <div className="bg-primary-200"><div className={clsx(wrap, 'pt-24 lg:pt-48 pb-8 lg:pb-12')}><h2 className={big}>Domande giuste</h2></div></div>
+        {FAQS.map(([q, a], i) => (
+          <div key={q} className={i % 2 ? 'bg-ground' : 'bg-white'}><div className={clsx(wrap, 'grid lg:grid-cols-12 gap-3 lg:gap-5 py-9 lg:py-14')}><h3 className="lg:col-span-5 text-2xl lg:text-3xl font-extrabold leading-tight">{q}</h3><p className="lg:col-span-6 lg:col-start-7 text-[17px] lg:text-xl leading-relaxed">{a}</p></div></div>
+        ))}
+      </section>
 
-          <div className="space-y-4">
-            {STEPS.map((step, i) => (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
-                className="flex items-start gap-4 p-4 rounded-2xl bg-gray-50/80 border border-gray-100"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-md shadow-primary-200/50">
-                  <span className="text-xl">{step.icon}</span>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-primary-400">{step.num}</span>
-                    <h3 className="font-bold text-sm text-gray-900">{step.title}</h3>
-                  </div>
-                  <p className="text-xs text-gray-500 mt-0.5">{step.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+      <section id="lista" className="bg-yes text-white py-20 lg:py-28">
+        <div className={clsx(wrap, 'grid lg:grid-cols-12 gap-10 lg:items-end')}>
+          <div className="lg:col-span-6"><Reveal><h2 className={big}>Entra per primo</h2></Reveal><Reveal delay={80}><p className="text-lg lg:text-2xl mt-5 max-w-[32ch]">Una sola email, il giorno in cui apriamo a Milano.</p></Reveal></div>
+          <div className="lg:col-span-5 lg:col-start-8"><Waitlist role={role} setRole={setRole} /></div>
         </div>
       </section>
 
-      {/* ─── WAITLIST FORM ─── */}
-      <section id="waitlist-form" className="px-5 mt-14 mb-4">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-primary-500 via-primary-400 to-orange-400 rounded-3xl p-6 shadow-xl shadow-primary-200/40"
-          >
-            <AnimatePresence mode="wait">
-              {!submitted ? (
-                <motion.div
-                  key="form"
-                  initial={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                >
-                  <div className="text-center mb-6">
-                    <h2 className="text-xl font-extrabold text-white">Registrati, ti avvisiamo appena siamo live</h2>
-                    <p className="text-sm text-white/80 mt-1">
-                      Trenta secondi. Una email al lancio, niente spam.
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Il tuo nome"
-                      required
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50"
-                    />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="La tua email"
-                      required
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50"
-                    />
-                    <select
-                      value={role}
-                      onChange={(e) => setRole(e.target.value)}
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50 appearance-none"
-                    >
-                      <option value="CLIENT">Sono un cliente</option>
-                      <option value="PROFESSIONAL">Sono un professionista</option>
-                    </select>
-                    <select
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      required
-                      aria-label="Servizio che ti interessa"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50 appearance-none"
-                    >
-                      <option value="" disabled>{role === 'CLIENT' ? 'Quale servizio ti serve di più?' : 'Quale servizio offri?'}</option>
-                      {SERVICES.map((x) => <option key={x} value={x}>{x}</option>)}
-                    </select>
-                    <input
-                      type="text"
-                      value={zone}
-                      onChange={(e) => setZone(e.target.value)}
-                      placeholder="Quartiere o città (facoltativo)"
-                      aria-label="Quartiere o città"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50"
-                    />
-                    <label className="flex items-start gap-3 text-xs text-white text-left leading-relaxed py-1">
-                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-0.5 w-5 h-5 flex-shrink-0 accent-gray-900" />
-                      <span>Voglio essere avvisato del lancio via email. Ho letto l&apos;<Link href="/privacy" className="underline font-semibold">informativa privacy</Link>.</span>
-                    </label>
-                    {error && <p role="alert" className="text-sm font-semibold text-gray-900 bg-white rounded-2xl px-4 py-3">{error}</p>}
-
-                    <button
-                      type="submit"
-                      disabled={submitting || !email || !name || !service || !consent}
-                      className="w-full bg-gray-900 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.97] transition-all text-sm flex items-center justify-center gap-2 disabled:opacity-50"
-                    >
-                      {submitting ? (
-                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          <Sparkles size={16} />
-                          Avvisami al lancio
-                        </>
-                      )}
-                    </button>
-                  </form>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-                  className="text-center py-6"
-                >
-                  <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 size={32} className="text-white" />
-                  </div>
-                  <h3 className="text-xl font-extrabold text-white">Sei dentro! 🎉</h3>
-                  <p className="text-sm text-white/80 mt-2 max-w-xs mx-auto">
-                    Sei in lista. Ti scriviamo appena Service to U è live.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ─── FAQ ─── */}
-      <section className="px-5 mt-10 mb-8">
-        <div className="max-w-lg mx-auto">
-          <h2 className="text-xl font-bold text-gray-900 text-center mb-6">Domande frequenti</h2>
-
-          <div className="space-y-2">
-            {FAQS.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-white rounded-2xl border border-gray-100 overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between p-4 text-left"
-                >
-                  <span className="text-sm font-semibold text-gray-900 pr-4">{faq.q}</span>
-                  {openFaq === i ? (
-                    <ChevronUp size={16} className="text-gray-400 flex-shrink-0" />
-                  ) : (
-                    <ChevronDown size={16} className="text-gray-400 flex-shrink-0" />
-                  )}
-                </button>
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="text-sm text-gray-500 px-4 pb-4 leading-relaxed">{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FOOTER ─── */}
-      <footer className="bg-gray-900 px-5 py-10 rounded-t-3xl mt-4">
-        <div className="max-w-lg mx-auto text-center">
-          <h3 className="text-lg font-extrabold text-white">Service to U</h3>
-          <p className="text-sm text-gray-400 mt-1">Fai swipe, arriva chi risolve.</p>
-
-          <div className="flex justify-center gap-4 mt-6">
-            <button
-              onClick={scrollToForm}
-              className="bg-primary-500 text-white font-semibold px-5 py-2.5 rounded-2xl text-sm active:scale-[0.97] transition-transform"
-            >
-              Avvisami
-            </button>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-gray-800">
-            <p className="text-xs text-gray-500">
-              © Service to U, progetto in fase di sviluppo · <Link href="/privacy" className="underline">Privacy</Link>
-            </p>
-          </div>
-        </div>
+      <footer className="bg-ink text-white overflow-hidden">
+        <div className={clsx(wrap, 'pt-14 flex flex-wrap gap-x-8 gap-y-2 justify-between')}><p>Service to U è un progetto in fase di sviluppo, a Milano.</p><Link href="/privacy" className="link">Privacy</Link></div>
+        <p aria-hidden className="text-[clamp(4rem,17.6vw,20rem)] font-extrabold leading-none tracking-[-0.065em] whitespace-nowrap px-5 lg:px-8 mt-10 -mb-[0.2em] text-primary-500">Service to U</p>
       </footer>
+      {story && <Player id={story} onClose={() => setStory(null)} />}
     </div>
   );
 }

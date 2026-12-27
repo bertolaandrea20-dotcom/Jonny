@@ -1,119 +1,143 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
-import { ArrowLeft, Heart, LayoutList, MapPin, RotateCcw, Star, X, Layers } from 'lucide-react';
+import { ArrowLeft, Heart, LayoutList, Layers, Star, Undo2, X } from 'lucide-react';
 import { Avatar } from '@/components/avatar';
 import { Empty, ErrorBox, Waiting } from '@/components/ui';
 import { api } from '@/lib/api';
-import { useRequireUser } from '@/lib/auth-context';
-import { CATEGORIES, euro, km } from '@/lib/zones';
+import { useAuth } from '@/lib/auth-context';
+import { categoryOf, dayName, euro, km, store, zoneData, ZONES } from '@/lib/zones';
 
-const Rating = ({ p }: { p: any }) => (
-  <span className="flex items-center gap-1 text-sm font-semibold text-gray-700">
-    <Star size={15} className="text-amber-400 fill-amber-400" />{p.averageRating ? `${p.averageRating} (${p.reviewCount})` : 'Nuovo'}
-  </span>
-);
+type Pro = { profileId: string; firstName: string; lastName: string; avatarUrl?: string; bio?: string; zone?: string; distance: number; averageRating?: number; reviewCount: number; nextFree: string; price: number; services: string[]; serviceId?: string };
 
-function Card({ p, gradient, top, exit, onSwipe }: { p: any; gradient: string; top: boolean; exit: number; onSwipe: (yes: boolean) => void }) {
+/** Una scheda per persona, anche se offre più servizi della stessa categoria. */
+function perPerson(rows: any[]): Pro[] {
+  const map = new Map<string, Pro>();
+  for (const r of rows) {
+    const p = map.get(r.profileId);
+    if (p) {
+      p.services.push(r.serviceName);
+      p.price = Math.min(p.price, r.hourlyRate);
+      p.serviceId = undefined;
+    } else map.set(r.profileId, { ...r, price: r.hourlyRate, services: [r.serviceName] });
+  }
+  return [...map.values()];
+}
+
+const Rating = ({ p }: { p: Pro }) => p.averageRating
+  ? <span className="inline-flex items-center gap-1 font-bold"><Star size={16} className="fill-ink" aria-hidden />{p.averageRating.toLocaleString('it-IT')} <span className="font-normal text-soft">({p.reviewCount})</span></span>
+  : <span className="font-semibold text-soft">Nuovo</span>;
+const Price = ({ p }: { p: Pro }) => <span className="whitespace-nowrap font-extrabold">{p.services.length > 1 && <span className="font-semibold text-soft text-base">da </span>}{euro(p.price)}<span className="font-semibold text-soft text-base"> l’ora</span></span>;
+
+function Card({ p, img, top, dir, onSwipe }: { p: Pro; img: string; top: boolean; dir: number; onSwipe: (yes: boolean) => void }) {
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-300, 300], [-16, 16]);
-  const yes = useTransform(x, [20, 110], [0, 1]);
-  const no = useTransform(x, [-110, -20], [1, 0]);
+  const rotate = useTransform(x, [-300, 300], [-14, 14]);
+  const yes = useTransform(x, [20, 100], [0, 1]);
+  const no = useTransform(x, [-100, -20], [1, 0]);
   return (
-    <motion.div
-      className="absolute inset-0 touch-pan-y" style={{ x, rotate, zIndex: top ? 2 : 1 }}
+    <motion.article
+      aria-hidden={!top} className="absolute inset-0 touch-pan-y select-none cursor-grab active:cursor-grabbing" style={{ x, rotate, zIndex: top ? 2 : 1 }}
       drag={top ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.8}
-      onDragEnd={(_: unknown, i: PanInfo) => { if (Math.abs(i.offset.x) > 110) onSwipe(i.offset.x > 0); }}
-      initial={{ scale: 0.95 }} animate={{ scale: top ? 1 : 0.95 }} exit={{ x: exit * 420, opacity: 0, transition: { duration: 0.25 } }}
+      onDragEnd={(_: unknown, i: PanInfo) => { if (Math.abs(i.offset.x) > 90 || Math.abs(i.velocity.x) > 600) onSwipe(i.offset.x > 0); }}
+      initial={{ scale: 0.94 }} animate={{ scale: top ? 1 : 0.94 }} exit={{ x: dir * 440, opacity: 0, transition: { duration: 0.22 } }}
     >
-      <div className="h-full bg-white rounded-[2rem] shadow-xl shadow-gray-300/40 border border-gray-100 overflow-hidden flex flex-col select-none">
-        <motion.b style={{ opacity: yes }} className="absolute top-6 left-6 z-10 -rotate-12 bg-white text-emerald-600 border-4 border-emerald-600 rounded-xl px-3 text-3xl">SÌ</motion.b>
-        <motion.b style={{ opacity: no }} className="absolute top-6 right-6 z-10 rotate-12 bg-white text-red-600 border-4 border-red-600 rounded-xl px-3 text-3xl">NO</motion.b>
-        <div className={`bg-gradient-to-br ${gradient} h-[42%] grid place-items-center`}><Avatar src={p.avatarUrl} name={`${p.firstName} ${p.lastName}`} size="xl" /></div>
-        <div className="p-5 flex-1 flex flex-col">
-          <div className="flex justify-between items-start gap-3">
-            <h2 className="text-2xl font-extrabold tracking-tight">{p.firstName} {p.lastName}</h2>
-            <span className="text-xl font-extrabold text-primary-600 whitespace-nowrap">{euro(p.hourlyRate)}/ora</span>
-          </div>
-          <p className="font-semibold text-gray-700">{p.serviceName}</p>
-          <div className="flex gap-4 mt-2"><Rating p={p} /><span className="flex items-center gap-1 text-sm text-gray-500"><MapPin size={15} />{p.zone ?? 'Milano'} · {km(p.distance)}</span></div>
-          {p.bio && <p className="text-sm text-gray-600 mt-3 line-clamp-3">{p.bio}</p>}
+      <div className="h-full bg-white rounded-3xl overflow-hidden flex flex-col">
+        <div className="relative flex-1 min-h-0">
+          <img src={p.avatarUrl ?? img} alt="" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
+          <motion.b style={{ opacity: yes }} className="absolute top-5 left-5 -rotate-6 bg-yes text-white rounded-2xl px-4 py-1 text-4xl font-extrabold">Sì</motion.b>
+          <motion.b style={{ opacity: no }} className="absolute top-5 right-5 rotate-6 bg-ink text-white rounded-2xl px-4 py-1 text-4xl font-extrabold">No</motion.b>
+        </div>
+        <div className="p-5">
+          <div className="flex justify-between items-baseline gap-3 text-2xl"><h2 className="font-extrabold">{p.firstName} {p.lastName}</h2><Price p={p} /></div>
+          <p className="mt-1 font-semibold">{p.services.join(', ')}</p>
+          <p className="flex gap-3 mt-1"><Rating p={p} /><span className="text-soft">{p.zone ?? 'Milano'}, {km(p.distance)}</span></p>
+          {p.bio && <p className="mt-2 line-clamp-2 text-soft">{p.bio}</p>}
+          <p className="inline-block bg-yes-soft text-yes font-bold rounded-full px-3.5 py-1.5 mt-3">Primo posto libero: {dayName(p.nextFree)}</p>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
 function Swipe() {
   const router = useRouter();
-  const key = useSearchParams().get('c') ?? 'CLEANING';
-  const cat = CATEGORIES.find((c) => c.key === key) ?? CATEGORIES[0];
-  const { user } = useRequireUser();
-  const [list, setList] = useState<any[] | null>(null);
+  const cat = categoryOf(useSearchParams().get('c') ?? '');
+  const { user, loading } = useAuth();
+  const [zone, setZone] = useState('');
+  const [rows, setRows] = useState<any[] | null>(null);
   const [error, setError] = useState('');
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const [asList, setAsList] = useState(false);
 
   useEffect(() => {
-    if (!user) return;
-    api.searchProfessionals({ category: cat.key, latitude: user.latitude ?? 45.4642, longitude: user.longitude ?? 9.19 })
-      .then(setList).catch((e) => setError(e.message));
-  }, [user, cat.key]);
+    if (!loading) setZone(store.get('zone') || user?.address || 'Centro');
+  }, [loading, user]);
 
-  const open = (p: any) => router.push(`/professional?id=${p.profileId}&s=${p.serviceId}`);
+  useEffect(() => {
+    const at = zoneData(zone);
+    if (!at) { if (zone) setZone('Centro'); return; }
+    let live = true;
+    setRows(null); setError(''); setI(0);
+    api.searchProfessionals({ category: cat.key, ...at }).then((r) => live && setRows(r)).catch((e) => live && setError(e.message));
+    return () => { live = false; };
+  }, [zone, cat.key]);
+
+  const list = useMemo(() => rows && perPerson(rows), [rows]);
+  const open = (p: Pro) => router.push(`/professional?id=${p.profileId}${p.serviceId ? `&s=${p.serviceId}` : ''}&c=${cat.key}`);
   const swipe = (yes: boolean) => {
     setDir(yes ? 1 : -1);
     if (yes) open(list![i]);
     else setI((n) => n + 1);
   };
-
-  if (!user) return <Waiting />;
   const left = list?.slice(i, i + 2) ?? [];
 
   return (
-    <div className="max-w-lg mx-auto px-5 pt-6 pb-28">
-      <div className="flex items-center justify-between mb-4">
-        <button onClick={() => router.push('/')} aria-label="Indietro" className="p-2 -ml-2"><ArrowLeft /></button>
-        <h1 className="font-extrabold text-xl">{cat.icon} {cat.label}</h1>
-        <button onClick={() => setAsList(!asList)} aria-label={asList ? 'Vista a schede' : 'Vista a lista'} className="p-2 -mr-2 text-primary-600">{asList ? <Layers /> : <LayoutList />}</button>
+    <div className="page !pb-24 pt-4 flex flex-col min-h-[100dvh]">
+      <div className="flex items-center gap-1 mb-3">
+        <button onClick={() => router.push('/')} aria-label="Torna ai servizi" className="w-11 h-11 -ml-2 grid place-items-center"><ArrowLeft /></button>
+        <h1 className="font-extrabold text-2xl flex-1">{cat.label}</h1>
+        <label className="sr-only" htmlFor="zone">Vicino a</label>
+        <select id="zone" value={zone} onChange={(e) => { setZone(e.target.value); store.set('zone', e.target.value, true); }} className="bg-white font-bold rounded-full h-11 px-4 max-w-[150px]">
+          {ZONES.map(([z]) => <option key={z}>{z}</option>)}
+        </select>
+        <button onClick={() => setAsList(!asList)} aria-label={asList ? 'Mostra una scheda alla volta' : 'Mostra tutti in elenco'} className="w-11 h-11 -mr-2 grid place-items-center">{asList ? <Layers /> : <LayoutList />}</button>
       </div>
       <ErrorBox>{error}</ErrorBox>
-      {!list && !error && <Waiting />}
-      {list?.length === 0 && <Empty icon="🔎" title="Ancora nessuno in zona" text="Stiamo cercando professionisti vicino a te. Riprova tra qualche giorno." />}
-      {list && list.length > 0 && asList && (
-        <div className="space-y-3">
+      {!list && !error && <div className="flex-1 max-h-[600px] rounded-3xl bg-tone animate-pulse" role="status" aria-label="Cerco chi è libero" />}
+      {list?.length === 0 && <Empty img={cat.img} title={`Nessuno libero vicino a ${zone}`} text="Prova un’altra zona di Milano dal menu in alto." action={<button className="btn-secondary w-full" onClick={() => router.push('/')}>Cerca un altro servizio</button>} />}
+      {!!list?.length && asList && (
+        <ul className="space-y-3">
           {list.map((p) => (
-            <button key={p.profileId + p.serviceId} onClick={() => open(p)} className="card-elevated p-4 w-full flex gap-4 text-left">
-              <Avatar src={p.avatarUrl} name={`${p.firstName} ${p.lastName}`} size="lg" />
+            <li key={p.profileId}><button onClick={() => open(p)} className="bg-white rounded-3xl p-4 w-full flex gap-4 text-left active:scale-[0.98] transition-transform">
+              <Avatar src={p.avatarUrl} name={p.firstName} size="lg" />
               <span className="flex-1 min-w-0">
-                <span className="flex justify-between gap-2"><b>{p.firstName} {p.lastName}</b><b className="text-primary-600">{euro(p.hourlyRate)}/ora</b></span>
-                <span className="block text-sm text-gray-600">{p.serviceName}</span>
-                <span className="flex gap-3 mt-1"><Rating p={p} /><span className="text-sm text-gray-500">{km(p.distance)}</span></span>
+                <span className="flex justify-between items-baseline gap-2 text-lg"><b className="font-extrabold">{p.firstName} {p.lastName}</b><Price p={p} /></span>
+                <span className="block">{p.services.join(', ')}</span>
+                <span className="flex flex-wrap gap-x-3"><Rating p={p} /><span className="text-soft">{km(p.distance)}</span><span className="font-bold text-yes">Libero {dayName(p.nextFree)}</span></span>
               </span>
-            </button>
+            </button></li>
           ))}
-        </div>
+        </ul>
       )}
-      {list && list.length > 0 && !asList && (left.length ? (
+      {!!list?.length && !asList && (left.length ? (
         <>
-          <div className="relative h-[58vh] min-h-[400px] max-h-[560px]">
+          <div className="relative flex-1 min-h-[380px] max-h-[600px]">
             <AnimatePresence custom={dir}>
-              {[...left].reverse().map((p) => (
-                <Card key={p.profileId + p.serviceId} p={p} gradient={cat.gradient} top={p === left[0]} exit={dir} onSwipe={swipe} />
-              ))}
+              {[...left].reverse().map((p) => <Card key={p.profileId} p={p} img={cat.img} top={p === left[0]} dir={dir} onSwipe={swipe} />)}
             </AnimatePresence>
           </div>
-          <div className="flex justify-center gap-8 mt-6">
-            <button onClick={() => swipe(false)} aria-label="No" className="w-16 h-16 rounded-full bg-white shadow-lg grid place-items-center text-red-500"><X size={30} /></button>
-            <button onClick={() => swipe(true)} aria-label="Sì, vedi e prenota" className="w-16 h-16 rounded-full bg-white shadow-lg grid place-items-center text-emerald-600"><Heart size={28} className="fill-emerald-600" /></button>
+          <div className="flex justify-center items-center gap-5 mt-4">
+            <button onClick={() => swipe(false)} aria-label="No, il prossimo" className="w-16 h-16 rounded-full bg-white grid place-items-center active:scale-90 transition-transform"><X size={30} strokeWidth={2.6} /></button>
+            <button onClick={() => setI((n) => n - 1)} disabled={!i} aria-label="Torna al precedente" className="w-12 h-12 rounded-full bg-tone grid place-items-center disabled:opacity-30 active:scale-90 transition-transform"><Undo2 size={22} /></button>
+            <button onClick={() => swipe(true)} aria-label="Sì, guarda gli orari" className="w-16 h-16 rounded-full bg-yes text-white grid place-items-center active:scale-90 transition-transform"><Heart size={28} className="fill-white" /></button>
           </div>
         </>
       ) : (
-        <Empty icon="🏁" title="Li hai visti tutti" text="Nessuno faceva al caso tuo? Riguardali con calma."
-          action={<button className="btn-primary inline-flex items-center gap-2" onClick={() => setI(0)}><RotateCcw size={18} /> Ricomincia</button>} />
+        <Empty img={cat.img} title="Li hai visti tutti" text="Riguardali con calma in elenco, oppure ricomincia."
+          action={<div className="grid gap-2"><button className="btn-primary" onClick={() => { setAsList(true); setI(0); }}>Mostra l’elenco</button><button className="btn-secondary" onClick={() => setI(0)}>Ricomincia</button></div>} />
       ))}
     </div>
   );

@@ -1,18 +1,9 @@
-export function LoadingSpinner({ className = '' }: { className?: string }) {
-  return (
-    <div className={`flex items-center justify-center ${className}`}>
-      <div className="w-8 h-8 border-[3px] border-primary-100 border-t-primary-500 rounded-full animate-spin" />
-    </div>
-  );
-}
-
 export function PageLoading() {
   return (
-    <div className="flex items-center justify-center min-h-[60vh]">
-      <div className="text-center">
-        <div className="w-12 h-12 border-[3px] border-primary-100 border-t-primary-500 rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-gray-400 text-sm font-medium">Loading...</p>
-      </div>
+    <div className="page pt-10 space-y-4 animate-pulse" role="status" aria-label="Sto caricando">
+      <div className="h-9 w-2/3 rounded-2xl bg-tone" />
+      <div className="h-64 rounded-3xl bg-tone" />
+      <div className="h-24 rounded-3xl bg-tone" />
     </div>
   );
 }

@@ -88,7 +88,7 @@ export function useRequireUser() {
   const router = useRouter();
   const auth = useAuth();
   useEffect(() => {
-    if (!auth.loading && !auth.user && !auth.offline) router.replace('/login');
+    if (!auth.loading && !auth.user && !auth.offline) router.replace(`/login?next=${encodeURIComponent(window.location.pathname.replace('/Jonny', ''))}`);
   }, [auth.loading, auth.user, auth.offline, router]);
   return auth;
 }

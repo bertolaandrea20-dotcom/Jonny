@@ -1,8 +1,8 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateProfessionalProfileDto } from './dto/update-profile.dto';
-import { ACTIVE_STATUSES } from '../bookings/booking-rules';
-import { romeToUtc, toMinutes, toTime } from '../common/rome-time';
+import { ACTIVE_STATUSES, bookableDates, freeSlots } from '../bookings/booking-rules';
+import { romeToUtc } from '../common/rome-time';
 import { SetAvailabilityDto } from './dto/set-availability.dto';
 
 @Injectable()
@@ -128,9 +128,8 @@ export class ProfessionalsService {
     }
     if (!Number.isInteger(duration) || duration < 30 || duration > 480) throw new BadRequestException('Durata non valida');
 
-    const dayOfWeek = new Date(`${date}T12:00:00Z`).getUTCDay();
     const [windows, bookings] = await Promise.all([
-      this.prisma.availability.findMany({ where: { professionalId: profileId, dayOfWeek }, orderBy: { startTime: 'asc' } }),
+      this.prisma.availability.findMany({ where: { professionalId: profileId } }),
       this.prisma.booking.findMany({
         where: {
           professionalId: profileId,
@@ -140,19 +139,20 @@ export class ProfessionalsService {
         select: { scheduledAt: true, duration: true },
       }),
     ]);
+    return freeSlots(windows, bookings, date, duration);
+  }
 
-    const minStart = Date.now() + 60 * 60_000; // almeno un'ora di preavviso
-    const out = new Set<string>();
-    for (const w of windows) {
-      for (let m = toMinutes(w.startTime); m + duration <= toMinutes(w.endTime); m += 30) {
-        const time = toTime(m);
-        const start = romeToUtc(date, time).getTime();
-        const end = start + duration * 60_000;
-        const busy = bookings.some((b) => start < b.scheduledAt.getTime() + b.duration * 60_000 && end > b.scheduledAt.getTime());
-        if (start >= minStart && !busy) out.add(time);
-      }
-    }
-    return [...out].sort();
+  /** Tutti gli orari liberi dei prossimi giorni in una sola risposta. */
+  async getCalendar(profileId: string, duration: number) {
+    if (!Number.isInteger(duration) || duration < 30 || duration > 480) throw new BadRequestException('Durata non valida');
+    const [windows, bookings] = await Promise.all([
+      this.prisma.availability.findMany({ where: { professionalId: profileId } }),
+      this.prisma.booking.findMany({
+        where: { professionalId: profileId, status: { in: ACTIVE_STATUSES }, scheduledAt: { gte: new Date(Date.now() - 86_400_000) } },
+        select: { scheduledAt: true, duration: true },
+      }),
+    ]);
+    return bookableDates().map((date) => ({ date, slots: freeSlots(windows, bookings, date, duration) }));
   }
 
   async addService(userId: string, serviceId: string, customRate?: number) {

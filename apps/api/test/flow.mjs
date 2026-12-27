@@ -27,6 +27,10 @@ const found = (await call('GET', `/matching/search?category=CLEANING&latitude=${
 check('il cliente trova il professionista', found.some((x) => x.profileId === me.id && x.hourlyRate === 20 && x.lastName === 'P.'), found);
 const day = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
 const slots = async (d = 120) => (await call('GET', `/professionals/${me.id}/slots?date=${day}&duration=${d}`)).d;
+const calendar = (await call('GET', `/professionals/${me.id}/calendar?duration=120`)).d;
+check('calendario di 14 giorni senza accesso', calendar.length === 14 && JSON.stringify(calendar.find((x) => x.date === day)?.slots) === JSON.stringify(await slots()));
+const guest = await call('GET', `/matching/search?category=CLEANING&latitude=${milan.latitude}&longitude=${milan.longitude}`);
+check('ricerca senza accesso, con primo giorno libero e cognome abbreviato', guest.s === 200 && guest.d.every((x) => /^\d{4}-/.test(x.nextFree) && /^.\.$/.test(x.lastName)));
 check('orari liberi', JSON.stringify(await slots()) === JSON.stringify(['09:00', '09:30', '10:00', '10:30', '11:00']), await slots());
 
 const rome = (t) => { for (const o of ['+01:00', '+02:00']) { const d = new Date(`${day}T${t}:00${o}`); if (d.toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }) === t) return d.toISOString(); } };

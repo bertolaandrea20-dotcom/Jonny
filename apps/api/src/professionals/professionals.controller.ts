@@ -28,6 +28,12 @@ export class ProfessionalsController {
     return this.professionalsService.getFreeSlots(id, date, Number(duration));
   }
 
+  @Get(':id/calendar')
+  @ApiOperation({ summary: 'Orari liberi dei prossimi 14 giorni (ora di Roma)' })
+  getCalendar(@Param('id') id: string, @Query('duration') duration = '60') {
+    return this.professionalsService.getCalendar(id, Number(duration));
+  }
+
   // ─── Authenticated endpoints ────────────────────
 
   @Get('me')

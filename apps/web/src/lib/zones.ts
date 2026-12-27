@@ -11,22 +11,52 @@ export const zoneData = (name: string) => {
   return z ? { address: z[0], latitude: z[1], longitude: z[2] } : null;
 };
 
+const BASE = '/Jonny/img';
 export const CATEGORIES = [
-  { key: 'CLEANING', label: 'Pulizie', icon: '🧹', gradient: 'from-emerald-400 to-teal-500' },
-  { key: 'TUTORING', label: 'Ripetizioni', icon: '📚', gradient: 'from-orange-400 to-amber-500' },
-  { key: 'PET_SITTING', label: 'Pet sitting', icon: '🐾', gradient: 'from-sky-400 to-cyan-500' },
-  { key: 'BABYSITTING', label: 'Babysitter', icon: '👶', gradient: 'from-violet-400 to-purple-500' },
+  { key: 'CLEANING', label: 'Pulizie', img: `${BASE}/pulizie.jpg` },
+  { key: 'TUTORING', label: 'Ripetizioni', img: `${BASE}/ripetizioni.jpg` },
+  { key: 'PET_SITTING', label: 'Pet sitting', img: `${BASE}/pet.jpg` },
+  { key: 'BABYSITTING', label: 'Babysitter', img: `${BASE}/babysitter.jpg` },
 ];
+export const categoryOf = (key: string) => CATEGORIES.find((c) => c.key === key) ?? CATEGORIES[0];
 
 export const DAYS = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 export const euro = (n: number) => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
-export const km = (n: number) => (n < 1 ? `${Math.round(n * 1000)} m` : `${n.toLocaleString('it-IT', { maximumFractionDigits: 1 })} km`);
-export const when = (d: string) =>
-  new Date(d).toLocaleString('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+export const km = (n: number) => (n < 0.2 ? 'nella tua zona' : n < 1 ? `a ${Math.round(n * 1000)} m` : `a ${n.toLocaleString('it-IT', { maximumFractionDigits: 1 })} km`);
+export const hours = (min: number) => (min === 60 ? '1 ora' : min === 90 ? '1 ora e mezza' : `${(min / 60).toLocaleString('it-IT')} ore`);
+
+const ROME = { timeZone: 'Europe/Rome' } as const;
+const romeDate = (d: Date) => d.toLocaleDateString('sv-SE', ROME);
+/** "oggi", "domani", "martedì" entro la settimana, poi "martedì 5 gennaio". Riceve "2027-01-05". */
+export function dayName(date: string): string {
+  const days = Math.round((Date.parse(date) - Date.parse(romeDate(new Date()))) / 86_400_000);
+  if (days === 0) return 'oggi';
+  if (days === 1) return 'domani';
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString('it-IT', { ...ROME, weekday: 'long', ...(days > 1 && days < 7 ? {} : { day: 'numeric', month: 'long' }) });
+}
+/** "domani alle 10:00" */
+export const when = (iso: string) => `${dayName(romeDate(new Date(iso)))} alle ${new Date(iso).toLocaleTimeString('it-IT', { ...ROME, hour: '2-digit', minute: '2-digit' })}`;
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** "2027-01-14" + "18:00" a Roma, ovunque si trovi chi prenota. */
 export function romeToIso(date: string, time: string): string {
   const naive = Date.parse(`${date}T${time}:00Z`);
-  const offset = (at: number) => Date.parse(new Date(at).toLocaleString('sv-SE', { timeZone: 'Europe/Rome' }).replace(' ', 'T') + 'Z') - at;
+  const offset = (at: number) => Date.parse(new Date(at).toLocaleString('sv-SE', ROME).replace(' ', 'T') + 'Z') - at;
   return new Date(naive - offset(naive - offset(naive))).toISOString();
 }
+
+/** Memoria del browser: può mancare (navigazione privata), quindi mai dare per scontato che funzioni. */
+export const store = {
+  get(key: string): string | null {
+    try { return sessionStorage.getItem(key) ?? localStorage.getItem(key); } catch { return null; }
+  },
+  set(key: string, value: string, forever = false) {
+    try { (forever ? localStorage : sessionStorage).setItem(key, value); } catch { /* pazienza */ }
+  },
+  remove(key: string) {
+    try { sessionStorage.removeItem(key); localStorage.removeItem(key); } catch { /* pazienza */ }
+  },
+};
+
+/** Dove tornare dopo l'accesso: solo pagine interne. */
+export const safeNext = (next: string | null) => (next && /^\/[a-z]/.test(next) ? next : null);

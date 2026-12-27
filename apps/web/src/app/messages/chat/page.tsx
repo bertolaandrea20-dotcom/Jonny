@@ -9,6 +9,11 @@ import { ErrorBox, Waiting } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useRequireUser } from '@/lib/auth-context';
 
+const STARTERS = [
+  ['Ciao! Hai esperienza con lavori come questo?', 'Ciao! Porti tu il materiale?', 'Ciao! Ti spiego meglio cosa mi serve.'],
+  ['Ciao! Ho ricevuto la richiesta, a presto.', 'Ciao! C’è qualcosa che devo sapere prima di venire?'],
+];
+
 function Chat() {
   const router = useRouter();
   const q = useSearchParams();
@@ -54,15 +59,15 @@ function Chat() {
 
   if (!user) return <Waiting />;
   return (
-    <div className="flex flex-col h-[100dvh] max-w-lg mx-auto bg-white">
-      <header className="flex items-center gap-3 px-4 py-3 border-b border-gray-100"><button onClick={() => router.back()} aria-label="Indietro" className="p-2 -ml-2"><ArrowLeft /></button><Avatar name={name} size="sm" /><h1 className="font-bold">{name}</h1></header>
+    <div className="flex flex-col h-[100dvh] max-w-lg mx-auto">
+      <header className="flex items-center gap-3 px-4 py-3 bg-white"><button onClick={() => router.back()} aria-label="Indietro" className="w-11 h-11 -ml-2 grid place-items-center"><ArrowLeft /></button><Avatar name={name} size="sm" /><h1 className="text-xl font-extrabold">{name}</h1></header>
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2">
-        {!list.length && !error && <p className="text-center text-sm text-gray-500 pt-10">Scrivi il primo messaggio a {name}.</p>}
-        {list.map((m) => <p key={m.id} className={clsx('max-w-[80%] w-fit rounded-3xl px-4 py-2.5 break-words whitespace-pre-wrap', m.sent ? 'ml-auto bg-primary-500 text-white rounded-br-lg' : 'bg-gray-100 rounded-bl-lg')}>{m.text}</p>)}
+        {!list.length && !error && <div className="pt-6"><p className="text-2xl font-extrabold tracking-tight">Rompi il ghiaccio</p><div className="grid gap-2 mt-4 justify-items-start">{STARTERS[user.role === 'PROFESSIONAL' ? 1 : 0].map((t) => <button key={t} onClick={() => setText(t)} className="bg-white rounded-2xl px-4 py-3 text-left font-semibold">{t}</button>)}</div></div>}
+        {list.map((m) => <p key={m.id} className={clsx('max-w-[80%] w-fit rounded-3xl px-4 py-2.5 break-words text-[17px] whitespace-pre-wrap', m.sent ? 'ml-auto bg-primary-500 rounded-br-lg' : 'bg-white rounded-bl-lg')}>{m.text}</p>)}
         <div ref={end} />
       </div>
       <div className="px-4"><ErrorBox>{error}</ErrorBox></div>
-      <form onSubmit={send} className="flex gap-2 p-3 border-t border-gray-100"><input className="input-field !rounded-full !py-3" aria-label="Messaggio" placeholder="Messaggio" maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} /><button aria-label="Invia" disabled={busy || !text.trim()} className="w-12 h-12 rounded-full bg-primary-500 text-white grid place-items-center flex-shrink-0 disabled:opacity-40"><ArrowUp /></button></form>
+      <form onSubmit={send} className="flex gap-2 p-3 bg-white"><input className="input-field !rounded-full" aria-label="Messaggio" placeholder={`Scrivi a ${name}`} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} /><button aria-label="Invia" disabled={busy || !text.trim()} className="w-[52px] h-[52px] rounded-full bg-ink text-white grid place-items-center flex-shrink-0 disabled:opacity-40"><ArrowUp /></button></form>
     </div>
   );
 }

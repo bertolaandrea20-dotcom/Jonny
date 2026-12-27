@@ -65,7 +65,8 @@ export class BookingsService {
         { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
       );
     } catch (e) {
-      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2034') {
+      // Due clienti sullo stesso orario: a volte il conflitto emerge al commit, senza il codice P2034
+      if ((e as { code?: string }).code === 'P2034' || (e as Error).message === 'TransactionWriteConflict') {
         throw new ConflictException('Orario non più disponibile, scegline un altro');
       }
       throw e;

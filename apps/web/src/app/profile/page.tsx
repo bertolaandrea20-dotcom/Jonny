@@ -43,10 +43,10 @@ function Work() {
   };
   const saveService = (id: string) => {
     const v = Number((prices[id] ?? '').replace(',', '.'));
-    if (!(v >= 5 && v <= 200)) { setMsg(''); return setError('Il prezzo deve essere tra 5 e 200 € l’ora'); }
-    run(() => api.addService(id, v).then(() => setActive((a) => ({ ...a, [id]: v }))), 'Prezzo salvato');
+    if (!(v >= 5 && v <= 200)) { setMsg(''); return setError('Scrivi un prezzo tra 5 e 200 € l’ora'); }
+    run(() => api.addService(id, v).then(() => setActive((a) => ({ ...a, [id]: v }))), 'Prezzo salvato: ora i clienti lo vedono');
   };
-  const removeService = (id: string) => run(() => api.removeService(id).then(() => setActive((a) => { const { [id]: _, ...rest } = a; return rest; })), 'Servizio tolto');
+  const removeService = (id: string) => run(() => api.removeService(id).then(() => setActive((a) => { const { [id]: _, ...rest } = a; return rest; })), 'Servizio tolto: i clienti non lo vedono più');
   const setDay = (d: number, patch: Partial<Slot> | null) => setSlots((all) => {
     const rest = all.filter((s) => s.dayOfWeek !== d);
     if (!patch) return rest;
@@ -56,43 +56,47 @@ function Work() {
   if (!ready) return <ErrorBox>{error}</ErrorBox>;
   return (
     <>
-      <section className="card-elevated p-5 grid grid-cols-2 gap-3 text-center">
-        <div><b className="block text-2xl font-extrabold text-emerald-700">{euro(earned.totalEarned)}</b><span className="text-xs text-gray-600">sbloccati per te</span></div>
-        <div><b className="block text-2xl font-extrabold text-primary-600">{euro(earned.pendingEarnings)}</b><span className="text-xs text-gray-600">ancora bloccati</span></div>
-        <p className="col-span-2 text-xs text-gray-500">Importi simulati, al netto della commissione del {earned.platformFeeRate}.</p>
+      <section className="grid grid-cols-2 gap-3">
+        <div className="bg-yes text-white rounded-3xl p-5"><b className="block text-4xl font-extrabold tracking-tight">{euro(earned.totalEarned)}</b>sbloccati per te</div>
+        <div className="bg-primary-500 rounded-3xl p-5"><b className="block text-4xl font-extrabold tracking-tight">{euro(earned.pendingEarnings)}</b>ancora bloccati</div>
+        <p className="col-span-2 text-soft px-1">Versione di prova: importi simulati, già tolta la commissione del {earned.platformFeeRate}.</p>
       </section>
-      <div className="sticky top-2 z-10 empty:hidden">{msg && <p role="status" className="bg-emerald-600 text-white font-semibold text-sm rounded-2xl px-4 py-3 shadow-lg">{msg}</p>}<ErrorBox>{error}</ErrorBox></div>
-      <section className="card-elevated p-5">
-        <h2 className="font-bold text-lg">Servizi e prezzi</h2>
+      <div className="sticky top-2 z-10 empty:hidden">{msg && <p role="status" className="bg-yes text-white font-bold rounded-2xl px-4 py-3">{msg}</p>}<ErrorBox>{error}</ErrorBox></div>
+      <section className="panel">
+        <h2 className="text-2xl font-extrabold">Servizi e prezzi</h2>
+        <p className="text-soft mt-1">Il prezzo orario lo decidi tu. Attiva solo quello che vuoi fare.</p>
         {CATEGORIES.map((c) => (
-          <div key={c.key} className="mt-4"><h3 className="text-sm font-bold text-gray-600">{c.icon} {c.label}</h3>
+          <div key={c.key} className="mt-4"><h3 className="text-lg font-extrabold">{c.label}</h3>
             {catalog.filter((s) => s.category === c.key).map((s) => (
               <div key={s.id} className="flex items-center gap-2 py-2">
-                <span className={clsx('flex-1 text-sm', s.id in active && 'font-bold')}>{s.name}</span>
-                <input aria-label={`Prezzo orario ${s.name}`} inputMode="decimal" placeholder="€/ora" className="input-field !w-20 !px-3 !py-2 text-center" value={prices[s.id] ?? ''} onChange={(e) => setPrices({ ...prices, [s.id]: e.target.value })} />
+                <span className={clsx('flex-1 text-base', s.id in active && 'font-bold')}>{s.name}</span>
+                <input aria-label={`Prezzo orario ${s.name}`} inputMode="decimal" placeholder="€/ora" className="input-field !w-16 min-[380px]:!w-20 flex-shrink-0 !px-1 !py-2 text-center" value={prices[s.id] ?? ''} onChange={(e) => setPrices({ ...prices, [s.id]: e.target.value })} />
                 {s.id in active && String(active[s.id]) === prices[s.id]
-                  ? <button onClick={() => removeService(s.id)} className="w-20 text-sm text-gray-500 underline py-2">Togli</button>
-                  : <button onClick={() => saveService(s.id)} className="w-20 rounded-xl bg-gray-900 text-white text-sm font-bold py-2.5">{s.id in active ? 'Salva' : 'Offri'}</button>}
+                  ? <button onClick={() => removeService(s.id)} className="w-16 min-[380px]:w-20 flex-shrink-0 h-12 link">Togli</button>
+                  : <button onClick={() => saveService(s.id)} className="w-16 min-[380px]:w-20 flex-shrink-0 h-12 rounded-2xl bg-ink text-white font-bold">{s.id in active ? 'Salva' : 'Offri'}</button>}
               </div>
             ))}
           </div>
         ))}
       </section>
-      <section className="card-elevated p-5">
-        <h2 className="font-bold text-lg mb-2">I tuoi orari</h2>
+      <section className="panel">
+        <h2 className="text-2xl font-extrabold">Quando lavori</h2>
+        <div className="flex flex-wrap gap-2 my-4">
+          {([['Lun–Ven, 9–18', [1, 2, 3, 4, 5], '09:00', '18:00'], ['Sere, 18–22', [1, 2, 3, 4, 5], '18:00', '22:00'], ['Weekend, 9–18', [6, 0], '09:00', '18:00']] as [string, number[], string, string][]).map(([label, d, startTime, endTime]) => <button key={label} className="chip" onClick={() => setSlots(d.map((dayOfWeek) => ({ dayOfWeek, startTime, endTime })))}>{label}</button>)}
+        </div>
         {WEEK.map((d) => {
           const s = slots.find((x) => x.dayOfWeek === d);
           return (
             <div key={d} className="flex items-center gap-2 h-14">
-              <label className="flex items-center gap-3 w-24 font-semibold"><input type="checkbox" className="w-5 h-5 accent-primary-500" checked={!!s} onChange={(e) => setDay(d, e.target.checked ? {} : null)} />{DAYS[d]}</label>
-              {s ? <>{(['startTime', 'endTime'] as const).map((k) => <select key={k} aria-label={`${DAYS[d]} ${k === 'startTime' ? 'inizio' : 'fine'}`} className="input-field !py-2 !px-3" value={s[k]} onChange={(e) => setDay(d, { [k]: e.target.value })}>{HOURS.map((h) => <option key={h}>{h}</option>)}</select>)}</> : <span className="text-sm text-gray-500">non disponibile</span>}
+              <label className="flex items-center gap-2 w-[70px] min-[380px]:w-[88px] flex-shrink-0 font-semibold"><input type="checkbox" className="w-6 h-6 accent-ink" checked={!!s} onChange={(e) => setDay(d, e.target.checked ? {} : null)} />{DAYS[d]}</label>
+              {s ? <>{(['startTime', 'endTime'] as const).map((k) => <select key={k} aria-label={`${DAYS[d]} ${k === 'startTime' ? 'inizio' : 'fine'}`} className="input-field !min-h-[48px] !py-2 !pl-2.5 !pr-0 min-[380px]:!px-3" value={s[k]} onChange={(e) => setDay(d, { [k]: e.target.value })}>{HOURS.map((h) => <option key={h}>{h}</option>)}</select>)}</> : <span className="text-soft">libero</span>}
             </div>
           );
         })}
         <button className="btn-primary w-full mt-3" onClick={() => run(() => api.setAvailability(slots), 'Orari salvati')}>Salva orari</button>
       </section>
-      <section className="card-elevated p-5">
-        <label className="font-bold text-lg">Presentati<textarea className="input-field mt-2 text-base font-normal" rows={3} maxLength={600} placeholder="Chi sei, che esperienza hai, come lavori" value={bio} onChange={(e) => setBio(e.target.value)} /></label>
+      <section className="panel">
+        <label className="text-2xl font-extrabold tracking-tight">Presentati<textarea className="input-field mt-3 font-normal tracking-normal" rows={3} maxLength={600} placeholder="Per esempio: 8 anni di esperienza, porto io i prodotti, amo i gatti" value={bio} onChange={(e) => setBio(e.target.value)} /></label>
         <button className="btn-primary w-full mt-3" onClick={() => run(() => api.updateProfessionalProfile({ bio }), 'Presentazione salvata')}>Salva presentazione</button>
       </section>
     </>
@@ -119,17 +123,17 @@ export default function ProfilePage() {
   return (
     <>
       <Header title={`${user.firstName} ${user.lastName}`} sub={user.email} />
-      <div className="page-container -mt-3 space-y-4">
+      <div className="page space-y-3">
         {user.role === 'PROFESSIONAL' && <Work />}
-        <form onSubmit={save} className="card-elevated p-5 space-y-4">
-          <h2 className="font-bold text-lg">I tuoi dati</h2>
-          <label className="block text-sm font-medium text-gray-700">Telefono<input className="input-field mt-1.5" type="tel" autoComplete="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
-          <label className="block text-sm font-medium text-gray-700">Zona<select className="input-field mt-1.5" required value={zone} onChange={(e) => setZone(e.target.value)}><option value="" disabled>Scegli la zona</option>{ZONES.map(([z]) => <option key={z}>{z}</option>)}</select></label>
-          {msg && <p role="status" className="text-emerald-700 text-sm font-semibold">{msg}</p>}
+        <form onSubmit={save} className="panel space-y-4">
+          <h2 className="text-2xl font-extrabold">I tuoi dati</h2>
+          <label className="block font-bold">Telefono<input className="input-field mt-2 font-normal" type="tel" autoComplete="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
+          <label className="block font-bold">Zona<select className="input-field mt-2 font-normal" required value={zone} onChange={(e) => setZone(e.target.value)}><option value="" disabled>Scegli la zona</option>{ZONES.map(([z]) => <option key={z}>{z}</option>)}</select></label>
+          {msg && <p role="status" className="text-yes font-bold">{msg}</p>}
           <ErrorBox>{error}</ErrorBox>
           <button className="btn-secondary w-full">Salva</button>
         </form>
-        <div className="flex justify-between text-sm px-2"><Link href="/privacy" className="text-gray-500 underline py-2">Privacy</Link><button className="font-semibold text-red-600 py-2" onClick={() => { logout(); router.replace('/login'); }}>Esci</button></div>
+        <div className="flex justify-between px-1"><Link href="/privacy" className="link py-3">Privacy</Link><button className="link py-3" onClick={() => { logout(); router.replace('/login'); }}>Esci dall’account</button></div>
       </div>
     </>
   );

@@ -25,14 +25,14 @@ export default function MessagesPage() {
   return (
     <>
       <Header title="Messaggi" />
-      <div className="page-container -mt-3 space-y-2">
+      <div className="page space-y-2">
         <ErrorBox>{error}</ErrorBox>
-        {list?.length === 0 && <Empty icon="💬" title="Nessun messaggio" text="Le conversazioni con clienti e professionisti compaiono qui." />}
+        {list?.length === 0 && <Empty title="Nessun messaggio" text={user.role === 'PROFESSIONAL' ? 'Quando un cliente ti scrive o prenota, la conversazione compare qui.' : 'Puoi scrivere a un professionista dal suo profilo, anche prima di prenotare.'} />}
         {list?.map((c) => (
-          <Link key={c.partnerId} href={`/messages/chat?u=${c.partnerId}&n=${encodeURIComponent(c.partnerName.split(' ')[0])}`} className="card-elevated p-4 flex gap-3 items-center">
+          <Link key={c.partnerId} href={`/messages/chat?u=${c.partnerId}&n=${encodeURIComponent(c.partnerName.split(' ')[0])}`} className="bg-white rounded-3xl p-4 flex gap-3 items-center">
             <Avatar src={c.partnerAvatar} name={c.partnerName} />
-            <span className="flex-1 min-w-0"><b className="block">{c.partnerName.split(' ')[0]}</b><span className="block text-sm text-gray-500 truncate">{c.lastMessage}</span></span>
-            <span className="text-right"><span className="block text-xs text-gray-500">{when(c.timestamp)}</span>{c.unreadCount > 0 && <span className="inline-block mt-1 bg-primary-500 text-white text-xs font-bold rounded-full px-2 py-0.5">{c.unreadCount}</span>}</span>
+            <span className="flex-1 min-w-0"><b className="block text-lg">{c.partnerName.split(' ')[0]}</b><span className="block text-soft truncate">{c.lastMessage}</span></span>
+            <span className="text-right"><span className="block text-sm text-soft">{when(c.timestamp)}</span>{c.unreadCount > 0 && <span className="inline-block mt-1 bg-primary-500 text-ink text-sm font-bold rounded-full px-2 py-0.5">{c.unreadCount}</span>}</span>
           </Link>
         ))}
       </div>
