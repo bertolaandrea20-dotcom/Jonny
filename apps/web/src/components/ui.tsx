@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
-import { Check, Lock, LockOpen } from 'lucide-react';
+import { Lock, LockOpen } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { euro } from '@/lib/zones';
 import { PageLoading } from './loading-spinner';
@@ -80,7 +80,7 @@ export function MoneyTrack({ status, payment, pro }: { status: string; payment?:
           {STEPS.map((s, i) => (
             <li key={s} aria-current={i === at - 1 ? 'step' : undefined}>
               <span className={clsx('block h-2 rounded-full', free ? 'bg-white' : i < at ? 'bg-ink' : 'bg-ink/20')} />
-              <span className={clsx('hidden min-[380px]:flex items-center gap-0.5 text-[13px] leading-tight mt-1.5', i < at && 'font-bold')}>{s}{i < at && <Check size={13} strokeWidth={3} aria-hidden />}</span>
+              <span className={clsx('hidden min-[380px]:block text-[13px] leading-tight mt-1.5', i < at && 'font-bold')}>{s}</span>
               {i === at - 1 && <span className="sr-only">, siamo qui</span>}
             </li>
           ))}
