@@ -1,152 +1,136 @@
-import {
-  Injectable, NotFoundException, ForbiddenException, BadRequestException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BookingStatus, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { PaymentsService } from '../payments/payments.service';
+import { ProfessionalsService } from '../professionals/professionals.service';
+import { utcToRome } from '../common/rome-time';
+import { ACTIVE_STATUSES, canMove } from './booking-rules';
 import { CreateBookingDto } from './dto/create-booking.dto';
-import { BookingStatus } from '@prisma/client';
+import { CreateReviewDto } from './dto/create-review.dto';
+
+const PERSON = { id: true, firstName: true, lastName: true, avatarUrl: true };
 
 @Injectable()
 export class BookingsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private payments: PaymentsService,
+    private professionals: ProfessionalsService,
+  ) {}
 
+  /** Crea la richiesta e blocca l'importo. Se il professionista rifiuta, l'importo torna al cliente. */
   async create(clientId: string, dto: CreateBookingDto) {
-    // Verify professional exists
-    const professional = await this.prisma.professionalProfile.findUnique({
+    const pro = await this.prisma.professionalProfile.findUnique({
       where: { id: dto.professionalId },
-      include: { user: true },
+      include: { services: { where: { serviceId: dto.serviceId } } },
     });
+    if (!pro) throw new NotFoundException('Professionista non trovato');
+    if (pro.userId === clientId) throw new BadRequestException('Non puoi prenotare te stesso');
+    if (!pro.services.length) throw new BadRequestException('Questo professionista non offre il servizio scelto');
 
-    if (!professional) {
-      throw new NotFoundException('Professional not found');
-    }
+    const rate = pro.services[0].customRate ?? pro.hourlyRate;
+    if (!rate) throw new BadRequestException('Il professionista non ha ancora impostato il prezzo');
 
-    if (professional.userId === clientId) {
-      throw new BadRequestException('Cannot book your own service');
-    }
+    const start = new Date(dto.scheduledAt);
+    const duration = dto.duration ?? 60;
+    const { date, time } = utcToRome(start);
+    const free = await this.professionals.getFreeSlots(pro.id, date, duration);
+    if (!free.includes(time)) throw new ConflictException('Orario non più disponibile, scegline un altro');
 
-    // Calculate price
-    const proService = await this.prisma.proService.findUnique({
-      where: {
-        professionalId_serviceId: {
-          professionalId: dto.professionalId,
-          serviceId: dto.serviceId,
+    const totalPrice = Math.round((rate / 60) * duration * 100) / 100;
+
+    try {
+      return await this.prisma.$transaction(
+        async (tx) => {
+          // Ricontrollo dentro la transazione: due clienti possono premere insieme
+          const near = await tx.booking.findMany({
+            where: {
+              professionalId: pro.id,
+              status: { in: ACTIVE_STATUSES },
+              scheduledAt: { gt: new Date(start.getTime() - 86_400_000), lt: new Date(start.getTime() + duration * 60_000) },
+            },
+          });
+          if (near.some((b) => b.scheduledAt.getTime() + b.duration * 60_000 > start.getTime())) {
+            throw new ConflictException('Orario non più disponibile, scegline un altro');
+          }
+          return tx.booking.create({
+            data: {
+              clientId, professionalId: pro.id, serviceId: dto.serviceId,
+              scheduledAt: start, duration, totalPrice, notes: dto.notes, address: dto.address,
+              ...(this.payments.isSimulated() ? { payment: { create: this.payments.simulatedHold(totalPrice) } } : {}),
+            },
+            include: { professional: { include: { user: { select: PERSON } } }, service: true, payment: true },
+          });
         },
-      },
-    });
-
-    const hourlyRate = proService?.customRate || professional.hourlyRate || 0;
-    const duration = dto.duration || 60;
-    const totalPrice = (hourlyRate / 60) * duration;
-
-    return this.prisma.booking.create({
-      data: {
-        clientId,
-        professionalId: dto.professionalId,
-        serviceId: dto.serviceId,
-        scheduledAt: new Date(dto.scheduledAt),
-        duration,
-        totalPrice,
-        notes: dto.notes,
-        address: dto.address,
-      },
-      include: {
-        professional: {
-          include: { user: { select: { firstName: true, lastName: true } } },
-        },
-        service: true,
-      },
-    });
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      );
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2034') {
+        throw new ConflictException('Orario non più disponibile, scegline un altro');
+      }
+      throw e;
+    }
   }
 
-  async findClientBookings(clientId: string) {
+  findClientBookings(clientId: string) {
     return this.prisma.booking.findMany({
       where: { clientId },
       include: {
-        professional: {
-          include: { user: { select: { firstName: true, lastName: true, avatarUrl: true } } },
-        },
-        service: true,
-        payment: true,
+        professional: { select: { id: true, user: { select: PERSON } } },
+        service: true, payment: true, review: true,
       },
       orderBy: { scheduledAt: 'desc' },
     });
   }
 
   async findProfessionalBookings(userId: string) {
-    const profile = await this.prisma.professionalProfile.findUnique({
-      where: { userId },
-    });
+    const profile = await this.prisma.professionalProfile.findUnique({ where: { userId } });
+    if (!profile) throw new NotFoundException('Profilo professionista non trovato');
 
-    if (!profile) {
-      throw new NotFoundException('Professional profile not found');
-    }
-
-    return this.prisma.booking.findMany({
+    const rows = await this.prisma.booking.findMany({
       where: { professionalId: profile.id },
-      include: {
-        client: { select: { firstName: true, lastName: true, avatarUrl: true, phone: true } },
-        service: true,
-        payment: true,
-      },
+      include: { client: { select: { ...PERSON, phone: true } }, service: true, payment: true, review: true },
       orderBy: { scheduledAt: 'desc' },
     });
+    // Indirizzo e telefono si vedono solo dopo aver accettato
+    return rows.map((b) =>
+      ['PENDING', 'CANCELLED'].includes(b.status)
+        ? { ...b, address: null, client: { ...b.client, phone: null, lastName: `${b.client.lastName.charAt(0)}.` } }
+        : b,
+    );
   }
 
   async updateStatus(bookingId: string, userId: string, status: BookingStatus) {
-    const booking = await this.prisma.booking.findUnique({
-      where: { id: bookingId },
-      include: { professional: true },
-    });
+    const booking = await this.prisma.booking.findUnique({ where: { id: bookingId }, include: { professional: true, payment: true } });
+    if (!booking) throw new NotFoundException('Prenotazione non trovata');
 
-    if (!booking) {
-      throw new NotFoundException('Booking not found');
+    const by = booking.clientId === userId ? 'client' : booking.professional.userId === userId ? 'pro' : null;
+    if (!by) throw new ForbiddenException('Non è una tua prenotazione');
+    if (!canMove(booking.status, status, by)) throw new BadRequestException('Operazione non consentita in questo momento');
+    if (status === 'COMPLETED' && booking.scheduledAt > new Date()) {
+      throw new BadRequestException("Puoi concludere il lavoro solo dopo l'orario di inizio");
+    }
+    if (status === 'DISPUTED' && booking.payment?.status === 'RELEASED') {
+      throw new BadRequestException('I soldi sono già stati sbloccati');
     }
 
-    // Validate permissions based on status transition
-    const isClient = booking.clientId === userId;
-    const isPro = booking.professional.userId === userId;
+    // La condizione sullo stato evita che due richieste contemporanee passino entrambe
+    const { count } = await this.prisma.booking.updateMany({ where: { id: bookingId, status: booking.status }, data: { status } });
+    if (!count) throw new ConflictException('La prenotazione è appena cambiata, ricarica la pagina');
+    if (status === 'CANCELLED' && booking.payment) await this.payments.refundForCancellation(bookingId);
 
-    if (!isClient && !isPro) {
-      throw new ForbiddenException('Not authorized');
-    }
-
-    // Status transition rules
-    const allowed = this.isTransitionAllowed(booking.status, status, isClient);
-    if (!allowed) {
-      throw new BadRequestException(
-        `Cannot transition from ${booking.status} to ${status}`,
-      );
-    }
-
-    return this.prisma.booking.update({
-      where: { id: bookingId },
-      data: { status },
-    });
+    return this.prisma.booking.findUnique({ where: { id: bookingId }, include: { service: true, payment: true, review: true } });
   }
 
-  private isTransitionAllowed(
-    current: BookingStatus,
-    next: BookingStatus,
-    isClient: boolean,
-  ): boolean {
-    const transitions: Record<string, { status: BookingStatus; byClient: boolean }[]> = {
-      PENDING: [
-        { status: BookingStatus.ACCEPTED, byClient: false },
-        { status: BookingStatus.CANCELLED, byClient: true },
-        { status: BookingStatus.CANCELLED, byClient: false },
-      ],
-      ACCEPTED: [
-        { status: BookingStatus.IN_PROGRESS, byClient: false },
-        { status: BookingStatus.CANCELLED, byClient: true },
-        { status: BookingStatus.CANCELLED, byClient: false },
-      ],
-      IN_PROGRESS: [
-        { status: BookingStatus.COMPLETED, byClient: false },
-        { status: BookingStatus.DISPUTED, byClient: true },
-      ],
-    };
+  async review(bookingId: string, userId: string, dto: CreateReviewDto) {
+    const booking = await this.prisma.booking.findUnique({ where: { id: bookingId }, include: { review: true } });
+    if (!booking) throw new NotFoundException('Prenotazione non trovata');
+    if (booking.clientId !== userId) throw new ForbiddenException('Può recensire solo il cliente');
+    if (booking.status !== 'COMPLETED') throw new BadRequestException('Puoi recensire solo un lavoro concluso');
+    if (booking.review) throw new ConflictException('Hai già lasciato una recensione');
 
-    const allowed = transitions[current] || [];
-    return allowed.some((t) => t.status === next && t.byClient === isClient);
+    return this.prisma.review.create({
+      data: { bookingId, reviewerId: userId, professionalId: booking.professionalId, rating: dto.rating, comment: dto.comment },
+    });
   }
 }

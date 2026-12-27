@@ -1,11 +1,18 @@
-import { IsString, IsNumber, IsOptional, Min, Max } from 'class-validator';
+import { IsEnum, IsString, IsNumber, IsOptional, Min, Max } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ServiceCategory } from '@prisma/client';
 import { Type } from 'class-transformer';
 
 export class SearchProfessionalsDto {
-  @ApiProperty({ description: 'Service ID to search for' })
+  @ApiPropertyOptional()
   @IsString()
-  serviceId: string;
+  @IsOptional()
+  serviceId?: string;
+
+  @ApiPropertyOptional({ enum: ServiceCategory })
+  @IsEnum(ServiceCategory)
+  @IsOptional()
+  category?: ServiceCategory;
 
   @ApiProperty({ example: 48.8566 })
   @IsNumber()

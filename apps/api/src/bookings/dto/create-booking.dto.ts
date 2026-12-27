@@ -1,4 +1,4 @@
-import { IsString, IsDateString, IsOptional, IsNumber, Min } from 'class-validator';
+import { IsString, IsDateString, IsOptional, IsInt, Max, MaxLength, Min } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateBookingDto {
@@ -15,18 +15,21 @@ export class CreateBookingDto {
   scheduledAt: string;
 
   @ApiPropertyOptional({ example: 60, description: 'Duration in minutes' })
-  @IsNumber()
+  @IsInt()
   @IsOptional()
-  @Min(15)
+  @Min(30)
+  @Max(480)
   duration?: number;
 
   @ApiPropertyOptional({ example: 'Please bring your own cleaning supplies' })
   @IsString()
+  @MaxLength(500)
   @IsOptional()
   notes?: string;
 
   @ApiPropertyOptional({ example: '123 Rue de Paris' })
   @IsString()
+  @MaxLength(500)
   @IsOptional()
   address?: string;
 }

@@ -72,8 +72,7 @@ export class StripeService implements OnModuleInit {
     professionalStripeAccountId: string,
     metadata: Record<string, string>,
   ): Promise<Stripe.PaymentIntent> {
-    // Platform fee = 15% commission
-    const platformFee = Math.round(amount * 0.15);
+    const platformFee = Math.round(amount * 0.1); // vedi PLATFORM_FEE
 
     const paymentIntent = await this.stripe.paymentIntents.create({
       amount, // in cents

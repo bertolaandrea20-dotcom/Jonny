@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { SendMessageDto } from './dto/send-message.dto';
 
@@ -62,8 +62,8 @@ export class MessagesService {
           { senderId: partnerId, receiverId: userId },
         ],
       },
-      orderBy: { createdAt: 'asc' },
-      take,
+      orderBy: { createdAt: 'desc' },
+      take: Math.min(take || 50, 100),
       skip,
       include: {
         sender: {
@@ -72,7 +72,7 @@ export class MessagesService {
       },
     });
 
-    return messages.map((msg) => ({
+    return messages.reverse().map((msg) => ({
       id: msg.id,
       text: msg.content,
       sent: msg.senderId === userId,
@@ -83,6 +83,21 @@ export class MessagesService {
   }
 
   async sendMessage(senderId: string, dto: SendMessageDto) {
+    if (senderId === dto.receiverId) throw new BadRequestException('Non puoi scrivere a te stesso');
+    const [sender, receiver] = await Promise.all([
+      this.prisma.user.findUnique({ where: { id: senderId }, select: { role: true } }),
+      this.prisma.user.findUnique({ where: { id: dto.receiverId }, select: { role: true, isActive: true } }),
+    ]);
+    if (!sender || !receiver?.isActive) throw new NotFoundException('Utente non trovato');
+    // Il cliente può scrivere per primo a un professionista; il professionista solo a chi l'ha contattato o prenotato.
+    if (receiver.role !== 'PROFESSIONAL') {
+      const [wrote, booked] = await Promise.all([
+        this.prisma.message.count({ where: { senderId: dto.receiverId, receiverId: senderId } }),
+        this.prisma.booking.count({ where: { clientId: dto.receiverId, professional: { userId: senderId } } }),
+      ]);
+      if (!wrote && !booked) throw new ForbiddenException('Puoi scrivere solo ai tuoi clienti');
+    }
+
     const message = await this.prisma.message.create({
       data: {
         senderId,

@@ -1,9 +1,10 @@
-import { IsString, IsOptional, IsNumber, Min, Max } from 'class-validator';
+import { IsString, MaxLength, IsOptional, IsNumber, Min, Max } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UpdateProfessionalProfileDto {
   @ApiPropertyOptional({ example: 'Experienced tutor with 5 years of experience' })
   @IsString()
+  @MaxLength(600)
   @IsOptional()
   bio?: string;
 
@@ -24,6 +25,7 @@ export class UpdateProfessionalProfileDto {
   @ApiPropertyOptional({ example: 25.0, description: 'Hourly rate in EUR' })
   @IsNumber()
   @IsOptional()
-  @Min(0)
+  @Min(5)
+  @Max(200)
   hourlyRate?: number;
 }

@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import { IsNotEmpty, IsString, MaxLength, IsUUID } from 'class-validator';
 
 export class SendMessageDto {
   @IsUUID()
@@ -7,5 +7,6 @@ export class SendMessageDto {
 
   @IsString()
   @IsNotEmpty()
+  @MaxLength(2000)
   content: string;
 }

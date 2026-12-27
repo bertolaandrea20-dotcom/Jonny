@@ -5,7 +5,8 @@ import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { BookingsService } from './bookings.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { BookingStatus } from '@prisma/client';
+import { UpdateStatusDto } from './dto/update-status.dto';
+import { CreateReviewDto } from './dto/create-review.dto';
 
 @ApiTags('Bookings')
 @Controller('bookings')
@@ -37,8 +38,14 @@ export class BookingsController {
   updateStatus(
     @Param('id') id: string,
     @Request() req: any,
-    @Body() body: { status: BookingStatus },
+    @Body() body: UpdateStatusDto,
   ) {
     return this.bookingsService.updateStatus(id, req.user.sub, body.status);
+  }
+
+  @Post(':id/review')
+  @ApiOperation({ summary: 'Recensione del cliente a lavoro concluso' })
+  review(@Param('id') id: string, @Request() req: any, @Body() dto: CreateReviewDto) {
+    return this.bookingsService.review(id, req.user.sub, dto);
   }
 }

@@ -1,60 +1,46 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search, Star, Shield, TrendingUp, Euro, Users, Clock,
+  Search, Star, TrendingUp, Euro, Users, Clock,
   CheckCircle2, ChevronDown, ChevronUp, ArrowRight, Sparkles,
-  MapPin, MessageCircle, Calendar, Zap, Heart, Globe,
+  Calendar,
 } from 'lucide-react';
 
-// ─── Google Sheets Integration ───
-// ISTRUZIONI PER COLLEGARE GOOGLE SHEETS:
-//
-// 1. Crea un Google Sheet con colonne: Timestamp | Nome | Email | Ruolo
-// 2. Vai su Estensioni > Apps Script
-// 3. Incolla questo codice:
-//
-// function doPost(e) {
-//   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-//   var data = JSON.parse(e.postData.contents);
-//   sheet.appendRow([data.timestamp, data.name, data.email, data.role]);
-//   return ContentService.createTextOutput(JSON.stringify({result: 'ok'}))
-//     .setMimeType(ContentService.MimeType.JSON);
-// }
-//
-// 4. Pubblica: Deploy > New deployment > Web app > "Chiunque" > Pubblica
-// 5. Copia l'URL e incollalo qui sotto:
+// Indirizzo della Web App di Google Apps Script che scrive nel foglio "Iscritti".
+// Istruzioni e codice: apps/web/WAITLIST.md
+// Finché è vuoto il modulo mostra un errore: nessuno deve credere di essersi iscritto se non è vero.
 const GOOGLE_SCRIPT_URL = '';
-// Se vuoto, il form funziona in modalità demo (mostra successo senza inviare)
+
+const SERVICES = ['Pulizie', 'Ripetizioni', 'Pet sitting', 'Babysitting', 'Cura della persona', 'Altro'];
 
 const FEATURES_CLIENT = [
-  { icon: Search, title: 'Cerca', desc: 'Trova professionisti verificati nella tua zona in pochi secondi' },
-  { icon: Shield, title: 'Sicuro', desc: 'Pagamento in escrow, identità verificate e recensioni reali' },
-  { icon: Calendar, title: 'Prenota', desc: 'Scegli data, ora e servizio. Conferma istantanea' },
-  { icon: Star, title: 'Recensisci', desc: 'Recensioni bidirezionali per una community di fiducia' },
+  { icon: Search, title: 'Scegli', desc: 'Scorri i profili con uno swipe o guarda la lista' },
+  { icon: Calendar, title: 'Prenota', desc: 'Giorno e ora li decidi tu, a casa tua' },
+  { icon: Euro, title: 'Prezzi chiari', desc: 'Vedi quanto costa prima di prenotare' },
+  { icon: Star, title: 'Recensioni', desc: 'Scegli in base a chi ha già provato' },
 ];
 
 const FEATURES_PRO = [
-  { icon: Users, title: 'Clienti', desc: 'Ricevi richieste da clienti verificati nella tua zona' },
-  { icon: Euro, title: 'Guadagna', desc: 'Tariffa trasparente, pagamento sicuro, zero sorprese' },
-  { icon: TrendingUp, title: 'Cresci', desc: 'Insights premium e analytics per far crescere la tua attività' },
-  { icon: Zap, title: 'Visibilità', desc: 'Profilo in evidenza, badge verificato e matching intelligente' },
+  { icon: Users, title: 'Clienti', desc: 'Ricevi richieste dalla tua zona' },
+  { icon: Clock, title: 'I tuoi orari', desc: 'Lavori solo quando sei disponibile' },
+  { icon: Euro, title: 'I tuoi prezzi', desc: 'Le tariffe le decidi tu' },
+  { icon: TrendingUp, title: 'Il tuo profilo', desc: 'Foto, lavori fatti e recensioni in un posto solo' },
 ];
 
 const STEPS = [
-  { num: '01', title: 'Registrati', desc: 'Crea il tuo profilo in 2 minuti, gratis', icon: '👤' },
-  { num: '02', title: 'Cerca o Ricevi', desc: 'Trova professionisti o ricevi richieste dai clienti', icon: '🔍' },
-  { num: '03', title: 'Prenota & Paga', desc: 'Pagamento sicuro in escrow, rilasciato dopo il servizio', icon: '💳' },
-  { num: '04', title: 'Recensisci', desc: 'Entrambi lasciano una recensione. La fiducia cresce', icon: '⭐' },
+  { num: '01', title: 'Registrati', desc: 'Nome, email e servizio che ti interessa. Trenta secondi.', icon: '✍️' },
+  { num: '02', title: 'Ti avvisiamo', desc: 'Appena siamo live a Milano ricevi una email.', icon: '📬' },
+  { num: '03', title: 'Entri per primo', desc: 'Chi è in lista prova Service to U prima degli altri.', icon: '🚪' },
 ];
 
 const FAQS = [
-  { q: 'Quanto costa usare Service to U?', a: 'Per i clienti è completamente gratuito. Per i professionisti, applichiamo una commissione del 15% sulle prenotazioni. Il piano Premium a €14.99/mese offre visibilità extra e zero commissioni sulle prime 5 prenotazioni mensili.' },
-  { q: 'Come vengono verificati i professionisti?', a: 'Ogni professionista passa un processo di verifica in 5 step: email, telefono, documento d\'identità, selfie di verifica e prova di residenza. Solo i profili completamente verificati ottengono il badge verde.' },
-  { q: 'Il pagamento è sicuro?', a: 'Sì. Utilizziamo un sistema di escrow: il pagamento viene trattenuto fino al completamento del servizio. Solo dopo la conferma del cliente, il professionista riceve il compenso. In caso di problemi, hai sempre diritto a un rimborso.' },
-  { q: 'Quando sarà disponibile nella mia città?', a: 'Stiamo lanciando inizialmente a Milano, Roma e Torino. Iscriviti alla waitlist per essere tra i primi a sapere quando arriveremo nella tua città e per ottenere un accesso anticipato con vantaggi esclusivi.' },
+  { q: 'Service to U è già attivo?', a: 'Non ancora. Lo stiamo costruendo e vogliamo capire quali servizi servono di più.' },
+  { q: 'Registrarsi costa qualcosa?', a: 'No. La registrazione è gratuita e non ti impegna a nulla. Prezzi e commissioni saranno comunicati prima del lancio.' },
+  { q: 'In quale città partite?', a: 'Vogliamo partire da Milano. Se vivi altrove registrati lo stesso: ci aiuti a scegliere la prossima città.' },
+  { q: 'Cosa fate con i miei dati?', a: 'Li usiamo per avvisarti del lancio e capire quali servizi interessano. Puoi chiedere la cancellazione quando vuoi.' },
 ];
 
 const CATEGORIES = [
@@ -67,41 +53,45 @@ const CATEGORIES = [
 ];
 
 export default function LandingPage() {
-  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('CLIENT');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [service, setService] = useState('');
+  const [zone, setZone] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !name) return;
+    if (!email || !name || !service || !consent) return;
 
     setSubmitting(true);
+    setError('');
 
     try {
-      if (GOOGLE_SCRIPT_URL) {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            timestamp: new Date().toISOString(),
-            name,
-            email,
-            role,
-          }),
-        });
-      }
+      if (!GOOGLE_SCRIPT_URL) throw new Error('waitlist not configured');
+      const params = new URLSearchParams(window.location.search);
+      // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce.
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name, email, role, service, zone,
+          source: params.get('utm_source') || 'diretto',
+          video: params.get('utm_content') || '',
+        }),
+      });
+      const data = await res.json();
+      if (data.result !== 'ok') throw new Error('not saved');
+      setSubmitted(true);
     } catch {
-      // Silently fail — no-cors mode doesn't return readable response
+      setError('Registrazione non riuscita. Riprova tra poco.');
+    } finally {
+      setSubmitting(false);
     }
-
-    // Always show success (no-cors doesn't allow reading response)
-    setSubmitted(true);
-    setSubmitting(false);
   };
 
   const scrollToForm = () => {
@@ -126,17 +116,17 @@ export default function LandingPage() {
             >
               <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full mb-6">
                 <Sparkles size={14} className="text-white" />
-                <span className="text-white/90 text-xs font-semibold">Lancio 2026 — Iscriviti ora</span>
+                <span className="text-white/90 text-xs font-semibold">Presto a Milano</span>
               </div>
 
               <h1 className="text-4xl font-extrabold text-white tracking-tight leading-tight">
                 Service to U
               </h1>
               <p className="text-lg text-white/90 mt-3 font-medium leading-relaxed">
-                I servizi di cui hai bisogno,<br />a portata di tap.
+                Hai un problema in casa?<br />Fai swipe, arriva chi lo risolve.
               </p>
               <p className="text-sm text-white/70 mt-2 max-w-xs mx-auto">
-                Pulizie, ripetizioni, babysitting, benessere e molto altro. Professionisti verificati, vicino a te.
+                Pulizie, ripetizioni, pet sitting, babysitting. Registrati e ti avvisiamo appena siamo live.
               </p>
 
               <div className="flex gap-3 justify-center mt-8">
@@ -144,14 +134,8 @@ export default function LandingPage() {
                   onClick={scrollToForm}
                   className="bg-white text-primary-600 font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-primary-800/20 active:scale-[0.97] transition-transform text-sm flex items-center gap-2"
                 >
-                  Unisciti alla waitlist
+                  Avvisami al lancio
                   <ArrowRight size={16} />
-                </button>
-                <button
-                  onClick={() => router.push('/login')}
-                  className="bg-white/20 backdrop-blur-sm text-white font-semibold px-6 py-3.5 rounded-2xl border border-white/30 active:scale-[0.97] transition-transform text-sm"
-                >
-                  Prova la demo
                 </button>
               </div>
             </motion.div>
@@ -174,31 +158,6 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ─── SOCIAL PROOF ─── */}
-      <section className="px-5 mt-10">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-3 gap-3"
-          >
-            <div className="text-center p-4 rounded-2xl bg-gradient-to-br from-primary-50 to-orange-50 border border-primary-100/50">
-              <p className="text-2xl font-extrabold text-primary-600">500+</p>
-              <p className="text-[11px] text-gray-500 font-medium mt-1">Professionisti in attesa</p>
-            </div>
-            <div className="text-center p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-100/50">
-              <p className="text-2xl font-extrabold text-amber-600">14</p>
-              <p className="text-[11px] text-gray-500 font-medium mt-1">Categorie di servizi</p>
-            </div>
-            <div className="text-center p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100/50">
-              <p className="text-2xl font-extrabold text-emerald-600">4.8⭐</p>
-              <p className="text-[11px] text-gray-500 font-medium mt-1">Rating medio demo</p>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -322,9 +281,9 @@ export default function LandingPage() {
                   exit={{ opacity: 0, scale: 0.95 }}
                 >
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-extrabold text-white">Unisciti alla waitlist</h2>
+                    <h2 className="text-xl font-extrabold text-white">Registrati, ti avvisiamo appena siamo live</h2>
                     <p className="text-sm text-white/80 mt-1">
-                      Sii tra i primi ad accedere. Niente spam, promesso.
+                      Trenta secondi. Una email al lancio, niente spam.
                     </p>
                   </div>
 
@@ -352,12 +311,34 @@ export default function LandingPage() {
                     >
                       <option value="CLIENT">Sono un cliente</option>
                       <option value="PROFESSIONAL">Sono un professionista</option>
-                      <option value="BUSINESS">Rappresento un'azienda</option>
                     </select>
+                    <select
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      required
+                      aria-label="Servizio che ti interessa"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50 appearance-none"
+                    >
+                      <option value="" disabled>{role === 'CLIENT' ? 'Quale servizio ti serve di più?' : 'Quale servizio offri?'}</option>
+                      {SERVICES.map((x) => <option key={x} value={x}>{x}</option>)}
+                    </select>
+                    <input
+                      type="text"
+                      value={zone}
+                      onChange={(e) => setZone(e.target.value)}
+                      placeholder="Quartiere o città (facoltativo)"
+                      aria-label="Quartiere o città"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 placeholder-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/50"
+                    />
+                    <label className="flex items-start gap-3 text-xs text-white text-left leading-relaxed py-1">
+                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-0.5 w-5 h-5 flex-shrink-0 accent-gray-900" />
+                      <span>Voglio essere avvisato del lancio via email. Ho letto l&apos;<Link href="/privacy" className="underline font-semibold">informativa privacy</Link>.</span>
+                    </label>
+                    {error && <p role="alert" className="text-sm font-semibold text-gray-900 bg-white rounded-2xl px-4 py-3">{error}</p>}
 
                     <button
                       type="submit"
-                      disabled={submitting || !email || !name}
+                      disabled={submitting || !email || !name || !service || !consent}
                       className="w-full bg-gray-900 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.97] transition-all text-sm flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       {submitting ? (
@@ -365,15 +346,11 @@ export default function LandingPage() {
                       ) : (
                         <>
                           <Sparkles size={16} />
-                          Iscrivimi alla waitlist
+                          Avvisami al lancio
                         </>
                       )}
                     </button>
                   </form>
-
-                  <p className="text-[11px] text-white/60 text-center mt-3">
-                    Iscrivendoti accetti di ricevere aggiornamenti su Service to U
-                  </p>
                 </motion.div>
               ) : (
                 <motion.div
@@ -388,15 +365,8 @@ export default function LandingPage() {
                   </div>
                   <h3 className="text-xl font-extrabold text-white">Sei dentro! 🎉</h3>
                   <p className="text-sm text-white/80 mt-2 max-w-xs mx-auto">
-                    Ti abbiamo aggiunto alla waitlist. Riceverai un'email quando Service to U sarà disponibile nella tua zona.
+                    Sei in lista. Ti scriviamo appena Service to U è live.
                   </p>
-                  <button
-                    onClick={() => router.push('/login')}
-                    className="mt-6 bg-white text-primary-600 font-bold px-6 py-3 rounded-2xl shadow-lg active:scale-[0.97] transition-transform text-sm inline-flex items-center gap-2"
-                  >
-                    Prova la demo intanto
-                    <ArrowRight size={16} />
-                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -453,26 +423,20 @@ export default function LandingPage() {
       <footer className="bg-gray-900 px-5 py-10 rounded-t-3xl mt-4">
         <div className="max-w-lg mx-auto text-center">
           <h3 className="text-lg font-extrabold text-white">Service to U</h3>
-          <p className="text-sm text-gray-400 mt-1">I servizi di cui hai bisogno, a portata di tap.</p>
+          <p className="text-sm text-gray-400 mt-1">Fai swipe, arriva chi risolve.</p>
 
           <div className="flex justify-center gap-4 mt-6">
             <button
               onClick={scrollToForm}
               className="bg-primary-500 text-white font-semibold px-5 py-2.5 rounded-2xl text-sm active:scale-[0.97] transition-transform"
             >
-              Waitlist
-            </button>
-            <button
-              onClick={() => router.push('/login')}
-              className="bg-gray-800 text-gray-300 font-semibold px-5 py-2.5 rounded-2xl text-sm border border-gray-700 active:scale-[0.97] transition-transform"
-            >
-              Demo
+              Avvisami
             </button>
           </div>
 
           <div className="mt-8 pt-6 border-t border-gray-800">
             <p className="text-xs text-gray-500">
-              © 2026 Service to U. Tutti i diritti riservati.
+              © Service to U, progetto in fase di sviluppo · <Link href="/privacy" className="underline">Privacy</Link>
             </p>
           </div>
         </div>

@@ -1,9 +1,13 @@
 import {
   Injectable, NotFoundException, BadRequestException, ForbiddenException,
 } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { StripeService } from './stripe.service';
 import { BookingStatus, PaymentStatus } from '@prisma/client';
+
+/** 10% come da concept. Da confermare prima di incassare davvero. */
+export const PLATFORM_FEE = 0.1;
 
 @Injectable()
 export class PaymentsService {
@@ -11,6 +15,29 @@ export class PaymentsService {
     private prisma: PrismaService,
     private stripeService: StripeService,
   ) {}
+
+  /** Senza Stripe configurato i pagamenti sono simulati: nessun denaro reale viene mosso. */
+  isSimulated() {
+    return !this.stripeService.isConfigured();
+  }
+
+  simulatedHold(amount: number) {
+    return { amount, currency: 'EUR', stripePaymentId: `pi_demo_${randomUUID()}`, status: PaymentStatus.HELD };
+  }
+
+  /** Chiamato quando una prenotazione viene annullata o rifiutata. */
+  async refundForCancellation(bookingId: string) {
+    const payment = await this.prisma.payment.findUnique({ where: { bookingId } });
+    if (payment && payment.status !== PaymentStatus.REFUNDED) await this.refund(bookingId);
+  }
+
+  private async assertParty(userId: string, bookingId: string, who: 'client' | 'any') {
+    const b = await this.prisma.booking.findUnique({ where: { id: bookingId }, include: { professional: true } });
+    if (!b) throw new NotFoundException('Prenotazione non trovata');
+    if (b.clientId !== userId && (who === 'client' || b.professional.userId !== userId)) {
+      throw new ForbiddenException('Non è una tua prenotazione');
+    }
+  }
 
   /**
    * Step 1: Professional connects their Stripe account.
@@ -181,7 +208,10 @@ export class PaymentsService {
   /**
    * Step 3: Release escrow — capture payment when service is completed.
    */
-  async releasePayment(bookingId: string) {
+  async releasePayment(userId: string, bookingId: string) {
+    // Solo il cliente può sbloccare i soldi
+    await this.assertParty(userId, bookingId, 'client');
+
     const booking = await this.prisma.booking.findUnique({
       where: { id: bookingId },
       include: { payment: true },
@@ -221,7 +251,7 @@ export class PaymentsService {
   /**
    * Refund payment when booking is cancelled or disputed.
    */
-  async refundPayment(bookingId: string) {
+  private async refund(bookingId: string) {
     const booking = await this.prisma.booking.findUnique({
       where: { id: bookingId },
       include: { payment: true },
@@ -261,7 +291,8 @@ export class PaymentsService {
   /**
    * Get payment info for a booking.
    */
-  async getBookingPayment(bookingId: string) {
+  async getBookingPayment(userId: string, bookingId: string) {
+    await this.assertParty(userId, bookingId, 'any');
     return this.prisma.payment.findUnique({
       where: { bookingId },
     });
@@ -287,7 +318,7 @@ export class PaymentsService {
 
     const released = bookings.filter(b => b.payment?.status === PaymentStatus.RELEASED);
     const held = bookings.filter(b => b.payment?.status === PaymentStatus.HELD);
-    const platformFeeRate = 0.15;
+    const platformFeeRate = PLATFORM_FEE;
 
     const totalEarned = released.reduce((sum, b) => {
       const gross = b.payment?.amount || 0;

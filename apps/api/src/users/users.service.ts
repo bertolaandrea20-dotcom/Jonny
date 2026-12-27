@@ -57,6 +57,7 @@ export class UsersService {
     return this.prisma.user.update({
       where: { id },
       data: { latitude, longitude },
+      select: { id: true, latitude: true, longitude: true },
     });
   }
 }

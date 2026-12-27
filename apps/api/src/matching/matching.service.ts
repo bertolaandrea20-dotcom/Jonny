@@ -4,6 +4,11 @@ import { SearchProfessionalsDto } from './dto/search.dto';
 
 export interface RankedProfessional {
   profileId: string;
+  serviceId: string;
+  serviceName: string;
+  category: string;
+  zone: string | null;
+  isVerified: boolean;
   userId: string;
   firstName: string;
   lastName: string;
@@ -21,13 +26,18 @@ export interface RankedProfessional {
 export class MatchingService {
   constructor(private prisma: PrismaService) {}
 
-  async searchProfessionals(dto: SearchProfessionalsDto): Promise<RankedProfessional[]> {
+  async searchProfessionals(userId: string, dto: SearchProfessionalsDto): Promise<RankedProfessional[]> {
     const maxDistance = dto.maxDistance || 20;
 
     // Step 1: Find professionals offering this service
     const proServices = await this.prisma.proService.findMany({
-      where: { serviceId: dto.serviceId },
+      where: {
+        ...(dto.serviceId ? { serviceId: dto.serviceId } : {}),
+        ...(dto.category ? { service: { category: dto.category } } : {}),
+        professional: { user: { isActive: true, id: { not: userId } }, availability: { some: {} } },
+      },
       include: {
+        service: true,
         professional: {
           include: {
             user: {
@@ -38,6 +48,7 @@ export class MatchingService {
                 avatarUrl: true,
                 latitude: true,
                 longitude: true,
+                address: true,
               },
             },
             availability: true,
@@ -53,6 +64,9 @@ export class MatchingService {
     for (const ps of proServices) {
       const pro = ps.professional;
       const user = pro.user;
+
+      // Senza prezzo non è prenotabile
+      if (!(ps.customRate ?? pro.hourlyRate)) continue;
 
       // Skip if no location set
       if (user.latitude == null || user.longitude == null) continue;
@@ -89,13 +103,18 @@ export class MatchingService {
 
       results.push({
         profileId: pro.id,
+        serviceId: ps.serviceId,
+        serviceName: ps.service.name,
+        category: ps.service.category,
+        zone: user.address,
+        isVerified: pro.isVerified,
         userId: user.id,
         firstName: user.firstName,
-        lastName: user.lastName,
+        lastName: `${user.lastName.charAt(0)}.`,
         avatarUrl: user.avatarUrl,
         bio: pro.bio,
         age: pro.age,
-        hourlyRate: ps.customRate || pro.hourlyRate,
+        hourlyRate: ps.customRate ?? pro.hourlyRate,
         distance: Math.round(distance * 10) / 10,
         averageRating: avgRating ? Math.round(avgRating * 10) / 10 : null,
         reviewCount: ratings.length,

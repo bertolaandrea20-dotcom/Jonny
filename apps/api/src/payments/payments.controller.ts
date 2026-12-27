@@ -48,8 +48,8 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get payment status for a booking' })
-  getPayment(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.getBookingPayment(bookingId);
+  getPayment(@Request() req: any, @Param('bookingId') bookingId: string) {
+    return this.paymentsService.getBookingPayment(req.user.sub, bookingId);
   }
 
   // ─── Release / Refund ──────────────────────────
@@ -58,17 +58,11 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Release escrow payment to professional (after service completed)' })
-  releasePayment(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.releasePayment(bookingId);
+  releasePayment(@Request() req: any, @Param('bookingId') bookingId: string) {
+    return this.paymentsService.releasePayment(req.user.sub, bookingId);
   }
 
-  @Post('refund/:bookingId')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Refund payment to client (cancelled/disputed)' })
-  refundPayment(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.refundPayment(bookingId);
-  }
+  // Il rimborso non ha un endpoint: parte da solo quando la prenotazione viene annullata.
 
   // ─── Earnings ──────────────────────────────────
 
@@ -102,12 +96,7 @@ export class PaymentsController {
 
     switch (event.type) {
       case 'payment_intent.succeeded':
-        // Payment confirmed — update status to HELD
-        const piSuccess = event.data.object as any;
-        if (piSuccess.metadata?.bookingId) {
-          await this.paymentsService.getBookingPayment(piSuccess.metadata.bookingId);
-          // Payment is now authorized and held
-        }
+        // TODO prima di attivare Stripe: segnare qui il pagamento come HELD
         break;
 
       case 'payment_intent.payment_failed':

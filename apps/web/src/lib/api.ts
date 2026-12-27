@@ -1,5 +1,11 @@
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
+export class ApiError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
 class ApiClient {
   private token: string | null = null;
 
@@ -31,14 +37,17 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const res = await fetch(`${API_BASE}${path}`, {
-      ...options,
-      headers,
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+    } catch {
+      throw new ApiError('Il server non risponde. Se era fermo può servirgli un minuto: riprova.', 0);
+    }
 
     if (!res.ok) {
-      const error = await res.json().catch(() => ({ message: 'Request failed' }));
-      throw new Error(error.message || `HTTP ${res.status}`);
+      const error = await res.json().catch(() => ({}));
+      const message = Array.isArray(error.message) ? 'Controlla i dati inseriti' : error.message;
+      throw new ApiError(res.status === 429 ? 'Troppi tentativi, riprova tra un minuto' : message || 'Qualcosa non ha funzionato, riprova', res.status);
     }
 
     return res.json();
@@ -51,6 +60,9 @@ class ApiClient {
     firstName: string;
     lastName: string;
     role?: 'CLIENT' | 'PROFESSIONAL';
+    address?: string;
+    latitude?: number;
+    longitude?: number;
   }) {
     return this.request<{ accessToken: string; user: any }>('/auth/register', {
       method: 'POST',
@@ -91,28 +103,17 @@ class ApiClient {
   }
 
   // Matching
-  async searchProfessionals(params: {
-    serviceId: string;
-    latitude: number;
-    longitude: number;
-    maxDistance?: number;
-    dayOfWeek?: number;
-    preferredTime?: string;
-  }) {
-    const query = new URLSearchParams();
-    query.set('serviceId', params.serviceId);
-    query.set('latitude', String(params.latitude));
-    query.set('longitude', String(params.longitude));
-    if (params.maxDistance) query.set('maxDistance', String(params.maxDistance));
-    if (params.dayOfWeek !== undefined) query.set('dayOfWeek', String(params.dayOfWeek));
-    if (params.preferredTime) query.set('preferredTime', params.preferredTime);
-
-    return this.request<any[]>(`/matching/search?${query.toString()}`);
+  async searchProfessionals(params: { category: string; latitude: number; longitude: number }) {
+    return this.request<any[]>(`/matching/search?category=${params.category}&latitude=${params.latitude}&longitude=${params.longitude}&maxDistance=20`);
   }
 
   // Professionals
   async getPublicProfile(id: string) {
     return this.request<any>(`/professionals/${id}/public`);
+  }
+
+  async getSlots(id: string, date: string, duration: number) {
+    return this.request<string[]>(`/professionals/${id}/slots?date=${date}&duration=${duration}`);
   }
 
   async getMyProfessionalProfile() {
@@ -176,38 +177,13 @@ class ApiClient {
     });
   }
 
+  async reviewBooking(bookingId: string, rating: number, comment?: string) {
+    return this.request<any>(`/bookings/${bookingId}/review`, { method: 'POST', body: JSON.stringify({ rating, comment }) });
+  }
+
   // Payments
-  async connectStripe(returnUrl: string) {
-    return this.request<{ url: string; accountId: string; demo?: boolean }>('/payments/connect', {
-      method: 'POST',
-      body: JSON.stringify({ returnUrl }),
-    });
-  }
-
-  async getStripeStatus() {
-    return this.request<{ connected: boolean; ready: boolean; demo?: boolean }>('/payments/connect/status');
-  }
-
-  async createBookingPayment(bookingId: string) {
-    return this.request<any>(`/payments/booking/${bookingId}`, {
-      method: 'POST',
-    });
-  }
-
-  async getBookingPayment(bookingId: string) {
-    return this.request<any>(`/payments/booking/${bookingId}`);
-  }
-
   async releasePayment(bookingId: string) {
-    return this.request<any>(`/payments/release/${bookingId}`, {
-      method: 'POST',
-    });
-  }
-
-  async refundPayment(bookingId: string) {
-    return this.request<any>(`/payments/refund/${bookingId}`, {
-      method: 'POST',
-    });
+    return this.request<any>(`/payments/release/${bookingId}`, { method: 'POST' });
   }
 
   async getEarnings() {
@@ -238,12 +214,6 @@ class ApiClient {
     return this.request<any>(`/messages/read/${userId}`, {
       method: 'PATCH',
     });
-  }
-
-  // Jobs
-  async getJobListings(category?: string) {
-    const query = category ? `?category=${category}` : '';
-    return this.request<any[]>(`/jobs${query}`);
   }
 }
 

@@ -1,473 +1,131 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/auth-context';
-import { api } from '@/lib/api';
-import { Avatar } from '@/components/avatar';
-import { PageLoading } from '@/components/loading-spinner';
-import { Calendar, Clock, Shield, CreditCard, CheckCircle2, XCircle, AlertTriangle, CalendarDays, Star, X, MessageCircle } from 'lucide-react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Lock, LockOpen, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import { clsx } from 'clsx';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Avatar } from '@/components/avatar';
+import { Empty, ErrorBox, Header, Waiting } from '@/components/ui';
+import { api } from '@/lib/api';
+import { useRequireUser } from '@/lib/auth-context';
+import { euro, when } from '@/lib/zones';
 
-const STATUS_STYLES: Record<string, string> = {
-  PENDING: 'bg-amber-50 text-amber-700 border border-amber-100',
-  ACCEPTED: 'bg-blue-50 text-blue-700 border border-blue-100',
-  IN_PROGRESS: 'bg-violet-50 text-violet-700 border border-violet-100',
-  COMPLETED: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
-  CANCELLED: 'bg-gray-50 text-gray-500 border border-gray-100',
-  DISPUTED: 'bg-red-50 text-red-700 border border-red-100',
+const STATUS: Record<string, [string, string]> = {
+  PENDING: ['In attesa', 'bg-amber-50 text-amber-800'],
+  ACCEPTED: ['Confermata', 'bg-blue-50 text-blue-800'],
+  IN_PROGRESS: ['In corso', 'bg-violet-50 text-violet-800'],
+  COMPLETED: ['Conclusa', 'bg-emerald-50 text-emerald-800'],
+  CANCELLED: ['Annullata', 'bg-gray-100 text-gray-600'],
+  DISPUTED: ['Segnalata', 'bg-red-50 text-red-800'],
 };
 
-const PAYMENT_STYLES: Record<string, { label: string; color: string; icon: any }> = {
-  PENDING: { label: 'Payment Pending', color: 'text-amber-600', icon: Clock },
-  HELD: { label: 'In Escrow', color: 'text-blue-600', icon: Shield },
-  RELEASED: { label: 'Paid', color: 'text-emerald-600', icon: CheckCircle2 },
-  REFUNDED: { label: 'Refunded', color: 'text-gray-500', icon: XCircle },
-};
+function Money({ b, pro }: { b: any; pro: boolean }) {
+  const s = b.payment?.status;
+  if (!s) return null;
+  const amount = euro(b.payment.amount);
+  const text = s === 'HELD' ? (pro ? `${amount} bloccati per te` : `${amount} bloccati`) : s === 'RELEASED' ? (pro ? `${amount} sbloccati per te` : `${amount} al professionista`) : s === 'REFUNDED' ? `${amount} ${pro ? 'restituiti al cliente' : 'restituiti a te'}` : `${amount} in attesa`;
+  const Icon = s === 'HELD' ? Lock : LockOpen;
+  return <p className={clsx('flex items-center gap-2 text-sm font-bold mt-3', s === 'HELD' ? 'text-primary-600' : s === 'RELEASED' ? 'text-emerald-700' : 'text-gray-500')}><Icon size={17} />{text}</p>;
+}
 
-export default function BookingsPage() {
-  const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
-  const [bookings, setBookings] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [actionLoading, setActionLoading] = useState<string | null>(null);
-  const [reviewModal, setReviewModal] = useState<{ bookingId: string; name: string; avatarUrl: string; serviceName: string } | null>(null);
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewComment, setReviewComment] = useState('');
-  const [reviewedBookings, setReviewedBookings] = useState<string[]>(() => {
-    if (typeof window !== 'undefined') {
-      try { return JSON.parse(localStorage.getItem('stu_reviewed_bookings') || '[]'); } catch { return []; }
-    }
-    return [];
-  });
-
-  useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/login');
-      return;
-    }
-    if (user) {
-      const fetchBookings = user.role === 'PROFESSIONAL'
-        ? api.getProfessionalBookings()
-        : api.getClientBookings();
-
-      fetchBookings
-        .then(setBookings)
-        .catch(() => setBookings([]))
-        .finally(() => setLoading(false));
-    }
-  }, [user, authLoading, router]);
-
-  if (authLoading || loading) return <PageLoading />;
-  if (!user) return null;
-
-  const isPro = user.role === 'PROFESSIONAL';
-
-  const handleStatusUpdate = async (bookingId: string, status: string) => {
-    setActionLoading(bookingId);
-    try {
-      await api.updateBookingStatus(bookingId, status);
-      setBookings((prev) =>
-        prev.map((b) => (b.id === bookingId ? { ...b, status } : b)),
-      );
-    } catch (err: any) {
-      alert(err.message);
-    } finally {
-      setActionLoading(null);
-    }
-  };
-
-  const handlePayment = async (bookingId: string) => {
-    setActionLoading(bookingId);
-    try {
-      const result = await api.createBookingPayment(bookingId);
-      setBookings((prev) =>
-        prev.map((b) => (b.id === bookingId ? { ...b, payment: result.payment } : b)),
-      );
-    } catch (err: any) {
-      alert(err.message);
-    } finally {
-      setActionLoading(null);
-    }
-  };
-
-  const handleReleasePayment = async (bookingId: string) => {
-    setActionLoading(bookingId);
-    try {
-      const payment = await api.releasePayment(bookingId);
-      setBookings((prev) =>
-        prev.map((b) => (b.id === bookingId ? { ...b, payment } : b)),
-      );
-    } catch (err: any) {
-      alert(err.message);
-    } finally {
-      setActionLoading(null);
-    }
-  };
-
-  const handleSubmitReview = (bookingId: string) => {
-    const updated = [...reviewedBookings, bookingId];
-    setReviewedBookings(updated);
-    localStorage.setItem('stu_reviewed_bookings', JSON.stringify(updated));
-    setReviewModal(null);
-    setReviewRating(5);
-    setReviewComment('');
-  };
-
-  const openReviewModal = (booking: any) => {
-    const other = isPro ? booking.client : booking.professional?.user;
-    setReviewModal({
-      bookingId: booking.id,
-      name: other ? `${other.firstName} ${other.lastName}` : 'Unknown',
-      avatarUrl: other?.avatarUrl,
-      serviceName: booking.service?.name || '',
-    });
-    setReviewRating(5);
-    setReviewComment('');
-  };
-
+function Review({ id, onDone }: { id: string; onDone: () => void }) {
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [error, setError] = useState('');
+  const send = () => api.reviewBooking(id, rating, comment || undefined).then(onDone).catch((e) => setError(e.message));
   return (
-    <div className="animate-fade-up">
-      {/* Header */}
-      <div className="gradient-hero-soft px-5 pt-10 pb-6">
-        <div className="max-w-lg mx-auto">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                {isPro ? 'Incoming Requests' : 'My Bookings'}
-              </h1>
-              <p className="text-sm text-gray-500 mt-1">
-                {isPro ? 'Manage your service requests' : 'Track your booked services'}
-              </p>
-            </div>
-            {!isPro && (
-              <button
-                onClick={() => router.push('/calendar')}
-                className="p-2.5 rounded-xl bg-white shadow-sm border border-gray-100 hover:shadow-md transition-all"
-                title="Vista calendario"
-              >
-                <CalendarDays size={20} className="text-primary-600" />
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="page-container -mt-2">
-        {bookings.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-              <span className="text-4xl">📅</span>
-            </div>
-            <p className="text-gray-700 font-semibold">No bookings yet</p>
-            <p className="text-gray-400 text-sm mt-1">Your bookings will appear here</p>
-            {!isPro && (
-              <button
-                onClick={() => router.push('/search')}
-                className="btn-primary mt-6"
-              >
-                Find a Professional
-              </button>
-            )}
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {bookings.map((booking) => {
-              const other = isPro ? booking.client : booking.professional?.user;
-              const otherName = other
-                ? `${other.firstName} ${other.lastName}`
-                : 'Unknown';
-              const date = new Date(booking.scheduledAt);
-              const payment = booking.payment;
-              const paymentInfo = payment ? PAYMENT_STYLES[payment.status] : null;
-              const isLoading = actionLoading === booking.id;
-
-              return (
-                <div key={booking.id} className="card-elevated p-4">
-                  <div className="flex items-start gap-3">
-                    <Avatar src={other?.avatarUrl} name={otherName} size="md" />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between">
-                        <h3 className="font-semibold text-sm text-gray-900">{otherName}</h3>
-                        <span
-                          className={clsx(
-                            'text-[10px] font-semibold px-2.5 py-0.5 rounded-full',
-                            STATUS_STYLES[booking.status] || 'bg-gray-100',
-                          )}
-                        >
-                          {booking.status}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-500 mt-0.5">
-                        {booking.service?.name}
-                      </p>
-                      <div className="flex items-center gap-3 mt-2 text-xs text-gray-400">
-                        <span className="flex items-center gap-1 bg-gray-50 px-2 py-0.5 rounded-full">
-                          <Calendar size={11} />
-                          {date.toLocaleDateString()}
-                        </span>
-                        <span className="flex items-center gap-1 bg-gray-50 px-2 py-0.5 rounded-full">
-                          <Clock size={11} />
-                          {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center justify-between mt-3">
-                        {booking.totalPrice != null && (
-                          <p className="text-sm font-bold text-accent-600">
-                            {booking.totalPrice.toFixed(2)} EUR
-                          </p>
-                        )}
-                        {paymentInfo && (
-                          <span className={`flex items-center gap-1 text-xs font-medium ${paymentInfo.color}`}>
-                            <paymentInfo.icon size={12} />
-                            {paymentInfo.label}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Client Actions */}
-                      {!isPro && (
-                        <>
-                          {booking.status === 'ACCEPTED' && !payment && (
-                            <button
-                              onClick={() => router.push(`/checkout/${booking.id}`)}
-                              className="w-full bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-md shadow-primary-500/20 flex items-center justify-center gap-2 active:scale-[0.97]"
-                            >
-                              <CreditCard size={16} />
-                              {`Paga €${booking.totalPrice?.toFixed(2)}`}
-                            </button>
-                          )}
-
-                          {payment?.status === 'HELD' && booking.status !== 'COMPLETED' && (
-                            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-3 mt-3">
-                              <div className="flex items-start gap-2">
-                                <Shield size={16} className="text-blue-500 mt-0.5 flex-shrink-0" />
-                                <div>
-                                  <p className="text-xs font-semibold text-blue-700">Payment in escrow</p>
-                                  <p className="text-[11px] text-blue-600 mt-0.5">
-                                    Released after service completion.
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {booking.status === 'COMPLETED' && payment?.status === 'HELD' && (
-                            <button
-                              onClick={() => handleReleasePayment(booking.id)}
-                              disabled={isLoading}
-                              className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 active:scale-[0.97]"
-                            >
-                              <CheckCircle2 size={16} />
-                              {isLoading ? 'Releasing...' : 'Confirm & Release Payment'}
-                            </button>
-                          )}
-
-                          {booking.status === 'COMPLETED' && !reviewedBookings.includes(booking.id) && (
-                            <button
-                              onClick={() => openReviewModal(booking)}
-                              className="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-md shadow-amber-200/30 flex items-center justify-center gap-2 active:scale-[0.97]"
-                            >
-                              <Star size={16} />
-                              Lascia una recensione
-                            </button>
-                          )}
-
-                          {booking.status === 'COMPLETED' && reviewedBookings.includes(booking.id) && (
-                            <div className="flex items-center gap-2 mt-3 text-xs text-emerald-600 font-medium">
-                              <CheckCircle2 size={14} />
-                              Recensione inviata
-                            </div>
-                          )}
-
-                          {['PENDING', 'ACCEPTED'].includes(booking.status) && (
-                            <button
-                              onClick={() => handleStatusUpdate(booking.id, 'CANCELLED')}
-                              disabled={isLoading}
-                              className="text-red-400 text-xs font-medium mt-3 hover:text-red-600 transition-colors"
-                            >
-                              Cancel Booking
-                            </button>
-                          )}
-                        </>
-                      )}
-
-                      {/* Professional Actions */}
-                      {isPro && (
-                        <>
-                          {booking.status === 'PENDING' && (
-                            <div className="flex gap-2 mt-3">
-                              <button
-                                onClick={() => handleStatusUpdate(booking.id, 'ACCEPTED')}
-                                disabled={isLoading}
-                                className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold py-2.5 rounded-2xl transition-all shadow-sm active:scale-[0.97]"
-                              >
-                                Accept
-                              </button>
-                              <button
-                                onClick={() => handleStatusUpdate(booking.id, 'CANCELLED')}
-                                disabled={isLoading}
-                                className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 text-sm font-semibold py-2.5 rounded-2xl transition-colors"
-                              >
-                                Decline
-                              </button>
-                            </div>
-                          )}
-
-                          {booking.status === 'ACCEPTED' && !payment && (
-                            <div className="bg-amber-50 border border-amber-100 rounded-2xl p-2.5 mt-3">
-                              <p className="text-[11px] text-amber-700 flex items-center gap-1">
-                                <AlertTriangle size={12} />
-                                Waiting for client payment
-                              </p>
-                            </div>
-                          )}
-
-                          {booking.status === 'ACCEPTED' && payment?.status === 'HELD' && (
-                            <button
-                              onClick={() => handleStatusUpdate(booking.id, 'IN_PROGRESS')}
-                              disabled={isLoading}
-                              className="w-full bg-gradient-to-r from-violet-500 to-purple-500 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-sm active:scale-[0.97]"
-                            >
-                              Start Service
-                            </button>
-                          )}
-
-                          {booking.status === 'IN_PROGRESS' && (
-                            <button
-                              onClick={() => handleStatusUpdate(booking.id, 'COMPLETED')}
-                              disabled={isLoading}
-                              className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-sm active:scale-[0.97]"
-                            >
-                              Mark Completed
-                            </button>
-                          )}
-
-                          {booking.status === 'COMPLETED' && !reviewedBookings.includes(booking.id) && (
-                            <button
-                              onClick={() => openReviewModal(booking)}
-                              className="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-sm font-semibold py-2.5 rounded-2xl mt-3 transition-all shadow-md shadow-amber-200/30 flex items-center justify-center gap-2 active:scale-[0.97]"
-                            >
-                              <Star size={16} />
-                              Recensisci il cliente
-                            </button>
-                          )}
-
-                          {booking.status === 'COMPLETED' && reviewedBookings.includes(booking.id) && (
-                            <div className="flex items-center gap-2 mt-3 text-xs text-emerald-600 font-medium">
-                              <CheckCircle2 size={14} />
-                              Recensione inviata
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Review Modal */}
-      <AnimatePresence>
-        {reviewModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-50 flex items-end justify-center"
-            onClick={() => setReviewModal(null)}
-          >
-            <motion.div
-              initial={{ y: 400 }}
-              animate={{ y: 0 }}
-              exit={{ y: 400 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="bg-white rounded-t-3xl w-full max-w-lg p-6 pb-10"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-5">
-                <h3 className="text-lg font-bold text-gray-900">
-                  {isPro ? 'Recensisci il cliente' : 'Lascia una recensione'}
-                </h3>
-                <button onClick={() => setReviewModal(null)} className="p-2">
-                  <X size={20} />
-                </button>
-              </div>
-
-              {/* Who you're reviewing */}
-              <div className="flex items-center gap-3 mb-5 p-3 bg-gray-50 rounded-2xl">
-                <Avatar src={reviewModal.avatarUrl} name={reviewModal.name} size="md" />
-                <div>
-                  <p className="font-semibold text-sm text-gray-900">{reviewModal.name}</p>
-                  <p className="text-xs text-gray-400">{reviewModal.serviceName}</p>
-                </div>
-              </div>
-
-              {/* Star rating */}
-              <div className="text-center mb-5">
-                <p className="text-sm font-medium text-gray-600 mb-3">Come valuti l'esperienza?</p>
-                <div className="flex justify-center gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      onClick={() => setReviewRating(star)}
-                      className="transition-transform active:scale-90"
-                    >
-                      <Star
-                        size={36}
-                        className={star <= reviewRating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}
-                      />
-                    </button>
-                  ))}
-                </div>
-                <p className="text-xs text-gray-400 mt-2">
-                  {reviewRating === 5 ? 'Eccellente!' : reviewRating === 4 ? 'Molto bene' : reviewRating === 3 ? 'Nella media' : reviewRating === 2 ? 'Sotto le aspettative' : 'Scarso'}
-                </p>
-              </div>
-
-              {/* Comment */}
-              <textarea
-                value={reviewComment}
-                onChange={(e) => setReviewComment(e.target.value)}
-                placeholder={isPro ? 'Racconta la tua esperienza con questo cliente...' : 'Racconta la tua esperienza con questo professionista...'}
-                className="w-full bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-300"
-                rows={3}
-              />
-
-              {/* Quick tags */}
-              <div className="flex flex-wrap gap-2 mt-3 mb-5">
-                {(isPro
-                  ? ['Puntuale', 'Gentile', 'Casa ordinata', 'Pagamento rapido', 'Chiaro nelle richieste']
-                  : ['Puntuale', 'Professionale', 'Consigliato', 'Ottimo lavoro', 'Molto gentile']
-                ).map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => setReviewComment((prev) => prev ? `${prev} ${tag}.` : `${tag}.`)}
-                    className="text-xs bg-primary-50 text-primary-600 px-3 py-1.5 rounded-full font-medium hover:bg-primary-100 transition-colors"
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-
-              {/* Submit */}
-              <button
-                onClick={() => handleSubmitReview(reviewModal.bookingId)}
-                disabled={reviewRating === 0}
-                className="w-full bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold py-3.5 rounded-2xl shadow-md shadow-primary-200/50 active:scale-[0.98] transition-transform flex items-center justify-center gap-2"
-              >
-                <Star size={16} fill="white" />
-                Invia recensione
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="mt-4 bg-gray-50 rounded-2xl p-4">
+      <p className="text-sm font-bold">Com&apos;è andata?</p>
+      <div className="flex gap-1 my-2">{[1, 2, 3, 4, 5].map((n) => <button key={n} onClick={() => setRating(n)} aria-label={`${n} stelle`} className="p-1"><Star size={28} className={n <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'} /></button>)}</div>
+      {rating > 0 && <><textarea className="input-field text-sm" rows={2} maxLength={500} placeholder="Vuoi aggiungere qualcosa?" value={comment} onChange={(e) => setComment(e.target.value)} /><button onClick={send} className="btn-primary w-full mt-2 !py-3">Invia recensione</button></>}
+      <ErrorBox>{error}</ErrorBox>
     </div>
   );
+}
+
+function Bookings() {
+  const router = useRouter();
+  const fresh = useSearchParams().get('nuova');
+  const { user } = useRequireUser();
+  const pro = user?.role === 'PROFESSIONAL';
+  const [list, setList] = useState<any[] | null>(null);
+  const [setup, setSetup] = useState<string[]>([]);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState('');
+
+  const load = useCallback(() => {
+    if (!user) return Promise.resolve();
+    return (pro ? api.getProfessionalBookings() : api.getClientBookings()).then((x) => { setList(x); setError(''); }).catch((e) => setError(e.message));
+  }, [user, pro]);
+
+  useEffect(() => {
+    load();
+    if (pro) api.getMyProfessionalProfile().then((p) => setSetup([!p.services.length && 'aggiungi un servizio con il prezzo', !p.availability.length && 'scegli i tuoi orari'].filter(Boolean) as string[])).catch(() => {});
+    const t = setInterval(load, 20_000);
+    return () => clearInterval(t);
+  }, [load, pro]);
+
+  if (!user || (!list && !error)) return <Waiting />;
+
+  const act = async (id: string, fn: () => Promise<unknown>, ask?: string) => {
+    if (ask && !confirm(ask)) return;
+    setBusy(id);
+    try { await fn(); await load(); } catch (e: any) { setError(e.message); }
+    setBusy('');
+  };
+  const order = ['PENDING', 'ACCEPTED', 'IN_PROGRESS'];
+  const rows = [...(list ?? [])].sort((a, b) => Number(order.includes(b.status)) - Number(order.includes(a.status)) || (order.includes(a.status) ? +new Date(a.scheduledAt) - +new Date(b.scheduledAt) : +new Date(b.scheduledAt) - +new Date(a.scheduledAt)));
+
+  return (
+    <>
+      <Header title={pro ? 'Richieste' : 'Prenotazioni'} sub={pro ? 'Accetti tu, quando vuoi tu.' : 'Tutto quello che hai prenotato.'} />
+      <div className="page-container -mt-3 space-y-3">
+        {fresh && <p className="bg-emerald-50 text-emerald-800 font-semibold text-sm rounded-2xl px-4 py-3">Richiesta inviata. I soldi sono bloccati al sicuro, ora aspettiamo la conferma.</p>}
+        {pro && setup.length > 0 && <Link href="/profile" className="block bg-primary-500 text-white rounded-3xl p-5"><b className="text-lg">I clienti non ti vedono ancora</b><span className="block text-sm mt-1">Per comparire nelle ricerche: {setup.join(' e ')}.</span></Link>}
+        <ErrorBox>{error}</ErrorBox>
+        {list?.length === 0 && <Empty icon={pro ? '📬' : '📅'} title={pro ? 'Nessuna richiesta, per ora' : 'Ancora nessuna prenotazione'} text={pro ? 'Quando un cliente ti sceglie la trovi qui.' : 'Trova chi ti serve in pochi secondi.'} action={pro ? undefined : <button className="btn-primary" onClick={() => router.push('/')}>Cerca un servizio</button>} />}
+        {rows.map((b) => {
+          const o = pro ? b.client : b.professional.user;
+          const off = busy === b.id;
+          const past = new Date(b.scheduledAt) <= new Date();
+          const btn = 'flex-1 rounded-2xl py-3 text-sm font-bold disabled:opacity-50';
+          return (
+            <article key={b.id} className="card-elevated p-4">
+              <div className="flex gap-3">
+                <Avatar src={o.avatarUrl} name={`${o.firstName} ${o.lastName}`} />
+                <div className="flex-1 min-w-0">
+                  <div className="flex justify-between gap-2"><h2 className="font-bold">{b.service.name}</h2><span className={clsx('text-xs font-bold rounded-full px-2.5 py-1 h-fit whitespace-nowrap', STATUS[b.status][1])}>{STATUS[b.status][0]}</span></div>
+                  <p className="text-sm text-gray-600">{o.firstName} {o.lastName}</p>
+                  <p className="text-sm font-semibold mt-1">{when(b.scheduledAt)} · {b.duration / 60} {b.duration === 60 ? 'ora' : 'ore'}</p>
+                </div>
+              </div>
+              <Money b={b} pro={pro} />
+              {b.address && <p className="flex gap-2 text-sm text-gray-600 mt-2"><MapPin size={16} className="flex-shrink-0" />{b.address}</p>}
+              {pro && b.status === 'PENDING' && <p className="text-xs text-gray-500 mt-2">L&apos;indirizzo compare quando accetti.</p>}
+              {pro && b.client.phone && <p className="flex gap-2 text-sm text-gray-600 mt-2"><Phone size={16} />{b.client.phone}</p>}
+              {b.notes && <p className="text-sm text-gray-600 mt-2 bg-gray-50 rounded-xl px-3 py-2">{b.notes}</p>}
+
+              <div className="flex gap-2 mt-4 empty:hidden">
+                {pro && b.status === 'PENDING' && <><button disabled={off} onClick={() => act(b.id, () => api.updateBookingStatus(b.id, 'ACCEPTED'))} className={clsx(btn, 'bg-gray-900 text-white')}>Accetta</button><button disabled={off} onClick={() => act(b.id, () => api.updateBookingStatus(b.id, 'CANCELLED'), 'Rifiuti la richiesta? I soldi tornano al cliente.')} className={clsx(btn, 'bg-gray-100 text-gray-700')}>Rifiuta</button></>}
+                {pro && b.status === 'ACCEPTED' && past && <button disabled={off} onClick={() => act(b.id, () => api.updateBookingStatus(b.id, 'COMPLETED'))} className={clsx(btn, 'bg-gray-900 text-white')}>Lavoro concluso</button>}
+                {!pro && b.status === 'COMPLETED' && b.payment?.status === 'HELD' && <button disabled={off} onClick={() => act(b.id, () => api.releasePayment(b.id))} className={clsx(btn, 'bg-emerald-600 text-white')}>Tutto a posto, sblocca {euro(b.payment.amount)}</button>}
+              </div>
+              <div className="flex justify-between items-center mt-3">
+                {b.status !== 'CANCELLED' ? <button onClick={() => router.push(`/messages/chat?u=${o.id}&n=${encodeURIComponent(o.firstName)}`)} className="flex items-center gap-1.5 text-sm font-semibold text-primary-600 py-1"><MessageCircle size={17} />Scrivi</button> : <span />}
+                {['PENDING', 'ACCEPTED'].includes(b.status) && !(pro && b.status === 'PENDING') && <button disabled={off} onClick={() => act(b.id, () => api.updateBookingStatus(b.id, 'CANCELLED'), pro ? 'Annulli il lavoro? I soldi tornano al cliente.' : 'Annulli la prenotazione? I soldi tornano a te.')} className="text-sm text-gray-500 underline py-1">Annulla</button>}
+                {!pro && b.status === 'COMPLETED' && b.payment?.status === 'HELD' && <button disabled={off} onClick={() => act(b.id, () => api.updateBookingStatus(b.id, 'DISPUTED'), 'Segnali un problema? I soldi restano bloccati finché non lo risolviamo.')} className="text-sm text-gray-500 underline py-1">C&apos;è un problema</button>}
+              </div>
+              {b.review && <p className="text-sm text-gray-600 mt-2">{'★'.repeat(b.review.rating)} {b.review.comment}</p>}
+              {!pro && b.status === 'COMPLETED' && b.payment?.status === 'RELEASED' && !b.review && <Review id={b.id} onDone={load} />}
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export default function BookingsPage() {
+  return <Suspense fallback={<Waiting />}><Bookings /></Suspense>;
 }

@@ -1,11 +1,12 @@
 import {
   Controller, Get, Patch, Post, Delete,
-  Body, Param, UseGuards, Request,
+  Body, Param, Query, UseGuards, Request,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { ProfessionalsService } from './professionals.service';
 import { UpdateProfessionalProfileDto } from './dto/update-profile.dto';
 import { SetAvailabilityDto } from './dto/set-availability.dto';
+import { AddServiceDto } from './dto/add-service.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @ApiTags('Professionals')
@@ -19,6 +20,12 @@ export class ProfessionalsController {
   @ApiOperation({ summary: 'Get professional public profile (no auth required)' })
   getPublicProfile(@Param('id') id: string) {
     return this.professionalsService.getPublicProfile(id);
+  }
+
+  @Get(':id/slots')
+  @ApiOperation({ summary: 'Orari liberi in una data (ora di Roma)' })
+  getSlots(@Param('id') id: string, @Query('date') date = '', @Query('duration') duration = '60') {
+    return this.professionalsService.getFreeSlots(id, date, Number(duration));
   }
 
   // ─── Authenticated endpoints ────────────────────
@@ -54,7 +61,7 @@ export class ProfessionalsController {
   addService(
     @Request() req: any,
     @Param('serviceId') serviceId: string,
-    @Body() body: { customRate?: number },
+    @Body() body: AddServiceDto,
   ) {
     return this.professionalsService.addService(req.user.sub, serviceId, body.customRate);
   }

@@ -19,7 +19,7 @@ export class AuthService {
     });
 
     if (existing) {
-      throw new ConflictException('Email already registered');
+      throw new ConflictException('Questa email è già registrata');
     }
 
     const hashedPassword = await bcrypt.hash(dto.password, 12);
@@ -32,15 +32,12 @@ export class AuthService {
         lastName: dto.lastName,
         role: dto.role || UserRole.CLIENT,
         phone: dto.phone,
+        address: dto.address,
+        latitude: dto.latitude,
+        longitude: dto.longitude,
+        ...(dto.role === 'PROFESSIONAL' ? { professionalProfile: { create: {} } } : {}),
       },
     });
-
-    // If registering as professional, create empty profile
-    if (user.role === UserRole.PROFESSIONAL) {
-      await this.prisma.professionalProfile.create({
-        data: { userId: user.id },
-      });
-    }
 
     const token = this.generateToken(user.id, user.role);
 
@@ -56,13 +53,13 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Email o password non corretti');
     }
 
     const isPasswordValid = await bcrypt.compare(dto.password, user.password);
 
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Email o password non corretti');
     }
 
     const token = this.generateToken(user.id, user.role);
