@@ -1,7 +1,7 @@
 {
   "start": 50.0,
   "stake": 5.0,
-  "bankroll": 45.04,
+  "bankroll": 40.04,
   "status": "attivo",
   "created_at": "2026-10-12T19:56:35Z",
   "slips": [
@@ -1752,6 +1752,55 @@
       ],
       "payout": 0.0,
       "settled_at": "2026-12-29T00:09:38Z"
+    },
+    {
+      "id": "S0034",
+      "created_at": "2026-12-29T15:43:44Z",
+      "stake": 5.0,
+      "total_odds": 2.258,
+      "prob": 0.3868,
+      "tier": "proposta",
+      "status": "pending",
+      "legs": [
+        {
+          "match_id": "E0|2026-12-30|Ipswich|Chelsea",
+          "league": "E0",
+          "kickoff": "2026-12-30T20:15:00Z",
+          "home": "Ipswich",
+          "away": "Chelsea",
+          "pick": "O25",
+          "market": "OU25",
+          "odds": 1.59,
+          "prob": 0.628,
+          "model_prob": 0.6679,
+          "market_prob": 0.5881,
+          "xg": [
+            1.31,
+            2.13
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        },
+        {
+          "match_id": "E0|2026-12-30|Aston Villa|Liverpool",
+          "league": "E0",
+          "kickoff": "2026-12-30T20:15:00Z",
+          "home": "Aston Villa",
+          "away": "Liverpool",
+          "pick": "O25",
+          "market": "OU25",
+          "odds": 1.42,
+          "prob": 0.616,
+          "model_prob": 0.5749,
+          "market_prob": 0.657,
+          "xg": [
+            1.61,
+            1.38
+          ],
+          "basis": "modello+mercato",
+          "status": "pending"
+        }
+      ]
     }
   ],
   "history": [
