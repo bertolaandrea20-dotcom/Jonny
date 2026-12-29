@@ -1524,3 +1524,7 @@ Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 === 2026-12-29T04:09:40Z
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 2026-12-29 00:00:00+00:00: valore del bot 177.52 € (capitale iniziale 200.00 €)
+=== 2026-12-29T08:09:56Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+COMPRA 69.057115 TRX/EUR per 18.51 € (sopra la media 50g)
+2026-12-29 04:00:00+00:00: valore del bot 177.47 € (capitale iniziale 200.00 €)
