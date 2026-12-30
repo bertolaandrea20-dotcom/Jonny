@@ -1553,3 +1553,7 @@ COMPRA 0.012334923 ETH/EUR per 18.37 € (sopra la media 50g)
 === 2026-12-30T16:09:49Z
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 2026-12-30 12:00:00+00:00: valore del bot 177.53 € (capitale iniziale 200.00 €)
+=== 2026-12-30T20:09:48Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+VENDE 0.012334923 ETH/EUR per 18.15 € (sotto la media 50g)
+2026-12-30 16:00:00+00:00: valore del bot 177.29 € (capitale iniziale 200.00 €)
