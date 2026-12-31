@@ -1565,3 +1565,6 @@ COMPRA 0.011990636 ETH/EUR per 18.06 € (sopra la media 50g)
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 COMPRA 0.37269092 LTC/EUR per 14.37 € (sopra la media 50g)
 2026-12-31 00:00:00+00:00: valore del bot 177.80 € (capitale iniziale 200.00 €)
+=== 2026-12-31T08:09:47Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+2026-12-31 04:00:00+00:00: valore del bot 178.08 € (capitale iniziale 200.00 €)
