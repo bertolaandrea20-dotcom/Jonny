@@ -1,0 +1,1508 @@
+[
+{
+"word": "In",
+"start": 0.26,
+"end": 0.64,
+"line": 0
+},
+{
+"word": "1957",
+"start": 0.64,
+"end": 1.189,
+"line": 0
+},
+{
+"word": "America",
+"start": 1.319,
+"end": 1.612,
+"line": 0
+},
+{
+"word": "launched",
+"start": 1.612,
+"end": 1.936,
+"line": 0
+},
+{
+"word": "its",
+"start": 1.936,
+"end": 2.106,
+"line": 0
+},
+{
+"word": "first",
+"start": 2.106,
+"end": 2.337,
+"line": 0
+},
+{
+"word": "satellite",
+"start": 2.337,
+"end": 2.692,
+"line": 0
+},
+{
+"word": "in",
+"start": 2.692,
+"end": 2.831,
+"line": 0
+},
+{
+"word": "front",
+"start": 2.831,
+"end": 3.062,
+"line": 0
+},
+{
+"word": "of",
+"start": 3.062,
+"end": 3.201,
+"line": 0
+},
+{
+"word": "the",
+"start": 3.201,
+"end": 3.371,
+"line": 0
+},
+{
+"word": "TV",
+"start": 3.371,
+"end": 3.51,
+"line": 0
+},
+{
+"word": "cameras",
+"start": 3.51,
+"end": 3.803,
+"line": 0
+},
+{
+"word": "The",
+"start": 4.213,
+"end": 4.359,
+"line": 0
+},
+{
+"word": "rocket",
+"start": 4.359,
+"end": 4.585,
+"line": 0
+},
+{
+"word": "flew",
+"start": 4.585,
+"end": 4.758,
+"line": 0
+},
+{
+"word": "four",
+"start": 4.758,
+"end": 4.931,
+"line": 0
+},
+{
+"word": "feet",
+"start": 4.931,
+"end": 5.103,
+"line": 0
+},
+{
+"word": "Two",
+"start": 5.513,
+"end": 5.682,
+"line": 1
+},
+{
+"word": "months",
+"start": 5.682,
+"end": 5.942,
+"line": 1
+},
+{
+"word": "earlier",
+"start": 5.942,
+"end": 6.234,
+"line": 1
+},
+{
+"word": "the",
+"start": 6.364,
+"end": 6.538,
+"line": 1
+},
+{
+"word": "Soviets",
+"start": 6.538,
+"end": 6.839,
+"line": 1
+},
+{
+"word": "had",
+"start": 6.839,
+"end": 7.013,
+"line": 1
+},
+{
+"word": "put",
+"start": 7.013,
+"end": 7.187,
+"line": 1
+},
+{
+"word": "the",
+"start": 7.187,
+"end": 7.361,
+"line": 1
+},
+{
+"word": "first",
+"start": 7.361,
+"end": 7.599,
+"line": 1
+},
+{
+"word": "satellite",
+"start": 7.599,
+"end": 7.963,
+"line": 1
+},
+{
+"word": "ever",
+"start": 7.963,
+"end": 8.169,
+"line": 1
+},
+{
+"word": "into",
+"start": 8.169,
+"end": 8.375,
+"line": 1
+},
+{
+"word": "orbit",
+"start": 8.375,
+"end": 8.612,
+"line": 1
+},
+{
+"word": "a",
+"start": 8.612,
+"end": 8.723,
+"line": 1
+},
+{
+"word": "beeping",
+"start": 8.723,
+"end": 9.024,
+"line": 1
+},
+{
+"word": "metal",
+"start": 9.024,
+"end": 9.262,
+"line": 1
+},
+{
+"word": "ball",
+"start": 9.262,
+"end": 9.467,
+"line": 1
+},
+{
+"word": "called",
+"start": 9.467,
+"end": 9.737,
+"line": 1
+},
+{
+"word": "Sputnik",
+"start": 9.737,
+"end": 10.037,
+"line": 1
+},
+{
+"word": "Radio",
+"start": 10.447,
+"end": 10.697,
+"line": 2
+},
+{
+"word": "fans",
+"start": 10.697,
+"end": 10.914,
+"line": 2
+},
+{
+"word": "could",
+"start": 10.914,
+"end": 11.164,
+"line": 2
+},
+{
+"word": "hear",
+"start": 11.164,
+"end": 11.381,
+"line": 2
+},
+{
+"word": "it",
+"start": 11.381,
+"end": 11.531,
+"line": 2
+},
+{
+"word": "beep",
+"start": 11.531,
+"end": 11.747,
+"line": 2
+},
+{
+"word": "as",
+"start": 11.747,
+"end": 11.897,
+"line": 2
+},
+{
+"word": "it",
+"start": 11.897,
+"end": 12.047,
+"line": 2
+},
+{
+"word": "flew",
+"start": 12.047,
+"end": 12.264,
+"line": 2
+},
+{
+"word": "over",
+"start": 12.264,
+"end": 12.481,
+"line": 2
+},
+{
+"word": "America",
+"start": 12.481,
+"end": 12.797,
+"line": 2
+},
+{
+"word": "A",
+"start": 13.207,
+"end": 13.313,
+"line": 3
+},
+{
+"word": "month",
+"start": 13.313,
+"end": 13.541,
+"line": 3
+},
+{
+"word": "later",
+"start": 13.541,
+"end": 13.768,
+"line": 3
+},
+{
+"word": "the",
+"start": 13.898,
+"end": 14.051,
+"line": 3
+},
+{
+"word": "Soviets",
+"start": 14.051,
+"end": 14.315,
+"line": 3
+},
+{
+"word": "launched",
+"start": 14.315,
+"end": 14.607,
+"line": 3
+},
+{
+"word": "another",
+"start": 14.607,
+"end": 14.871,
+"line": 3
+},
+{
+"word": "one",
+"start": 14.871,
+"end": 15.024,
+"line": 3
+},
+{
+"word": "This",
+"start": 15.434,
+"end": 15.605,
+"line": 3
+},
+{
+"word": "one",
+"start": 15.605,
+"end": 15.751,
+"line": 3
+},
+{
+"word": "had",
+"start": 15.751,
+"end": 15.896,
+"line": 3
+},
+{
+"word": "a",
+"start": 15.896,
+"end": 15.989,
+"line": 3
+},
+{
+"word": "dog",
+"start": 15.989,
+"end": 16.135,
+"line": 3
+},
+{
+"word": "in",
+"start": 16.135,
+"end": 16.254,
+"line": 3
+},
+{
+"word": "it",
+"start": 16.254,
+"end": 16.373,
+"line": 3
+},
+{
+"word": "So",
+"start": 16.783,
+"end": 16.906,
+"line": 4
+},
+{
+"word": "the",
+"start": 16.906,
+"end": 17.056,
+"line": 4
+},
+{
+"word": "Navy",
+"start": 17.056,
+"end": 17.234,
+"line": 4
+},
+{
+"word": "hurried",
+"start": 17.234,
+"end": 17.493,
+"line": 4
+},
+{
+"word": "out",
+"start": 17.493,
+"end": 17.643,
+"line": 4
+},
+{
+"word": "its",
+"start": 17.643,
+"end": 17.794,
+"line": 4
+},
+{
+"word": "own",
+"start": 17.794,
+"end": 17.944,
+"line": 4
+},
+{
+"word": "rocket",
+"start": 17.944,
+"end": 18.176,
+"line": 4
+},
+{
+"word": "Vanguard",
+"start": 18.306,
+"end": 18.788,
+"line": 4
+},
+{
+"word": "carrying",
+"start": 18.918,
+"end": 19.202,
+"line": 4
+},
+{
+"word": "a",
+"start": 19.202,
+"end": 19.297,
+"line": 4
+},
+{
+"word": "satellite",
+"start": 19.297,
+"end": 19.608,
+"line": 4
+},
+{
+"word": "the",
+"start": 19.608,
+"end": 19.757,
+"line": 4
+},
+{
+"word": "size",
+"start": 19.757,
+"end": 19.933,
+"line": 4
+},
+{
+"word": "of",
+"start": 19.933,
+"end": 20.055,
+"line": 4
+},
+{
+"word": "a",
+"start": 20.055,
+"end": 20.15,
+"line": 4
+},
+{
+"word": "grapefruit",
+"start": 20.15,
+"end": 20.489,
+"line": 4
+},
+{
+"word": "On",
+"start": 20.899,
+"end": 21.048,
+"line": 5
+},
+{
+"word": "December",
+"start": 21.048,
+"end": 21.396,
+"line": 5
+},
+{
+"word": "sixth",
+"start": 21.396,
+"end": 21.645,
+"line": 5
+},
+{
+"word": "the",
+"start": 21.775,
+"end": 21.941,
+"line": 5
+},
+{
+"word": "engine",
+"start": 21.941,
+"end": 22.198,
+"line": 5
+},
+{
+"word": "lit",
+"start": 22.198,
+"end": 22.364,
+"line": 5
+},
+{
+"word": "the",
+"start": 22.494,
+"end": 22.644,
+"line": 5
+},
+{
+"word": "rocket",
+"start": 22.644,
+"end": 22.876,
+"line": 5
+},
+{
+"word": "rose",
+"start": 22.876,
+"end": 23.054,
+"line": 5
+},
+{
+"word": "four",
+"start": 23.054,
+"end": 23.231,
+"line": 5
+},
+{
+"word": "feet",
+"start": 23.231,
+"end": 23.409,
+"line": 5
+},
+{
+"word": "and",
+"start": 23.539,
+"end": 23.71,
+"line": 6
+},
+{
+"word": "sank",
+"start": 23.71,
+"end": 23.912,
+"line": 6
+},
+{
+"word": "back",
+"start": 23.912,
+"end": 24.114,
+"line": 6
+},
+{
+"word": "onto",
+"start": 24.114,
+"end": 24.316,
+"line": 6
+},
+{
+"word": "the",
+"start": 24.316,
+"end": 24.488,
+"line": 6
+},
+{
+"word": "pad",
+"start": 24.488,
+"end": 24.659,
+"line": 6
+},
+{
+"word": "in",
+"start": 24.659,
+"end": 24.799,
+"line": 6
+},
+{
+"word": "a",
+"start": 24.799,
+"end": 24.908,
+"line": 6
+},
+{
+"word": "giant",
+"start": 24.908,
+"end": 25.141,
+"line": 6
+},
+{
+"word": "fireball",
+"start": 25.141,
+"end": 25.467,
+"line": 6
+},
+{
+"word": "Luckily",
+"start": 25.877,
+"end": 26.343,
+"line": 7
+},
+{
+"word": "the",
+"start": 26.473,
+"end": 26.622,
+"line": 7
+},
+{
+"word": "little",
+"start": 26.622,
+"end": 26.852,
+"line": 7
+},
+{
+"word": "satellite",
+"start": 26.852,
+"end": 27.162,
+"line": 7
+},
+{
+"word": "was",
+"start": 27.162,
+"end": 27.311,
+"line": 7
+},
+{
+"word": "thrown",
+"start": 27.311,
+"end": 27.54,
+"line": 7
+},
+{
+"word": "clear",
+"start": 27.54,
+"end": 27.743,
+"line": 7
+},
+{
+"word": "It",
+"start": 28.153,
+"end": 28.282,
+"line": 7
+},
+{
+"word": "landed",
+"start": 28.282,
+"end": 28.526,
+"line": 7
+},
+{
+"word": "in",
+"start": 28.526,
+"end": 28.655,
+"line": 7
+},
+{
+"word": "the",
+"start": 28.655,
+"end": 28.813,
+"line": 7
+},
+{
+"word": "bushes",
+"start": 28.813,
+"end": 29.057,
+"line": 7
+},
+{
+"word": "still",
+"start": 29.187,
+"end": 29.453,
+"line": 7
+},
+{
+"word": "beeping",
+"start": 29.453,
+"end": 29.791,
+"line": 7
+},
+{
+"word": "Unluckily",
+"start": 30.201,
+"end": 30.731,
+"line": 8
+},
+{
+"word": "the",
+"start": 30.861,
+"end": 31.022,
+"line": 8
+},
+{
+"word": "newspapers",
+"start": 31.022,
+"end": 31.387,
+"line": 8
+},
+{
+"word": "named",
+"start": 31.387,
+"end": 31.607,
+"line": 8
+},
+{
+"word": "it",
+"start": 31.607,
+"end": 31.739,
+"line": 8
+},
+{
+"word": "Flopnik",
+"start": 31.739,
+"end": 32.017,
+"line": 8
+},
+{
+"word": "Kaputnik",
+"start": 32.147,
+"end": 32.529,
+"line": 8
+},
+{
+"word": "and",
+"start": 32.529,
+"end": 32.73,
+"line": 8
+},
+{
+"word": "Oopsnik",
+"start": 32.73,
+"end": 33.076,
+"line": 8
+},
+{
+"word": "And",
+"start": 33.486,
+"end": 33.646,
+"line": 9
+},
+{
+"word": "at",
+"start": 33.646,
+"end": 33.777,
+"line": 9
+},
+{
+"word": "the",
+"start": 33.777,
+"end": 33.937,
+"line": 9
+},
+{
+"word": "United",
+"start": 33.937,
+"end": 34.184,
+"line": 9
+},
+{
+"word": "Nations",
+"start": 34.184,
+"end": 34.461,
+"line": 9
+},
+{
+"word": "Soviet",
+"start": 34.591,
+"end": 34.89,
+"line": 9
+},
+{
+"word": "diplomats",
+"start": 34.89,
+"end": 35.294,
+"line": 9
+},
+{
+"word": "asked",
+"start": 35.294,
+"end": 35.558,
+"line": 9
+},
+{
+"word": "if",
+"start": 35.558,
+"end": 35.716,
+"line": 9
+},
+{
+"word": "America",
+"start": 35.716,
+"end": 36.051,
+"line": 9
+},
+{
+"word": "wanted",
+"start": 36.051,
+"end": 36.35,
+"line": 9
+},
+{
+"word": "their",
+"start": 36.35,
+"end": 36.613,
+"line": 9
+},
+{
+"word": "aid",
+"start": 36.613,
+"end": 36.807,
+"line": 9
+},
+{
+"word": "program",
+"start": 36.807,
+"end": 37.141,
+"line": 9
+},
+{
+"word": "for",
+"start": 37.141,
+"end": 37.334,
+"line": 9
+},
+{
+"word": "backward",
+"start": 37.334,
+"end": 37.704,
+"line": 9
+},
+{
+"word": "nations",
+"start": 37.704,
+"end": 38.038,
+"line": 9
+},
+{
+"word": "Here's",
+"start": 38.448,
+"end": 38.682,
+"line": 10
+},
+{
+"word": "how",
+"start": 38.682,
+"end": 38.853,
+"line": 10
+},
+{
+"word": "an",
+"start": 38.853,
+"end": 38.994,
+"line": 10
+},
+{
+"word": "orbit",
+"start": 38.994,
+"end": 39.227,
+"line": 10
+},
+{
+"word": "works",
+"start": 39.227,
+"end": 39.461,
+"line": 10
+},
+{
+"word": "Throw",
+"start": 39.871,
+"end": 40.139,
+"line": 10
+},
+{
+"word": "a",
+"start": 40.139,
+"end": 40.264,
+"line": 10
+},
+{
+"word": "ball",
+"start": 40.264,
+"end": 40.497,
+"line": 10
+},
+{
+"word": "and",
+"start": 40.627,
+"end": 40.82,
+"line": 10
+},
+{
+"word": "it",
+"start": 40.82,
+"end": 40.978,
+"line": 10
+},
+{
+"word": "falls",
+"start": 40.978,
+"end": 41.241,
+"line": 10
+},
+{
+"word": "Throw",
+"start": 41.651,
+"end": 41.882,
+"line": 10
+},
+{
+"word": "it",
+"start": 41.882,
+"end": 42.021,
+"line": 10
+},
+{
+"word": "harder",
+"start": 42.021,
+"end": 42.283,
+"line": 10
+},
+{
+"word": "and",
+"start": 42.413,
+"end": 42.569,
+"line": 10
+},
+{
+"word": "it",
+"start": 42.569,
+"end": 42.696,
+"line": 10
+},
+{
+"word": "lands",
+"start": 42.696,
+"end": 42.908,
+"line": 10
+},
+{
+"word": "farther",
+"start": 42.908,
+"end": 43.177,
+"line": 10
+},
+{
+"word": "away",
+"start": 43.177,
+"end": 43.361,
+"line": 10
+},
+{
+"word": "Throw",
+"start": 43.771,
+"end": 43.994,
+"line": 11
+},
+{
+"word": "it",
+"start": 43.994,
+"end": 44.127,
+"line": 11
+},
+{
+"word": "five",
+"start": 44.127,
+"end": 44.32,
+"line": 11
+},
+{
+"word": "miles",
+"start": 44.32,
+"end": 44.542,
+"line": 11
+},
+{
+"word": "every",
+"start": 44.542,
+"end": 44.765,
+"line": 11
+},
+{
+"word": "second",
+"start": 44.765,
+"end": 45.017,
+"line": 11
+},
+{
+"word": "and",
+"start": 45.147,
+"end": 45.3,
+"line": 11
+},
+{
+"word": "the",
+"start": 45.3,
+"end": 45.454,
+"line": 11
+},
+{
+"word": "ground",
+"start": 45.454,
+"end": 45.691,
+"line": 11
+},
+{
+"word": "curves",
+"start": 45.691,
+"end": 45.928,
+"line": 11
+},
+{
+"word": "away",
+"start": 45.928,
+"end": 46.109,
+"line": 11
+},
+{
+"word": "as",
+"start": 46.109,
+"end": 46.235,
+"line": 11
+},
+{
+"word": "fast",
+"start": 46.235,
+"end": 46.416,
+"line": 11
+},
+{
+"word": "as",
+"start": 46.416,
+"end": 46.542,
+"line": 11
+},
+{
+"word": "you",
+"start": 46.542,
+"end": 46.695,
+"line": 11
+},
+{
+"word": "fall",
+"start": 46.695,
+"end": 46.877,
+"line": 11
+},
+{
+"word": "You",
+"start": 47.287,
+"end": 47.476,
+"line": 11
+},
+{
+"word": "never",
+"start": 47.476,
+"end": 47.734,
+"line": 11
+},
+{
+"word": "land",
+"start": 47.734,
+"end": 47.958,
+"line": 11
+},
+{
+"word": "Unless",
+"start": 48.368,
+"end": 48.61,
+"line": 12
+},
+{
+"word": "the",
+"start": 48.61,
+"end": 48.766,
+"line": 12
+},
+{
+"word": "air",
+"start": 48.766,
+"end": 48.923,
+"line": 12
+},
+{
+"word": "slows",
+"start": 48.923,
+"end": 49.137,
+"line": 12
+},
+{
+"word": "you",
+"start": 49.137,
+"end": 49.293,
+"line": 12
+},
+{
+"word": "down",
+"start": 49.293,
+"end": 49.479,
+"line": 12
+},
+{
+"word": "Sputnik",
+"start": 49.889,
+"end": 50.218,
+"line": 12
+},
+{
+"word": "flew",
+"start": 50.218,
+"end": 50.444,
+"line": 12
+},
+{
+"word": "low",
+"start": 50.444,
+"end": 50.634,
+"line": 12
+},
+{
+"word": "through",
+"start": 50.764,
+"end": 50.977,
+"line": 12
+},
+{
+"word": "the",
+"start": 50.977,
+"end": 51.1,
+"line": 12
+},
+{
+"word": "top",
+"start": 51.1,
+"end": 51.223,
+"line": 12
+},
+{
+"word": "of",
+"start": 51.223,
+"end": 51.323,
+"line": 12
+},
+{
+"word": "the",
+"start": 51.323,
+"end": 51.446,
+"line": 12
+},
+{
+"word": "air",
+"start": 51.446,
+"end": 51.569,
+"line": 12
+},
+{
+"word": "and",
+"start": 51.699,
+"end": 51.827,
+"line": 12
+},
+{
+"word": "after",
+"start": 51.827,
+"end": 52.001,
+"line": 12
+},
+{
+"word": "three",
+"start": 52.001,
+"end": 52.175,
+"line": 12
+},
+{
+"word": "months",
+"start": 52.175,
+"end": 52.372,
+"line": 12
+},
+{
+"word": "it",
+"start": 52.372,
+"end": 52.476,
+"line": 12
+},
+{
+"word": "burned",
+"start": 52.476,
+"end": 52.674,
+"line": 12
+},
+{
+"word": "up",
+"start": 52.674,
+"end": 52.778,
+"line": 12
+},
+{
+"word": "In",
+"start": 53.188,
+"end": 53.426,
+"line": 13
+},
+{
+"word": "March",
+"start": 53.426,
+"end": 53.822,
+"line": 13
+},
+{
+"word": "1958",
+"start": 53.822,
+"end": 54.165,
+"line": 13
+},
+{
+"word": "Vanguard",
+"start": 54.295,
+"end": 54.578,
+"line": 13
+},
+{
+"word": "finally",
+"start": 54.578,
+"end": 54.834,
+"line": 13
+},
+{
+"word": "got",
+"start": 54.834,
+"end": 54.983,
+"line": 13
+},
+{
+"word": "its",
+"start": 54.983,
+"end": 55.131,
+"line": 13
+},
+{
+"word": "grapefruit",
+"start": 55.131,
+"end": 55.468,
+"line": 13
+},
+{
+"word": "up",
+"start": 55.468,
+"end": 55.589,
+"line": 13
+},
+{
+"word": "much",
+"start": 55.719,
+"end": 55.934,
+"line": 13
+},
+{
+"word": "higher",
+"start": 55.934,
+"end": 56.214,
+"line": 13
+},
+{
+"word": "where",
+"start": 56.344,
+"end": 56.554,
+"line": 13
+},
+{
+"word": "there's",
+"start": 56.554,
+"end": 56.793,
+"line": 13
+},
+{
+"word": "almost",
+"start": 56.793,
+"end": 57.032,
+"line": 13
+},
+{
+"word": "no",
+"start": 57.032,
+"end": 57.158,
+"line": 13
+},
+{
+"word": "air",
+"start": 57.158,
+"end": 57.313,
+"line": 13
+},
+{
+"word": "Khrushchev",
+"start": 57.723,
+"end": 58.082,
+"line": 14
+},
+{
+"word": "laughed",
+"start": 58.082,
+"end": 58.355,
+"line": 14
+},
+{
+"word": "and",
+"start": 58.355,
+"end": 58.514,
+"line": 14
+},
+{
+"word": "called",
+"start": 58.514,
+"end": 58.758,
+"line": 14
+},
+{
+"word": "it",
+"start": 58.758,
+"end": 58.887,
+"line": 14
+},
+{
+"word": "the",
+"start": 58.887,
+"end": 59.045,
+"line": 14
+},
+{
+"word": "grapefruit",
+"start": 59.045,
+"end": 59.405,
+"line": 14
+},
+{
+"word": "satellite",
+"start": 59.405,
+"end": 59.736,
+"line": 14
+},
+{
+"word": "Sputnik",
+"start": 60.146,
+"end": 60.464,
+"line": 15
+},
+{
+"word": "is",
+"start": 60.464,
+"end": 60.615,
+"line": 15
+},
+{
+"word": "long",
+"start": 60.615,
+"end": 60.833,
+"line": 15
+},
+{
+"word": "gone",
+"start": 60.833,
+"end": 61.051,
+"line": 15
+},
+{
+"word": "The",
+"start": 61.461,
+"end": 61.583,
+"line": 15
+},
+{
+"word": "grapefruit",
+"start": 61.583,
+"end": 61.86,
+"line": 15
+},
+{
+"word": "is",
+"start": 61.86,
+"end": 61.96,
+"line": 15
+},
+{
+"word": "still",
+"start": 61.96,
+"end": 62.126,
+"line": 15
+},
+{
+"word": "up",
+"start": 62.126,
+"end": 62.226,
+"line": 15
+},
+{
+"word": "there",
+"start": 62.226,
+"end": 62.392,
+"line": 15
+},
+{
+"word": "the",
+"start": 62.522,
+"end": 62.698,
+"line": 15
+},
+{
+"word": "oldest",
+"start": 62.698,
+"end": 62.97,
+"line": 15
+},
+{
+"word": "human-made",
+"start": 62.97,
+"end": 63.338,
+"line": 15
+},
+{
+"word": "object",
+"start": 63.338,
+"end": 63.61,
+"line": 15
+},
+{
+"word": "in",
+"start": 63.61,
+"end": 63.754,
+"line": 15
+},
+{
+"word": "orbit",
+"start": 63.754,
+"end": 63.994,
+"line": 15
+},
+{
+"word": "and",
+"start": 64.124,
+"end": 64.325,
+"line": 15
+},
+{
+"word": "it",
+"start": 64.325,
+"end": 64.489,
+"line": 15
+},
+{
+"word": "should",
+"start": 64.489,
+"end": 64.799,
+"line": 15
+},
+{
+"word": "stay",
+"start": 64.799,
+"end": 65.036,
+"line": 15
+},
+{
+"word": "up",
+"start": 65.036,
+"end": 65.2,
+"line": 15
+},
+{
+"word": "until",
+"start": 65.2,
+"end": 65.474,
+"line": 15
+},
+{
+"word": "around",
+"start": 65.474,
+"end": 65.784,
+"line": 15
+},
+{
+"word": "the",
+"start": 65.784,
+"end": 65.984,
+"line": 15
+},
+{
+"word": "year",
+"start": 65.984,
+"end": 66.222,
+"line": 15
+},
+{
+"word": "2200",
+"start": 66.222,
+"end": 66.459,
+"line": 15
+}
+]

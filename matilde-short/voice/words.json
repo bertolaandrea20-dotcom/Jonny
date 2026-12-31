@@ -1,0 +1,776 @@
+[
+{
+"word": "Princess",
+"start": 0.26,
+"end": 0.709,
+"line": 0
+},
+{
+"word": "Matilde",
+"start": 0.709,
+"end": 1.407,
+"line": 0
+},
+{
+"word": "was",
+"start": 1.407,
+"end": 1.607,
+"line": 0
+},
+{
+"word": "the",
+"start": 1.607,
+"end": 1.756,
+"line": 0
+},
+{
+"word": "most",
+"start": 1.756,
+"end": 2.106,
+"line": 0
+},
+{
+"word": "beautiful",
+"start": 2.106,
+"end": 2.654,
+"line": 0
+},
+{
+"word": "woman",
+"start": 2.654,
+"end": 3.004,
+"line": 0
+},
+{
+"word": "in",
+"start": 3.004,
+"end": 3.203,
+"line": 0
+},
+{
+"word": "the",
+"start": 3.203,
+"end": 3.353,
+"line": 0
+},
+{
+"word": "kingdom",
+"start": 3.353,
+"end": 3.752,
+"line": 0
+},
+{
+"word": "She",
+"start": 4.502,
+"end": 4.705,
+"line": 1
+},
+{
+"word": "lived",
+"start": 4.705,
+"end": 5.01,
+"line": 1
+},
+{
+"word": "in",
+"start": 5.01,
+"end": 5.214,
+"line": 1
+},
+{
+"word": "a",
+"start": 5.214,
+"end": 5.417,
+"line": 1
+},
+{
+"word": "magnificent",
+"start": 5.417,
+"end": 6.078,
+"line": 1
+},
+{
+"word": "castle",
+"start": 6.078,
+"end": 6.434,
+"line": 1
+},
+{
+"word": "Sir",
+"start": 6.865,
+"end": 7.107,
+"line": 2
+},
+{
+"word": "Gigio",
+"start": 7.107,
+"end": 7.642,
+"line": 2
+},
+{
+"word": "wanted",
+"start": 7.642,
+"end": 8.03,
+"line": 2
+},
+{
+"word": "to",
+"start": 8.03,
+"end": 8.225,
+"line": 2
+},
+{
+"word": "win",
+"start": 8.225,
+"end": 8.468,
+"line": 2
+},
+{
+"word": "her",
+"start": 8.468,
+"end": 8.662,
+"line": 2
+},
+{
+"word": "heart",
+"start": 8.662,
+"end": 8.953,
+"line": 2
+},
+{
+"word": "He",
+"start": 9.703,
+"end": 9.872,
+"line": 3
+},
+{
+"word": "had",
+"start": 9.872,
+"end": 10.082,
+"line": 3
+},
+{
+"word": "a",
+"start": 10.082,
+"end": 10.251,
+"line": 3
+},
+{
+"word": "plan",
+"start": 10.251,
+"end": 10.503,
+"line": 3
+},
+{
+"word": "Several",
+"start": 11.253,
+"end": 11.73,
+"line": 3
+},
+{
+"word": "actually",
+"start": 11.73,
+"end": 12.386,
+"line": 3
+},
+{
+"word": "All",
+"start": 13.136,
+"end": 13.423,
+"line": 3
+},
+{
+"word": "terrible",
+"start": 13.423,
+"end": 13.941,
+"line": 3
+},
+{
+"word": "Attempt",
+"start": 14.371,
+"end": 14.763,
+"line": 4
+},
+{
+"word": "one",
+"start": 14.763,
+"end": 15.007,
+"line": 4
+},
+{
+"word": "a",
+"start": 15.18,
+"end": 15.368,
+"line": 4
+},
+{
+"word": "serenade",
+"start": 15.368,
+"end": 15.883,
+"line": 4
+},
+{
+"word": "under",
+"start": 15.883,
+"end": 16.164,
+"line": 4
+},
+{
+"word": "her",
+"start": 16.164,
+"end": 16.352,
+"line": 4
+},
+{
+"word": "tower",
+"start": 16.352,
+"end": 16.633,
+"line": 4
+},
+{
+"word": "It",
+"start": 17.063,
+"end": 17.22,
+"line": 5
+},
+{
+"word": "woke",
+"start": 17.22,
+"end": 17.535,
+"line": 5
+},
+{
+"word": "the",
+"start": 17.535,
+"end": 17.692,
+"line": 5
+},
+{
+"word": "dragon",
+"start": 17.692,
+"end": 18.111,
+"line": 5
+},
+{
+"word": "The",
+"start": 18.861,
+"end": 19.022,
+"line": 6
+},
+{
+"word": "dragon",
+"start": 19.022,
+"end": 19.45,
+"line": 6
+},
+{
+"word": "filed",
+"start": 19.45,
+"end": 19.825,
+"line": 6
+},
+{
+"word": "a",
+"start": 19.825,
+"end": 20.039,
+"line": 6
+},
+{
+"word": "noise",
+"start": 20.039,
+"end": 20.36,
+"line": 6
+},
+{
+"word": "complaint",
+"start": 20.36,
+"end": 20.949,
+"line": 6
+},
+{
+"word": "Attempt",
+"start": 21.379,
+"end": 21.828,
+"line": 7
+},
+{
+"word": "two",
+"start": 21.828,
+"end": 22.109,
+"line": 7
+},
+{
+"word": "a",
+"start": 22.22,
+"end": 22.421,
+"line": 7
+},
+{
+"word": "white",
+"start": 22.421,
+"end": 22.722,
+"line": 7
+},
+{
+"word": "horse",
+"start": 22.722,
+"end": 23.023,
+"line": 7
+},
+{
+"word": "It",
+"start": 23.773,
+"end": 23.937,
+"line": 8
+},
+{
+"word": "was",
+"start": 23.937,
+"end": 24.156,
+"line": 8
+},
+{
+"word": "a",
+"start": 24.156,
+"end": 24.375,
+"line": 8
+},
+{
+"word": "cow",
+"start": 24.375,
+"end": 24.648,
+"line": 8
+},
+{
+"word": "With",
+"start": 25.398,
+"end": 25.656,
+"line": 8
+},
+{
+"word": "paint",
+"start": 25.656,
+"end": 26.107,
+"line": 8
+},
+{
+"word": "In",
+"start": 26.857,
+"end": 27.094,
+"line": 8
+},
+{
+"word": "the",
+"start": 27.094,
+"end": 27.273,
+"line": 8
+},
+{
+"word": "rain",
+"start": 27.273,
+"end": 27.629,
+"line": 8
+},
+{
+"word": "Attempt",
+"start": 28.059,
+"end": 28.465,
+"line": 9
+},
+{
+"word": "twelve",
+"start": 28.465,
+"end": 28.82,
+"line": 9
+},
+{
+"word": "Gigio",
+"start": 29.112,
+"end": 29.631,
+"line": 9
+},
+{
+"word": "catapulted",
+"start": 29.631,
+"end": 30.245,
+"line": 9
+},
+{
+"word": "himself",
+"start": 30.245,
+"end": 30.67,
+"line": 9
+},
+{
+"word": "onto",
+"start": 30.67,
+"end": 30.954,
+"line": 9
+},
+{
+"word": "her",
+"start": 30.954,
+"end": 31.143,
+"line": 9
+},
+{
+"word": "balcony",
+"start": 31.143,
+"end": 31.568,
+"line": 9
+},
+{
+"word": "Wrong",
+"start": 32.318,
+"end": 32.686,
+"line": 10
+},
+{
+"word": "castle",
+"start": 32.686,
+"end": 33.201,
+"line": 10
+},
+{
+"word": "Attempt",
+"start": 33.631,
+"end": 34.044,
+"line": 11
+},
+{
+"word": "forty",
+"start": 34.044,
+"end": 34.405,
+"line": 11
+},
+{
+"word": "a",
+"start": 34.515,
+"end": 34.712,
+"line": 11
+},
+{
+"word": "love",
+"start": 34.712,
+"end": 34.959,
+"line": 11
+},
+{
+"word": "poem",
+"start": 34.959,
+"end": 35.305,
+"line": 11
+},
+{
+"word": "The",
+"start": 35.735,
+"end": 35.917,
+"line": 12
+},
+{
+"word": "dragon",
+"start": 35.917,
+"end": 36.401,
+"line": 12
+},
+{
+"word": "ate",
+"start": 36.401,
+"end": 36.704,
+"line": 12
+},
+{
+"word": "it",
+"start": 36.704,
+"end": 36.885,
+"line": 12
+},
+{
+"word": "Then",
+"start": 37.635,
+"end": 37.91,
+"line": 13
+},
+{
+"word": "left",
+"start": 37.91,
+"end": 38.241,
+"line": 13
+},
+{
+"word": "a",
+"start": 38.241,
+"end": 38.461,
+"line": 13
+},
+{
+"word": "review",
+"start": 38.461,
+"end": 38.901,
+"line": 13
+},
+{
+"word": "Two",
+"start": 39.651,
+"end": 39.974,
+"line": 13
+},
+{
+"word": "stars",
+"start": 39.974,
+"end": 40.426,
+"line": 13
+},
+{
+"word": "Attempt",
+"start": 40.856,
+"end": 41.255,
+"line": 14
+},
+{
+"word": "ninety-nine",
+"start": 41.255,
+"end": 41.902,
+"line": 14
+},
+{
+"word": "a",
+"start": 42.124,
+"end": 42.321,
+"line": 14
+},
+{
+"word": "tunnel",
+"start": 42.321,
+"end": 42.665,
+"line": 14
+},
+{
+"word": "under",
+"start": 42.665,
+"end": 42.96,
+"line": 14
+},
+{
+"word": "the",
+"start": 42.96,
+"end": 43.108,
+"line": 14
+},
+{
+"word": "moat",
+"start": 43.108,
+"end": 43.403,
+"line": 14
+},
+{
+"word": "It",
+"start": 44.153,
+"end": 44.325,
+"line": 15
+},
+{
+"word": "filled",
+"start": 44.325,
+"end": 44.668,
+"line": 15
+},
+{
+"word": "with",
+"start": 44.668,
+"end": 44.897,
+"line": 15
+},
+{
+"word": "moat",
+"start": 44.897,
+"end": 45.241,
+"line": 15
+},
+{
+"word": "Attempt",
+"start": 45.671,
+"end": 46.119,
+"line": 16
+},
+{
+"word": "one",
+"start": 46.119,
+"end": 46.4,
+"line": 16
+},
+{
+"word": "hundred",
+"start": 46.4,
+"end": 46.904,
+"line": 16
+},
+{
+"word": "Gigio",
+"start": 47.334,
+"end": 48.031,
+"line": 17
+},
+{
+"word": "knocked",
+"start": 48.031,
+"end": 48.411,
+"line": 17
+},
+{
+"word": "on",
+"start": 48.411,
+"end": 48.665,
+"line": 17
+},
+{
+"word": "the",
+"start": 48.665,
+"end": 48.855,
+"line": 17
+},
+{
+"word": "door",
+"start": 48.855,
+"end": 49.172,
+"line": 17
+},
+{
+"word": "And",
+"start": 49.602,
+"end": 49.83,
+"line": 18
+},
+{
+"word": "Matilde",
+"start": 49.83,
+"end": 50.629,
+"line": 18
+},
+{
+"word": "said",
+"start": 50.629,
+"end": 50.915,
+"line": 18
+},
+{
+"word": "yes",
+"start": 50.915,
+"end": 51.2,
+"line": 18
+},
+{
+"word": "Not",
+"start": 51.95,
+"end": 52.234,
+"line": 19
+},
+{
+"word": "to",
+"start": 52.234,
+"end": 52.462,
+"line": 19
+},
+{
+"word": "Gigio",
+"start": 52.462,
+"end": 53.087,
+"line": 19
+},
+{
+"word": "She'd",
+"start": 53.837,
+"end": 54.083,
+"line": 19
+},
+{
+"word": "lost",
+"start": 54.083,
+"end": 54.379,
+"line": 19
+},
+{
+"word": "a",
+"start": 54.379,
+"end": 54.576,
+"line": 19
+},
+{
+"word": "bet",
+"start": 54.576,
+"end": 54.823,
+"line": 19
+},
+{
+"word": "with",
+"start": 54.823,
+"end": 55.02,
+"line": 19
+},
+{
+"word": "the",
+"start": 55.02,
+"end": 55.168,
+"line": 19
+},
+{
+"word": "dragon",
+"start": 55.168,
+"end": 55.562,
+"line": 19
+},
+{
+"word": "And",
+"start": 55.992,
+"end": 56.2,
+"line": 20
+},
+{
+"word": "at",
+"start": 56.2,
+"end": 56.355,
+"line": 20
+},
+{
+"word": "the",
+"start": 56.355,
+"end": 56.511,
+"line": 20
+},
+{
+"word": "wedding",
+"start": 56.511,
+"end": 56.874,
+"line": 20
+},
+{
+"word": "the",
+"start": 57.624,
+"end": 57.797,
+"line": 21
+},
+{
+"word": "dragon",
+"start": 57.797,
+"end": 58.259,
+"line": 21
+},
+{
+"word": "gave",
+"start": 58.259,
+"end": 58.605,
+"line": 21
+},
+{
+"word": "the",
+"start": 58.605,
+"end": 58.778,
+"line": 21
+},
+{
+"word": "speech",
+"start": 58.778,
+"end": 59.24,
+"line": 21
+}
+]

@@ -1,0 +1,932 @@
+[
+{
+"word": "At",
+"start": 0.26,
+"end": 0.425,
+"line": 0
+},
+{
+"word": "eighty-four",
+"start": 0.425,
+"end": 0.976,
+"line": 0
+},
+{
+"word": "Grandpa",
+"start": 1.267,
+"end": 1.721,
+"line": 0
+},
+{
+"word": "Walter",
+"start": 1.721,
+"end": 2.038,
+"line": 0
+},
+{
+"word": "decided",
+"start": 2.038,
+"end": 2.492,
+"line": 0
+},
+{
+"word": "to",
+"start": 2.492,
+"end": 2.673,
+"line": 0
+},
+{
+"word": "go",
+"start": 2.673,
+"end": 2.9,
+"line": 0
+},
+{
+"word": "to",
+"start": 2.9,
+"end": 3.081,
+"line": 0
+},
+{
+"word": "the",
+"start": 3.081,
+"end": 3.217,
+"line": 0
+},
+{
+"word": "Moon",
+"start": 3.217,
+"end": 3.489,
+"line": 0
+},
+{
+"word": "Grandma",
+"start": 4.239,
+"end": 4.782,
+"line": 1
+},
+{
+"word": "said",
+"start": 4.782,
+"end": 5.053,
+"line": 1
+},
+{
+"word": "be",
+"start": 5.253,
+"end": 5.46,
+"line": 1
+},
+{
+"word": "back",
+"start": 5.46,
+"end": 5.667,
+"line": 1
+},
+{
+"word": "for",
+"start": 5.667,
+"end": 5.833,
+"line": 1
+},
+{
+"word": "dinner",
+"start": 5.833,
+"end": 6.081,
+"line": 1
+},
+{
+"word": "He",
+"start": 6.511,
+"end": 6.688,
+"line": 2
+},
+{
+"word": "built",
+"start": 6.688,
+"end": 6.952,
+"line": 2
+},
+{
+"word": "a",
+"start": 6.952,
+"end": 7.128,
+"line": 2
+},
+{
+"word": "rocket",
+"start": 7.128,
+"end": 7.437,
+"line": 2
+},
+{
+"word": "in",
+"start": 7.437,
+"end": 7.613,
+"line": 2
+},
+{
+"word": "the",
+"start": 7.613,
+"end": 7.745,
+"line": 2
+},
+{
+"word": "garage",
+"start": 7.745,
+"end": 8.097,
+"line": 2
+},
+{
+"word": "from",
+"start": 8.38,
+"end": 8.62,
+"line": 2
+},
+{
+"word": "six",
+"start": 8.62,
+"end": 8.908,
+"line": 2
+},
+{
+"word": "hundred",
+"start": 8.908,
+"end": 9.339,
+"line": 2
+},
+{
+"word": "bottles",
+"start": 9.339,
+"end": 9.723,
+"line": 2
+},
+{
+"word": "of",
+"start": 9.723,
+"end": 9.866,
+"line": 2
+},
+{
+"word": "orange",
+"start": 9.866,
+"end": 10.25,
+"line": 2
+},
+{
+"word": "soda",
+"start": 10.25,
+"end": 10.585,
+"line": 2
+},
+{
+"word": "and",
+"start": 10.585,
+"end": 10.777,
+"line": 2
+},
+{
+"word": "a",
+"start": 10.777,
+"end": 10.969,
+"line": 2
+},
+{
+"word": "deck",
+"start": 10.969,
+"end": 11.208,
+"line": 2
+},
+{
+"word": "chair",
+"start": 11.208,
+"end": 11.496,
+"line": 2
+},
+{
+"word": "Attempt",
+"start": 11.926,
+"end": 12.304,
+"line": 3
+},
+{
+"word": "one",
+"start": 12.304,
+"end": 12.54,
+"line": 3
+},
+{
+"word": "he",
+"start": 12.74,
+"end": 12.908,
+"line": 3
+},
+{
+"word": "flew",
+"start": 12.908,
+"end": 13.161,
+"line": 3
+},
+{
+"word": "one",
+"start": 13.161,
+"end": 13.372,
+"line": 3
+},
+{
+"word": "metre",
+"start": 13.372,
+"end": 13.667,
+"line": 3
+},
+{
+"word": "and",
+"start": 13.833,
+"end": 14.021,
+"line": 3
+},
+{
+"word": "landed",
+"start": 14.021,
+"end": 14.398,
+"line": 3
+},
+{
+"word": "on",
+"start": 14.398,
+"end": 14.587,
+"line": 3
+},
+{
+"word": "the",
+"start": 14.587,
+"end": 14.728,
+"line": 3
+},
+{
+"word": "cat",
+"start": 14.728,
+"end": 14.964,
+"line": 3
+},
+{
+"word": "The",
+"start": 15.714,
+"end": 15.906,
+"line": 4
+},
+{
+"word": "cat",
+"start": 15.906,
+"end": 16.227,
+"line": 4
+},
+{
+"word": "was",
+"start": 16.227,
+"end": 16.484,
+"line": 4
+},
+{
+"word": "fine",
+"start": 16.484,
+"end": 16.869,
+"line": 4
+},
+{
+"word": "Grandpa",
+"start": 17.619,
+"end": 18.256,
+"line": 4
+},
+{
+"word": "was",
+"start": 18.256,
+"end": 18.51,
+"line": 4
+},
+{
+"word": "not",
+"start": 18.51,
+"end": 18.829,
+"line": 4
+},
+{
+"word": "Attempt",
+"start": 19.259,
+"end": 19.644,
+"line": 5
+},
+{
+"word": "two",
+"start": 19.644,
+"end": 19.885,
+"line": 5
+},
+{
+"word": "three",
+"start": 20.026,
+"end": 20.325,
+"line": 5
+},
+{
+"word": "metres",
+"start": 20.325,
+"end": 20.724,
+"line": 5
+},
+{
+"word": "straight",
+"start": 20.951,
+"end": 21.299,
+"line": 5
+},
+{
+"word": "into",
+"start": 21.299,
+"end": 21.56,
+"line": 5
+},
+{
+"word": "the",
+"start": 21.56,
+"end": 21.69,
+"line": 5
+},
+{
+"word": "neighbour's",
+"start": 21.69,
+"end": 22.038,
+"line": 5
+},
+{
+"word": "pool",
+"start": 22.038,
+"end": 22.299,
+"line": 5
+},
+{
+"word": "during",
+"start": 22.54,
+"end": 22.924,
+"line": 5
+},
+{
+"word": "the",
+"start": 22.924,
+"end": 23.053,
+"line": 5
+},
+{
+"word": "neighbour's",
+"start": 23.053,
+"end": 23.395,
+"line": 5
+},
+{
+"word": "birthday",
+"start": 23.395,
+"end": 23.779,
+"line": 5
+},
+{
+"word": "party",
+"start": 23.779,
+"end": 24.079,
+"line": 5
+},
+{
+"word": "Attempt",
+"start": 24.509,
+"end": 24.883,
+"line": 6
+},
+{
+"word": "three",
+"start": 24.883,
+"end": 25.163,
+"line": 6
+},
+{
+"word": "he",
+"start": 25.399,
+"end": 25.559,
+"line": 6
+},
+{
+"word": "went",
+"start": 25.559,
+"end": 25.798,
+"line": 6
+},
+{
+"word": "through",
+"start": 25.798,
+"end": 26.037,
+"line": 6
+},
+{
+"word": "the",
+"start": 26.037,
+"end": 26.157,
+"line": 6
+},
+{
+"word": "church",
+"start": 26.157,
+"end": 26.476,
+"line": 6
+},
+{
+"word": "roof",
+"start": 26.476,
+"end": 26.715,
+"line": 6
+},
+{
+"word": "in",
+"start": 26.894,
+"end": 27.043,
+"line": 6
+},
+{
+"word": "the",
+"start": 27.043,
+"end": 27.155,
+"line": 6
+},
+{
+"word": "middle",
+"start": 27.155,
+"end": 27.417,
+"line": 6
+},
+{
+"word": "of",
+"start": 27.417,
+"end": 27.529,
+"line": 6
+},
+{
+"word": "a",
+"start": 27.529,
+"end": 27.678,
+"line": 6
+},
+{
+"word": "wedding",
+"start": 27.678,
+"end": 27.939,
+"line": 6
+},
+{
+"word": "They",
+"start": 28.689,
+"end": 28.885,
+"line": 7
+},
+{
+"word": "asked",
+"start": 28.885,
+"end": 29.178,
+"line": 7
+},
+{
+"word": "him",
+"start": 29.178,
+"end": 29.423,
+"line": 7
+},
+{
+"word": "to",
+"start": 29.423,
+"end": 29.619,
+"line": 7
+},
+{
+"word": "be",
+"start": 29.619,
+"end": 29.863,
+"line": 7
+},
+{
+"word": "the",
+"start": 29.863,
+"end": 30.01,
+"line": 7
+},
+{
+"word": "best",
+"start": 30.01,
+"end": 30.303,
+"line": 7
+},
+{
+"word": "man",
+"start": 30.303,
+"end": 30.548,
+"line": 7
+},
+{
+"word": "Attempts",
+"start": 30.978,
+"end": 31.453,
+"line": 8
+},
+{
+"word": "four",
+"start": 31.453,
+"end": 31.716,
+"line": 8
+},
+{
+"word": "five",
+"start": 31.716,
+"end": 32.033,
+"line": 8
+},
+{
+"word": "and",
+"start": 32.033,
+"end": 32.244,
+"line": 8
+},
+{
+"word": "six",
+"start": 32.244,
+"end": 32.56,
+"line": 8
+},
+{
+"word": "we",
+"start": 33.31,
+"end": 33.483,
+"line": 9
+},
+{
+"word": "don't",
+"start": 33.483,
+"end": 33.786,
+"line": 9
+},
+{
+"word": "talk",
+"start": 33.786,
+"end": 34.045,
+"line": 9
+},
+{
+"word": "about",
+"start": 34.045,
+"end": 34.348,
+"line": 9
+},
+{
+"word": "those",
+"start": 34.348,
+"end": 34.607,
+"line": 9
+},
+{
+"word": "His",
+"start": 35.037,
+"end": 35.294,
+"line": 10
+},
+{
+"word": "doctor",
+"start": 35.294,
+"end": 35.654,
+"line": 10
+},
+{
+"word": "said",
+"start": 35.654,
+"end": 35.912,
+"line": 10
+},
+{
+"word": "his",
+"start": 35.912,
+"end": 36.169,
+"line": 10
+},
+{
+"word": "bones",
+"start": 36.169,
+"end": 36.529,
+"line": 10
+},
+{
+"word": "were",
+"start": 36.529,
+"end": 36.734,
+"line": 10
+},
+{
+"word": "now",
+"start": 36.734,
+"end": 36.992,
+"line": 10
+},
+{
+"word": "mostly",
+"start": 36.992,
+"end": 37.454,
+"line": 10
+},
+{
+"word": "glue",
+"start": 37.454,
+"end": 37.763,
+"line": 10
+},
+{
+"word": "Attempt",
+"start": 38.193,
+"end": 38.596,
+"line": 11
+},
+{
+"word": "seven",
+"start": 38.596,
+"end": 38.949,
+"line": 11
+},
+{
+"word": "he",
+"start": 39.157,
+"end": 39.349,
+"line": 11
+},
+{
+"word": "shook",
+"start": 39.349,
+"end": 39.59,
+"line": 11
+},
+{
+"word": "every",
+"start": 39.59,
+"end": 39.879,
+"line": 11
+},
+{
+"word": "bottle",
+"start": 39.879,
+"end": 40.216,
+"line": 11
+},
+{
+"word": "at",
+"start": 40.216,
+"end": 40.36,
+"line": 11
+},
+{
+"word": "once",
+"start": 40.36,
+"end": 40.649,
+"line": 11
+},
+{
+"word": "It",
+"start": 41.399,
+"end": 41.602,
+"line": 12
+},
+{
+"word": "worked",
+"start": 41.602,
+"end": 42.075,
+"line": 12
+},
+{
+"word": "Grandpa",
+"start": 42.505,
+"end": 42.957,
+"line": 13
+},
+{
+"word": "Walter",
+"start": 42.957,
+"end": 43.274,
+"line": 13
+},
+{
+"word": "reached",
+"start": 43.274,
+"end": 43.636,
+"line": 13
+},
+{
+"word": "the",
+"start": 43.636,
+"end": 43.772,
+"line": 13
+},
+{
+"word": "Moon",
+"start": 43.772,
+"end": 44.043,
+"line": 13
+},
+{
+"word": "in",
+"start": 44.043,
+"end": 44.224,
+"line": 13
+},
+{
+"word": "eleven",
+"start": 44.224,
+"end": 44.586,
+"line": 13
+},
+{
+"word": "minutes",
+"start": 44.586,
+"end": 44.947,
+"line": 13
+},
+{
+"word": "still",
+"start": 45.22,
+"end": 45.519,
+"line": 13
+},
+{
+"word": "in",
+"start": 45.519,
+"end": 45.719,
+"line": 13
+},
+{
+"word": "his",
+"start": 45.719,
+"end": 45.968,
+"line": 13
+},
+{
+"word": "slippers",
+"start": 45.968,
+"end": 46.367,
+"line": 13
+},
+{
+"word": "He",
+"start": 46.797,
+"end": 46.988,
+"line": 14
+},
+{
+"word": "called",
+"start": 46.988,
+"end": 47.322,
+"line": 14
+},
+{
+"word": "home",
+"start": 47.322,
+"end": 47.609,
+"line": 14
+},
+{
+"word": "very",
+"start": 47.74,
+"end": 48.075,
+"line": 14
+},
+{
+"word": "proud",
+"start": 48.075,
+"end": 48.466,
+"line": 14
+},
+{
+"word": "Grandma",
+"start": 48.896,
+"end": 49.411,
+"line": 15
+},
+{
+"word": "asked",
+"start": 49.411,
+"end": 49.72,
+"line": 15
+},
+{
+"word": "only",
+"start": 49.72,
+"end": 50.08,
+"line": 15
+},
+{
+"word": "one",
+"start": 50.08,
+"end": 50.338,
+"line": 15
+},
+{
+"word": "thing",
+"start": 50.338,
+"end": 50.595,
+"line": 15
+},
+{
+"word": "did",
+"start": 50.851,
+"end": 51.059,
+"line": 15
+},
+{
+"word": "you",
+"start": 51.059,
+"end": 51.226,
+"line": 15
+},
+{
+"word": "turn",
+"start": 51.226,
+"end": 51.475,
+"line": 15
+},
+{
+"word": "off",
+"start": 51.475,
+"end": 51.642,
+"line": 15
+},
+{
+"word": "the",
+"start": 51.642,
+"end": 51.767,
+"line": 15
+},
+{
+"word": "gas",
+"start": 51.767,
+"end": 51.975,
+"line": 15
+},
+{
+"word": "He",
+"start": 52.725,
+"end": 52.931,
+"line": 16
+},
+{
+"word": "had",
+"start": 52.931,
+"end": 53.19,
+"line": 16
+},
+{
+"word": "not",
+"start": 53.19,
+"end": 53.448,
+"line": 16
+},
+{
+"word": "The",
+"start": 54.198,
+"end": 54.355,
+"line": 17
+},
+{
+"word": "house",
+"start": 54.355,
+"end": 54.67,
+"line": 17
+},
+{
+"word": "took",
+"start": 54.67,
+"end": 54.932,
+"line": 17
+},
+{
+"word": "off",
+"start": 54.932,
+"end": 55.141,
+"line": 17
+},
+{
+"word": "ten",
+"start": 55.141,
+"end": 55.403,
+"line": 17
+},
+{
+"word": "minutes",
+"start": 55.403,
+"end": 55.822,
+"line": 17
+},
+{
+"word": "later",
+"start": 55.822,
+"end": 56.189,
+"line": 17
+}
+]

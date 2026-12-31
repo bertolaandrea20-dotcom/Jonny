@@ -1,0 +1,914 @@
+[
+{
+"word": "Gigioland",
+"start": 0.26,
+"end": 0.942,
+"line": 0
+},
+{
+"word": "has",
+"start": 0.942,
+"end": 1.169,
+"line": 0
+},
+{
+"word": "one",
+"start": 1.169,
+"end": 1.397,
+"line": 0
+},
+{
+"word": "mayor",
+"start": 1.397,
+"end": 1.624,
+"line": 0
+},
+{
+"word": "three",
+"start": 1.848,
+"end": 2.142,
+"line": 0
+},
+{
+"word": "thousand",
+"start": 2.142,
+"end": 2.583,
+"line": 0
+},
+{
+"word": "soldiers",
+"start": 2.583,
+"end": 3.074,
+"line": 0
+},
+{
+"word": "and",
+"start": 3.349,
+"end": 3.509,
+"line": 0
+},
+{
+"word": "a",
+"start": 3.509,
+"end": 3.668,
+"line": 0
+},
+{
+"word": "new",
+"start": 3.668,
+"end": 3.907,
+"line": 0
+},
+{
+"word": "law",
+"start": 3.907,
+"end": 4.106,
+"line": 0
+},
+{
+"word": "every",
+"start": 4.106,
+"end": 4.345,
+"line": 0
+},
+{
+"word": "morning",
+"start": 4.345,
+"end": 4.664,
+"line": 0
+},
+{
+"word": "Monday's",
+"start": 5.094,
+"end": 5.576,
+"line": 1
+},
+{
+"word": "decree",
+"start": 5.576,
+"end": 6.004,
+"line": 1
+},
+{
+"word": "walking",
+"start": 6.233,
+"end": 6.651,
+"line": 1
+},
+{
+"word": "forwards",
+"start": 6.651,
+"end": 7.121,
+"line": 1
+},
+{
+"word": "is",
+"start": 7.121,
+"end": 7.277,
+"line": 1
+},
+{
+"word": "forbidden",
+"start": 7.277,
+"end": 7.747,
+"line": 1
+},
+{
+"word": "Filippo",
+"start": 8.177,
+"end": 8.619,
+"line": 2
+},
+{
+"word": "walked",
+"start": 8.619,
+"end": 8.962,
+"line": 2
+},
+{
+"word": "backwards",
+"start": 8.962,
+"end": 9.404,
+"line": 2
+},
+{
+"word": "into",
+"start": 9.404,
+"end": 9.699,
+"line": 2
+},
+{
+"word": "the",
+"start": 9.699,
+"end": 9.846,
+"line": 2
+},
+{
+"word": "bakery",
+"start": 9.846,
+"end": 10.287,
+"line": 2
+},
+{
+"word": "for",
+"start": 10.287,
+"end": 10.484,
+"line": 2
+},
+{
+"word": "one",
+"start": 10.484,
+"end": 10.729,
+"line": 2
+},
+{
+"word": "loaf",
+"start": 10.729,
+"end": 11.024,
+"line": 2
+},
+{
+"word": "of",
+"start": 11.024,
+"end": 11.171,
+"line": 2
+},
+{
+"word": "bread",
+"start": 11.171,
+"end": 11.465,
+"line": 2
+},
+{
+"word": "He",
+"start": 12.215,
+"end": 12.423,
+"line": 3
+},
+{
+"word": "came",
+"start": 12.423,
+"end": 12.735,
+"line": 3
+},
+{
+"word": "out",
+"start": 12.735,
+"end": 12.994,
+"line": 3
+},
+{
+"word": "with",
+"start": 12.994,
+"end": 13.202,
+"line": 3
+},
+{
+"word": "forty",
+"start": 13.202,
+"end": 13.566,
+"line": 3
+},
+{
+"word": "Tuesday's",
+"start": 13.996,
+"end": 14.535,
+"line": 4
+},
+{
+"word": "decree",
+"start": 14.535,
+"end": 14.927,
+"line": 4
+},
+{
+"word": "Tuesday",
+"start": 15.104,
+"end": 15.657,
+"line": 4
+},
+{
+"word": "is",
+"start": 15.657,
+"end": 15.822,
+"line": 4
+},
+{
+"word": "forbidden",
+"start": 15.822,
+"end": 16.32,
+"line": 4
+},
+{
+"word": "The",
+"start": 17.07,
+"end": 17.249,
+"line": 5
+},
+{
+"word": "soldiers",
+"start": 17.249,
+"end": 17.848,
+"line": 5
+},
+{
+"word": "arrested",
+"start": 17.848,
+"end": 18.386,
+"line": 5
+},
+{
+"word": "the",
+"start": 18.386,
+"end": 18.566,
+"line": 5
+},
+{
+"word": "calendar",
+"start": 18.566,
+"end": 19.105,
+"line": 5
+},
+{
+"word": "Wednesday",
+"start": 19.535,
+"end": 20.055,
+"line": 6
+},
+{
+"word": "no",
+"start": 20.055,
+"end": 20.344,
+"line": 6
+},
+{
+"word": "decree",
+"start": 20.344,
+"end": 20.807,
+"line": 6
+},
+{
+"word": "Mayor",
+"start": 21.117,
+"end": 21.384,
+"line": 6
+},
+{
+"word": "Gigio",
+"start": 21.384,
+"end": 21.973,
+"line": 6
+},
+{
+"word": "had",
+"start": 21.973,
+"end": 22.241,
+"line": 6
+},
+{
+"word": "vanished",
+"start": 22.241,
+"end": 22.669,
+"line": 6
+},
+{
+"word": "The",
+"start": 23.099,
+"end": 23.27,
+"line": 7
+},
+{
+"word": "soldiers",
+"start": 23.27,
+"end": 23.841,
+"line": 7
+},
+{
+"word": "lined",
+"start": 23.841,
+"end": 24.24,
+"line": 7
+},
+{
+"word": "up",
+"start": 24.24,
+"end": 24.468,
+"line": 7
+},
+{
+"word": "the",
+"start": 24.468,
+"end": 24.64,
+"line": 7
+},
+{
+"word": "suspects",
+"start": 24.64,
+"end": 25.21,
+"line": 7
+},
+{
+"word": "Ennio",
+"start": 25.64,
+"end": 26.018,
+"line": 8
+},
+{
+"word": "fell",
+"start": 26.018,
+"end": 26.253,
+"line": 8
+},
+{
+"word": "asleep",
+"start": 26.253,
+"end": 26.631,
+"line": 8
+},
+{
+"word": "standing",
+"start": 26.631,
+"end": 27.056,
+"line": 8
+},
+{
+"word": "up",
+"start": 27.056,
+"end": 27.244,
+"line": 8
+},
+{
+"word": "During",
+"start": 27.994,
+"end": 28.483,
+"line": 9
+},
+{
+"word": "his",
+"start": 28.483,
+"end": 28.754,
+"line": 9
+},
+{
+"word": "own",
+"start": 28.754,
+"end": 29.026,
+"line": 9
+},
+{
+"word": "interrogation",
+"start": 29.026,
+"end": 29.84,
+"line": 9
+},
+{
+"word": "Jack",
+"start": 30.27,
+"end": 30.612,
+"line": 10
+},
+{
+"word": "said",
+"start": 30.612,
+"end": 30.897,
+"line": 10
+},
+{
+"word": "it",
+"start": 31.035,
+"end": 31.183,
+"line": 10
+},
+{
+"word": "wasn't",
+"start": 31.183,
+"end": 31.529,
+"line": 10
+},
+{
+"word": "me",
+"start": 31.529,
+"end": 31.776,
+"line": 10
+},
+{
+"word": "Before",
+"start": 32.086,
+"end": 32.518,
+"line": 10
+},
+{
+"word": "anyone",
+"start": 32.518,
+"end": 33.074,
+"line": 10
+},
+{
+"word": "asked",
+"start": 33.074,
+"end": 33.444,
+"line": 10
+},
+{
+"word": "Then",
+"start": 34.194,
+"end": 34.462,
+"line": 11
+},
+{
+"word": "he",
+"start": 34.462,
+"end": 34.677,
+"line": 11
+},
+{
+"word": "cried",
+"start": 34.677,
+"end": 35.052,
+"line": 11
+},
+{
+"word": "Yuri",
+"start": 35.482,
+"end": 35.872,
+"line": 12
+},
+{
+"word": "confessed",
+"start": 35.872,
+"end": 36.375,
+"line": 12
+},
+{
+"word": "just",
+"start": 36.596,
+"end": 36.849,
+"line": 12
+},
+{
+"word": "to",
+"start": 36.849,
+"end": 36.994,
+"line": 12
+},
+{
+"word": "get",
+"start": 36.994,
+"end": 37.175,
+"line": 12
+},
+{
+"word": "it",
+"start": 37.175,
+"end": 37.284,
+"line": 12
+},
+{
+"word": "over",
+"start": 37.284,
+"end": 37.501,
+"line": 12
+},
+{
+"word": "with",
+"start": 37.501,
+"end": 37.646,
+"line": 12
+},
+{
+"word": "And",
+"start": 38.076,
+"end": 38.299,
+"line": 13
+},
+{
+"word": "Filippo's",
+"start": 38.299,
+"end": 38.859,
+"line": 13
+},
+{
+"word": "backpack",
+"start": 38.859,
+"end": 39.306,
+"line": 13
+},
+{
+"word": "looked",
+"start": 39.306,
+"end": 39.641,
+"line": 13
+},
+{
+"word": "very",
+"start": 39.641,
+"end": 39.977,
+"line": 13
+},
+{
+"word": "suspicious",
+"start": 39.977,
+"end": 40.536,
+"line": 13
+},
+{
+"word": "Forty",
+"start": 41.286,
+"end": 41.723,
+"line": 14
+},
+{
+"word": "loaves",
+"start": 41.723,
+"end": 42.161,
+"line": 14
+},
+{
+"word": "of",
+"start": 42.161,
+"end": 42.348,
+"line": 14
+},
+{
+"word": "bread",
+"start": 42.348,
+"end": 42.723,
+"line": 14
+},
+{
+"word": "Only",
+"start": 43.153,
+"end": 43.539,
+"line": 15
+},
+{
+"word": "Marta",
+"start": 43.539,
+"end": 43.925,
+"line": 15
+},
+{
+"word": "was",
+"start": 43.925,
+"end": 44.146,
+"line": 15
+},
+{
+"word": "actually",
+"start": 44.146,
+"end": 44.754,
+"line": 15
+},
+{
+"word": "investigating",
+"start": 44.754,
+"end": 45.637,
+"line": 15
+},
+{
+"word": "She",
+"start": 45.947,
+"end": 46.141,
+"line": 15
+},
+{
+"word": "stared",
+"start": 46.141,
+"end": 46.482,
+"line": 15
+},
+{
+"word": "at",
+"start": 46.482,
+"end": 46.628,
+"line": 15
+},
+{
+"word": "Gigio's",
+"start": 46.628,
+"end": 47.211,
+"line": 15
+},
+{
+"word": "giant",
+"start": 47.211,
+"end": 47.648,
+"line": 15
+},
+{
+"word": "statue",
+"start": 47.648,
+"end": 48.086,
+"line": 15
+},
+{
+"word": "The",
+"start": 48.836,
+"end": 49.024,
+"line": 16
+},
+{
+"word": "statue",
+"start": 49.024,
+"end": 49.587,
+"line": 16
+},
+{
+"word": "was",
+"start": 49.587,
+"end": 49.837,
+"line": 16
+},
+{
+"word": "snoring",
+"start": 49.837,
+"end": 50.401,
+"line": 16
+},
+{
+"word": "Gigio",
+"start": 50.831,
+"end": 51.267,
+"line": 17
+},
+{
+"word": "had",
+"start": 51.267,
+"end": 51.465,
+"line": 17
+},
+{
+"word": "climbed",
+"start": 51.465,
+"end": 51.782,
+"line": 17
+},
+{
+"word": "up",
+"start": 51.782,
+"end": 51.941,
+"line": 17
+},
+{
+"word": "to",
+"start": 51.941,
+"end": 52.1,
+"line": 17
+},
+{
+"word": "polish",
+"start": 52.1,
+"end": 52.377,
+"line": 17
+},
+{
+"word": "it",
+"start": 52.377,
+"end": 52.496,
+"line": 17
+},
+{
+"word": "fell",
+"start": 52.775,
+"end": 52.99,
+"line": 17
+},
+{
+"word": "asleep",
+"start": 52.99,
+"end": 53.335,
+"line": 17
+},
+{
+"word": "and",
+"start": 53.745,
+"end": 53.925,
+"line": 17
+},
+{
+"word": "the",
+"start": 53.925,
+"end": 54.059,
+"line": 17
+},
+{
+"word": "whole",
+"start": 54.059,
+"end": 54.327,
+"line": 17
+},
+{
+"word": "town",
+"start": 54.327,
+"end": 54.596,
+"line": 17
+},
+{
+"word": "spent",
+"start": 54.596,
+"end": 54.91,
+"line": 17
+},
+{
+"word": "the",
+"start": 54.91,
+"end": 55.044,
+"line": 17
+},
+{
+"word": "day",
+"start": 55.044,
+"end": 55.268,
+"line": 17
+},
+{
+"word": "saluting",
+"start": 55.268,
+"end": 55.715,
+"line": 17
+},
+{
+"word": "him",
+"start": 55.715,
+"end": 55.939,
+"line": 17
+},
+{
+"word": "He",
+"start": 56.369,
+"end": 56.511,
+"line": 18
+},
+{
+"word": "woke",
+"start": 56.511,
+"end": 56.723,
+"line": 18
+},
+{
+"word": "up",
+"start": 56.723,
+"end": 56.864,
+"line": 18
+},
+{
+"word": "and",
+"start": 56.982,
+"end": 57.137,
+"line": 18
+},
+{
+"word": "signed",
+"start": 57.137,
+"end": 57.408,
+"line": 18
+},
+{
+"word": "a",
+"start": 57.408,
+"end": 57.563,
+"line": 18
+},
+{
+"word": "new",
+"start": 57.563,
+"end": 57.796,
+"line": 18
+},
+{
+"word": "decree",
+"start": 57.796,
+"end": 58.106,
+"line": 18
+},
+{
+"word": "statues",
+"start": 58.364,
+"end": 58.972,
+"line": 18
+},
+{
+"word": "are",
+"start": 58.972,
+"end": 59.154,
+"line": 18
+},
+{
+"word": "forbidden",
+"start": 59.154,
+"end": 59.701,
+"line": 18
+},
+{
+"word": "So",
+"start": 60.451,
+"end": 60.721,
+"line": 19
+},
+{
+"word": "the",
+"start": 60.721,
+"end": 60.883,
+"line": 19
+},
+{
+"word": "soldiers",
+"start": 60.883,
+"end": 61.423,
+"line": 19
+},
+{
+"word": "arrested",
+"start": 61.423,
+"end": 61.909,
+"line": 19
+},
+{
+"word": "him",
+"start": 61.909,
+"end": 62.179,
+"line": 19
+},
+{
+"word": "Gigioland's",
+"start": 62.929,
+"end": 63.807,
+"line": 20
+},
+{
+"word": "new",
+"start": 63.807,
+"end": 64.136,
+"line": 20
+},
+{
+"word": "mayor",
+"start": 64.136,
+"end": 64.411,
+"line": 20
+},
+{
+"word": "is",
+"start": 64.411,
+"end": 64.576,
+"line": 20
+},
+{
+"word": "made",
+"start": 64.576,
+"end": 64.905,
+"line": 20
+},
+{
+"word": "of",
+"start": 64.905,
+"end": 65.07,
+"line": 20
+},
+{
+"word": "bronze",
+"start": 65.07,
+"end": 65.454,
+"line": 20
+}
+]
