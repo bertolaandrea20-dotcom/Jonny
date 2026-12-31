@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-30T21:17:15Z",
+  "run_at": "2026-12-31T15:13:48Z",
   "decision": "Nessuna partita dei campionati seguiti nelle prossime ore: oggi non si gioca.",
   "sources": {
     "football-data.co.uk": "ok (0 partite nei prossimi giorni)",
@@ -13,19 +13,19 @@
   "n_candidates": 0,
   "n_eligible": 0,
   "stats": {
-    "slips_settled": 33,
-    "slips_won": 16,
-    "slips_pending": 1,
-    "win_rate": 0.48484848484848486,
-    "legs_won": 48,
-    "legs_settled": 65,
-    "profit": -4.96,
-    "roi": -0.03006060606060611,
+    "slips_settled": 34,
+    "slips_won": 17,
+    "slips_pending": 0,
+    "win_rate": 0.5,
+    "legs_won": 50,
+    "legs_settled": 67,
+    "profit": 1.33,
+    "roi": 0.007823529411764613,
     "streak": {
-      "kind": "lost",
-      "length": 2
+      "kind": "won",
+      "length": 1
     },
-    "lives": 8
+    "lives": 10
   },
-  "equity": 45.04
+  "equity": 51.33
 }
