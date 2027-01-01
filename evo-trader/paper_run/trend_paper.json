@@ -1,5 +1,5 @@
 {
- "last_bar": "2026-12-31 20:00:00+00:00",
+ "last_bar": "2027-01-01 00:00:00+00:00",
  "sleeves": [
   {
    "instrument": "kraken:BTC/EUR",
@@ -15,7 +15,7 @@
    "qty": 0.011990635572021645,
    "trades": 11,
    "fees": 0.5219837113829666,
-   "value": 18.1902
+   "value": 18.1316
   },
   {
    "instrument": "kraken:XRP/EUR",
@@ -55,7 +55,7 @@
    "qty": 69.05711481162804,
    "trades": 15,
    "fees": 0.7209098381846508,
-   "value": 18.7662
+   "value": 18.7868
   },
   {
    "instrument": "kraken:DOGE/EUR",
