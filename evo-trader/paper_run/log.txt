@@ -1597,3 +1597,8 @@ Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
 COMPRA 0.36391427 LTC/EUR per 14.01 € (sopra la media 50g)
 2027-01-01 16:00:00+00:00: valore del bot 177.29 € (capitale iniziale 200.00 €)
+=== 2027-01-02T00:09:49Z
+Bot trend avviato: simulazione, 10 strumenti, capitale 200 €
+VENDE 0.011990636 ETH/EUR per 17.63 € (sotto la media 50g)
+VENDE 0.36391427 LTC/EUR per 13.56 € (sotto la media 50g)
+2027-01-01 20:00:00+00:00: valore del bot 175.93 € (capitale iniziale 200.00 €)
